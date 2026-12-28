@@ -21,6 +21,10 @@ msgstr ""
 msgid "Content Management Systems"
 msgstr ""
 
+#: src/components/ThemeToggle.astro
+msgid "Dark theme"
+msgstr ""
+
 #: src/config/site.ts
 msgid "Experience"
 msgstr ""
@@ -39,6 +43,10 @@ msgstr ""
 
 #: src/config/site.ts
 msgid "Licenses"
+msgstr ""
+
+#: src/components/ThemeToggle.astro
+msgid "Light theme"
 msgstr ""
 
 #: src/config/site.ts
@@ -83,6 +91,14 @@ msgstr ""
 
 #: src/config/site.ts
 msgid "Technology"
+msgstr ""
+
+#: src/components/ThemeToggle.astro
+msgid "Theme"
+msgstr ""
+
+#: src/components/ThemeToggle.astro
+msgid "Use device theme"
 msgstr ""
 
 #: src/config/site.ts
