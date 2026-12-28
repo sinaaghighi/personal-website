@@ -30,6 +30,10 @@ msgstr "Expériences"
 msgid "Front-end Development"
 msgstr "Développement front-end"
 
+#: src/components/LanguageSwitcher.astro
+msgid "Language"
+msgstr "Langue"
+
 #: src/config/site.ts
 msgid "Legal Notice"
 msgstr "Mentions légales"
