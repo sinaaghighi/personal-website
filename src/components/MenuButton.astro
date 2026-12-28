@@ -1,0 +1,127 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import type { IconName } from '@/lib/icons';
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+  icon: IconName;
+}
+
+const { label, icon } = Astro.props;
+---
+
+<details class="menu" data-menu>
+  <summary class="icon-button" title={label} aria-label={label}>
+    <slot name="icon">
+      <Icon name={icon} />
+    </slot>
+  </summary>
+  <div class="popover">
+    <slot />
+  </div>
+</details>
+
+<script>
+  const menus = document.querySelectorAll<HTMLDetailsElement>('details[data-menu]');
+
+  // Only one menu is open at a time, and a click outside closes it.
+  document.addEventListener('click', (event) => {
+    for (const menu of menus) {
+      if (!menu.contains(event.target as Node)) menu.open = false;
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    for (const menu of menus) {
+      if (!menu.open) continue;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>
+
+<style is:global>
+  .icon-button {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-s);
+    background: none;
+    transition: background-color 0.2s;
+  }
+
+  .icon-button:hover,
+  .menu[open] > .icon-button {
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
+
+  .menu {
+    position: relative;
+  }
+
+  .menu .popover {
+    position: absolute;
+    inset-block-start: calc(100% + 0.5rem);
+    inset-inline-end: 0;
+    z-index: 1;
+    min-inline-size: 12rem;
+    padding: 0.375rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    box-shadow: 0 18px 40px -14px rgb(20 26 70 / 0.4);
+    color: var(--ink);
+    transform-origin: top right;
+    animation: menu-open 0.18s var(--ease);
+  }
+
+  [dir='rtl'] .menu .popover {
+    transform-origin: top left;
+  }
+
+  @keyframes menu-open {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.95);
+    }
+  }
+
+  .menu .popover :is(a, button) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: 0.4rem 0.75rem;
+    border: 0;
+    border-radius: var(--radius-s);
+    background: none;
+    text-align: start;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s;
+  }
+
+  .menu .popover :is(a, button):hover {
+    background: var(--tint);
+  }
+
+  .menu .popover :is([aria-current], [aria-pressed='true']) {
+    font-weight: 650;
+  }
+
+  .menu .check {
+    margin-inline-start: auto;
+    color: var(--accent);
+    visibility: hidden;
+  }
+
+  .menu :is([aria-current='true'], [aria-pressed='true']) .check {
+    visibility: visible;
+  }
+</style>
