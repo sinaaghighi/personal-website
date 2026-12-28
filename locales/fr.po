@@ -42,6 +42,10 @@ msgstr "Systèmes de gestion de contenu"
 msgid "Dark theme"
 msgstr "Thème sombre"
 
+#: src/components/ContactLinks.astro
+msgid "Email"
+msgstr "E-mail"
+
 #: src/config/site.ts
 msgid "Experience"
 msgstr "Expériences"
@@ -165,6 +169,18 @@ msgstr "Thème"
 #: src/components/NotFound.astro
 msgid "This address does not exist. The page may have moved."
 msgstr "Cette adresse n’existe pas. La page a peut-être été déplacée."
+
+#: src/components/Placeholder.astro
+msgid "This section will be written soon."
+msgstr "Cette section sera bientôt rédigée."
+
+#: src/components/Period.astro
+msgid "to"
+msgstr "à"
+
+#: src/components/Period.astro
+msgid "today"
+msgstr "aujourd’hui"
 
 #: src/components/Post.astro
 msgid "Updated"

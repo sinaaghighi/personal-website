@@ -1,0 +1,22 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+interface Props {
+  title: string;
+  id?: string;
+}
+
+const { title, id } = Astro.props;
+---
+
+<section id={id} class="container">
+  <h2>{title}</h2>
+  <slot />
+</section>
+
+<style>
+  section {
+    display: grid;
+    gap: var(--space-m);
+    margin-block-start: var(--space-xl);
+  }
+</style>

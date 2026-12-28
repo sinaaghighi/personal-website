@@ -1,0 +1,27 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { formatMonth } from '@/i18n/dates';
+import type { Locale } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+
+interface Props {
+  locale: Locale;
+  period: { from: string; to?: string | undefined };
+}
+
+const { locale, period } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<p>
+  <time datetime={period.from}>{formatMonth(period.from, locale)}</time>
+  {` ${t('to')} `}
+  {period.to ? <time datetime={period.to}>{formatMonth(period.to, locale)}</time> : t('today')}
+</p>
+
+<style>
+  p {
+    color: var(--ink-muted);
+    font-size: var(--text-s);
+  }
+</style>
