@@ -1,0 +1,138 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { Image } from 'astro:assets';
+import portrait from '@/assets/images/portrait.webp';
+import CardGrid from '@/components/CardGrid.astro';
+import ContactLinks from '@/components/ContactLinks.astro';
+import IconList from '@/components/IconList.astro';
+import Lattice from '@/components/Lattice.astro';
+import PostCard from '@/components/PostCard.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import Section from '@/components/Section.astro';
+import { FOCUS_AREAS, LOCATION, SITE_NAME } from '@/config/site';
+import { localePaths, localizePath } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPosts, getProjects } from '@/lib/content';
+
+export const getStaticPaths = localePaths;
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const projects = (await getProjects(locale)).filter(({ meta }) => meta.featured).slice(0, 3);
+const posts = (await getPosts(locale)).slice(0, 3);
+---
+
+<BaseLayout locale={locale} path="/">
+  <div class="hero container">
+    <div class="intro">
+      <h1>{t(SITE_NAME)}</h1>
+      <p class="lead">{t('The introduction will be written soon.')}</p>
+      <p class="muted">{t(LOCATION)}</p>
+      <p class="actions">
+        <a class="button" href={localizePath('/projects', locale)}>
+          {t('See projects')}
+        </a>
+        <a class="button secondary" href={localizePath('/contact', locale)}>
+          {t('Contact')}
+        </a>
+      </p>
+    </div>
+    <Image
+      class="portrait"
+      src={portrait}
+      alt={t('Portrait of Sina Aghighi')}
+      widths={[320, 480, 640, 960]}
+      sizes="(min-width: 48rem) 22rem, 100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="band">
+    <Lattice seed="sina-aghighi" columns={90} rows={4} />
+  </div>
+
+  <Section title={t('What I work on')}>
+    <IconList locale={locale} items={FOCUS_AREAS} />
+  </Section>
+
+  {projects.length > 0 && (
+    <Section title={t('Selected projects')}>
+      <CardGrid>
+        {projects.map((project) => (
+          <ProjectCard locale={locale} project={project} headingLevel="h3" />
+        ))}
+      </CardGrid>
+    </Section>
+  )}
+
+  {posts.length > 0 && (
+    <Section title={t('Latest posts')}>
+      <CardGrid>
+        {posts.map((post) => (
+          <PostCard locale={locale} post={post} headingLevel="h3" />
+        ))}
+      </CardGrid>
+    </Section>
+  )}
+
+  <Section title={t('Contact')}>
+    <ContactLinks locale={locale} />
+  </Section>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 22rem);
+    align-items: end;
+    gap: var(--space-l);
+    padding-block-start: var(--space-l);
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-m);
+    padding-block-end: var(--space-l);
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 1.2rem + 4.4vw, 4.25rem);
+    line-height: 1.15;
+  }
+
+  .lead {
+    max-inline-size: 34rem;
+    font-size: var(--text-l);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  .portrait {
+    inline-size: 100%;
+    aspect-ratio: 1;
+    border: var(--stroke) solid var(--ink);
+    border-block-end: 0;
+    object-fit: cover;
+  }
+
+  .band {
+    block-size: 6rem;
+    overflow: hidden;
+  }
+
+  @media (max-width: 48rem) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .portrait {
+      max-inline-size: 22rem;
+    }
+  }
+</style>

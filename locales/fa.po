@@ -45,6 +45,7 @@ msgstr "شرکت"
 
 #: src/config/site.ts
 #: src/pages/[...locale]/contact.astro
+#: src/pages/[...locale]/index.astro
 #: src/pages/[...locale]/services.astro
 msgid "Contact"
 msgstr "تماس"
@@ -104,6 +105,7 @@ msgstr "زبان"
 msgid "Languages"
 msgstr "زبان‌ها"
 
+#: src/pages/[...locale]/index.astro
 #: src/pages/[...locale]/rss.xml.ts
 msgid "Latest posts"
 msgstr "تازه‌ترین مقاله‌ها"
@@ -164,6 +166,10 @@ msgstr "بازهٔ زمانی"
 msgid "Politics & Society"
 msgstr "سیاست و جامعه"
 
+#: src/pages/[...locale]/index.astro
+msgid "Portrait of Sina Aghighi"
+msgstr "پرترهٔ سینا عقیقی"
+
 #: src/config/site.ts
 msgid "Privacy Policy"
 msgstr "سیاست حریم خصوصی"
@@ -186,6 +192,14 @@ msgstr "نقش"
 #: src/components/Footer.astro
 msgid "RSS feed"
 msgstr "خوراک RSS"
+
+#: src/pages/[...locale]/index.astro
+msgid "See projects"
+msgstr "دیدن پروژه‌ها"
+
+#: src/pages/[...locale]/index.astro
+msgid "Selected projects"
+msgstr "پروژه‌های منتخب"
 
 #: src/config/site.ts
 #: src/pages/[...locale]/services.astro
@@ -232,6 +246,10 @@ msgstr "مشاورهٔ فنی"
 #: src/config/site.ts
 msgid "Technology"
 msgstr "فناوری"
+
+#: src/pages/[...locale]/index.astro
+msgid "The introduction will be written soon."
+msgstr "متن معرفی به‌زودی نوشته می‌شود."
 
 #: src/components/ThemeToggle.astro
 msgid "Theme"
@@ -281,6 +299,10 @@ msgstr "طراحی و توسعهٔ وب‌سایت"
 #: src/pages/[...locale]/services.astro
 msgid "What I offer"
 msgstr "چه خدماتی ارائه می‌دهم"
+
+#: src/pages/[...locale]/index.astro
+msgid "What I work on"
+msgstr "روی چه چیزهایی کار می‌کنم"
 
 #: src/pages/[...locale]/experience/index.astro
 msgid "Work"
