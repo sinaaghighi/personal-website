@@ -85,12 +85,20 @@ msgstr ""
 msgid "Projects"
 msgstr ""
 
+#: src/components/Footer.astro
+msgid "RSS feed"
+msgstr ""
+
 #: src/config/site.ts
 msgid "Services"
 msgstr ""
 
 #: src/config/site.ts
 msgid "Sina Aghighi"
+msgstr ""
+
+#: src/components/Footer.astro
+msgid "Source code"
 msgstr ""
 
 #: src/config/site.ts
