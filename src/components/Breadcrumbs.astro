@@ -1,0 +1,92 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { localizePath, type Locale } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import Icon from './Icon.astro';
+
+export interface Crumb {
+  label: string;
+  path: string;
+}
+
+interface Props {
+  locale: Locale;
+  /** The pages between the home page and this one, ending with this one. */
+  crumbs: Crumb[];
+}
+
+const { locale, crumbs } = Astro.props;
+const t = useTranslations(locale);
+const trail = [{ label: t('Home'), path: '/' }, ...crumbs];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map(({ label, path }, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: label,
+    item: new URL(localizePath(path, locale), Astro.site).href,
+  })),
+};
+---
+
+<nav aria-label={t('Breadcrumbs')}>
+  <ol role="list">
+    {trail.map(({ label, path }, index) =>
+      index < trail.length - 1 ? (
+        <li>
+          <a href={localizePath(path, locale)}>{label}</a>
+          <span class="separator">
+            <Icon name="chevron-right" size={16} />
+          </span>
+        </li>
+      ) : (
+        <li aria-current="page">{label}</li>
+      ),
+    )}
+  </ol>
+</nav>
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')}
+/>
+<style>
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.5rem;
+    font-size: var(--text-s);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2rem;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .separator {
+    opacity: 0.7;
+  }
+
+  :global([dir='rtl']) .separator {
+    transform: scaleX(-1);
+  }
+
+  [aria-current] {
+    font-weight: 600;
+  }
+</style>
