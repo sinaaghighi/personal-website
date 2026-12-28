@@ -14,6 +14,10 @@ msgstr "Über mich"
 msgid "All posts"
 msgstr "Alle Beiträge"
 
+#: src/config/projects.ts
+msgid "Archived"
+msgstr "Archiviert"
+
 #: src/components/Post.astro
 #: src/config/site.ts
 #: src/layouts/BaseLayout.astro
@@ -29,6 +33,10 @@ msgstr "Kategorien"
 #: src/components/Post.astro
 msgid "Category"
 msgstr "Kategorie"
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Company"
+msgstr "Unternehmen"
 
 #: src/config/site.ts
 msgid "Contact"
@@ -62,6 +70,10 @@ msgstr "Zur Startseite"
 msgid "Home"
 msgstr "Startseite"
 
+#: src/config/projects.ts
+msgid "In progress"
+msgstr "In Arbeit"
+
 #: src/components/LanguageSwitcher.astro
 msgid "Language"
 msgstr "Sprache"
@@ -82,9 +94,17 @@ msgstr "Lizenzen"
 msgid "Light theme"
 msgstr "Helles Design"
 
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Links"
+msgstr "Links"
+
 #: src/config/site.ts
 msgid "Linux System Administration"
 msgstr "Linux-Systemadministration"
+
+#: src/config/projects.ts
+msgid "Live"
+msgstr "Online"
 
 #: src/components/Header.astro
 msgid "Main menu"
@@ -110,6 +130,10 @@ msgstr "Seite nicht gefunden"
 msgid "Paris, France"
 msgstr "Paris, Frankreich"
 
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Period"
+msgstr "Zeitraum"
+
 #: src/config/site.ts
 msgid "Politics & Society"
 msgstr "Politik und Gesellschaft"
@@ -119,12 +143,18 @@ msgid "Privacy Policy"
 msgstr "Datenschutzerklärung"
 
 #: src/config/site.ts
+#: src/pages/[...locale]/projects/[slug].astro
+#: src/pages/[...locale]/projects/index.astro
 msgid "Projects"
 msgstr "Projekte"
 
 #: src/components/Post.astro
 msgid "Published"
 msgstr "Veröffentlicht"
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Role"
+msgstr "Rolle"
 
 #: src/components/Footer.astro
 msgid "RSS feed"
@@ -143,8 +173,13 @@ msgid "Skip to content"
 msgstr "Zum Inhalt springen"
 
 #: src/components/Footer.astro
+#: src/pages/[...locale]/projects/[slug].astro
 msgid "Source code"
 msgstr "Quellcode"
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Status"
+msgstr "Status"
 
 #: src/components/TableOfContents.astro
 msgid "Table of contents"
@@ -182,6 +217,10 @@ msgstr "bis"
 msgid "today"
 msgstr "heute"
 
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Tools"
+msgstr "Werkzeuge"
+
 #: src/components/Post.astro
 msgid "Updated"
 msgstr "Aktualisiert"
@@ -189,6 +228,10 @@ msgstr "Aktualisiert"
 #: src/components/ThemeToggle.astro
 msgid "Use device theme"
 msgstr "Design des Geräts"
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Visit website"
+msgstr "Website besuchen"
 
 #: src/config/site.ts
 msgid "Web Development"

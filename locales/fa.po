@@ -14,6 +14,10 @@ msgstr "درباره"
 msgid "All posts"
 msgstr "همهٔ مقاله‌ها"
 
+#: src/config/projects.ts
+msgid "Archived"
+msgstr "بایگانی‌شده"
+
 #: src/components/Post.astro
 #: src/config/site.ts
 #: src/layouts/BaseLayout.astro
@@ -29,6 +33,10 @@ msgstr "دسته‌بندی‌ها"
 #: src/components/Post.astro
 msgid "Category"
 msgstr "دسته‌بندی"
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Company"
+msgstr "شرکت"
 
 #: src/config/site.ts
 msgid "Contact"
@@ -62,6 +70,10 @@ msgstr "رفتن به صفحهٔ خانه"
 msgid "Home"
 msgstr "خانه"
 
+#: src/config/projects.ts
+msgid "In progress"
+msgstr "در حال انجام"
+
 #: src/components/LanguageSwitcher.astro
 msgid "Language"
 msgstr "زبان"
@@ -82,9 +94,17 @@ msgstr "مجوزها"
 msgid "Light theme"
 msgstr "حالت روشن"
 
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Links"
+msgstr "پیوندها"
+
 #: src/config/site.ts
 msgid "Linux System Administration"
 msgstr "مدیریت سیستم‌های لینوکسی"
+
+#: src/config/projects.ts
+msgid "Live"
+msgstr "در دسترس"
 
 #: src/components/Header.astro
 msgid "Main menu"
@@ -110,6 +130,10 @@ msgstr "صفحه پیدا نشد"
 msgid "Paris, France"
 msgstr "پاریس، فرانسه"
 
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Period"
+msgstr "بازهٔ زمانی"
+
 #: src/config/site.ts
 msgid "Politics & Society"
 msgstr "سیاست و جامعه"
@@ -119,12 +143,18 @@ msgid "Privacy Policy"
 msgstr "سیاست حریم خصوصی"
 
 #: src/config/site.ts
+#: src/pages/[...locale]/projects/[slug].astro
+#: src/pages/[...locale]/projects/index.astro
 msgid "Projects"
 msgstr "پروژه‌ها"
 
 #: src/components/Post.astro
 msgid "Published"
 msgstr "انتشار"
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Role"
+msgstr "نقش"
 
 #: src/components/Footer.astro
 msgid "RSS feed"
@@ -143,8 +173,13 @@ msgid "Skip to content"
 msgstr "رفتن به محتوا"
 
 #: src/components/Footer.astro
+#: src/pages/[...locale]/projects/[slug].astro
 msgid "Source code"
 msgstr "کد منبع"
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Status"
+msgstr "وضعیت"
 
 #: src/components/TableOfContents.astro
 msgid "Table of contents"
@@ -182,6 +217,10 @@ msgstr "تا"
 msgid "today"
 msgstr "امروز"
 
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Tools"
+msgstr "ابزارها"
+
 #: src/components/Post.astro
 msgid "Updated"
 msgstr "به‌روزرسانی"
@@ -189,6 +228,10 @@ msgstr "به‌روزرسانی"
 #: src/components/ThemeToggle.astro
 msgid "Use device theme"
 msgstr "مطابق دستگاه"
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Visit website"
+msgstr "دیدن وب‌سایت"
 
 #: src/config/site.ts
 msgid "Web Development"
