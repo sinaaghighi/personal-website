@@ -13,6 +13,10 @@ msgstr ""
 msgid "All posts"
 msgstr ""
 
+#: src/config/projects.ts
+msgid "Archived"
+msgstr ""
+
 #: src/components/Post.astro
 #: src/config/site.ts
 #: src/layouts/BaseLayout.astro
@@ -27,6 +31,10 @@ msgstr ""
 
 #: src/components/Post.astro
 msgid "Category"
+msgstr ""
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Company"
 msgstr ""
 
 #: src/config/site.ts
@@ -61,6 +69,10 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
+#: src/config/projects.ts
+msgid "In progress"
+msgstr ""
+
 #: src/components/LanguageSwitcher.astro
 msgid "Language"
 msgstr ""
@@ -81,8 +93,16 @@ msgstr ""
 msgid "Light theme"
 msgstr ""
 
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Links"
+msgstr ""
+
 #: src/config/site.ts
 msgid "Linux System Administration"
+msgstr ""
+
+#: src/config/projects.ts
+msgid "Live"
 msgstr ""
 
 #: src/components/Header.astro
@@ -109,6 +129,10 @@ msgstr ""
 msgid "Paris, France"
 msgstr ""
 
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Period"
+msgstr ""
+
 #: src/config/site.ts
 msgid "Politics & Society"
 msgstr ""
@@ -118,11 +142,17 @@ msgid "Privacy Policy"
 msgstr ""
 
 #: src/config/site.ts
+#: src/pages/[...locale]/projects/[slug].astro
+#: src/pages/[...locale]/projects/index.astro
 msgid "Projects"
 msgstr ""
 
 #: src/components/Post.astro
 msgid "Published"
+msgstr ""
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Role"
 msgstr ""
 
 #: src/components/Footer.astro
@@ -142,7 +172,12 @@ msgid "Skip to content"
 msgstr ""
 
 #: src/components/Footer.astro
+#: src/pages/[...locale]/projects/[slug].astro
 msgid "Source code"
+msgstr ""
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Status"
 msgstr ""
 
 #: src/components/TableOfContents.astro
@@ -181,12 +216,20 @@ msgstr ""
 msgid "today"
 msgstr ""
 
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Tools"
+msgstr ""
+
 #: src/components/Post.astro
 msgid "Updated"
 msgstr ""
 
 #: src/components/ThemeToggle.astro
 msgid "Use device theme"
+msgstr ""
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Visit website"
 msgstr ""
 
 #: src/config/site.ts
