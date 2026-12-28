@@ -1,0 +1,60 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { render } from 'astro:content';
+import BackLink from '@/components/BackLink.astro';
+import CardGrid from '@/components/CardGrid.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Period from '@/components/Period.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import Prose from '@/components/Prose.astro';
+import Section from '@/components/Section.astro';
+import { useTranslations } from '@/i18n/translate';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { entryPaths, getJobs, getProjects } from '@/lib/content';
+
+export const getStaticPaths = () => entryPaths(getJobs);
+
+const { locale, entry } = Astro.props;
+const { slug, text, meta } = entry;
+const t = useTranslations(locale);
+const { Content } = await render(text);
+const projects = (await getProjects(locale)).filter((project) => project.meta.company === slug);
+---
+
+<BaseLayout
+  locale={locale}
+  path={`/experience/${slug}`}
+  title={text.data.company}
+  description={text.data.summary}
+>
+  <PageHeader title={text.data.company}>
+    <BackLink slot="before" locale={locale} path="/experience" label={t('Experience')} />
+    <p>{text.data.role}</p>
+    <Period locale={locale} period={meta.period} />
+    {meta.website && (
+      <p>
+        <a href={meta.website}>{t('Visit website')}</a>
+      </p>
+    )}
+  </PageHeader>
+  <div class="container body">
+    <Prose>
+      <Content />
+    </Prose>
+  </div>
+  {projects.length > 0 && (
+    <Section title={t('Projects')}>
+      <CardGrid>
+        {projects.map((project) => (
+          <ProjectCard locale={locale} project={project} headingLevel="h3" />
+        ))}
+      </CardGrid>
+    </Section>
+  )}
+</BaseLayout>
+
+<style>
+  .body {
+    margin-block-start: var(--space-l);
+  }
+</style>
