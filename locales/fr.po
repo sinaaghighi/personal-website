@@ -45,6 +45,7 @@ msgstr "Entreprise"
 
 #: src/config/site.ts
 #: src/pages/[...locale]/contact.astro
+#: src/pages/[...locale]/index.astro
 #: src/pages/[...locale]/services.astro
 msgid "Contact"
 msgstr "Contact"
@@ -104,6 +105,7 @@ msgstr "Langue"
 msgid "Languages"
 msgstr "Langues"
 
+#: src/pages/[...locale]/index.astro
 #: src/pages/[...locale]/rss.xml.ts
 msgid "Latest posts"
 msgstr "Derniers articles"
@@ -164,6 +166,10 @@ msgstr "Période"
 msgid "Politics & Society"
 msgstr "Politique et société"
 
+#: src/pages/[...locale]/index.astro
+msgid "Portrait of Sina Aghighi"
+msgstr "Portrait de Sina Aghighi"
+
 #: src/config/site.ts
 msgid "Privacy Policy"
 msgstr "Politique de confidentialité"
@@ -186,6 +192,14 @@ msgstr "Rôle"
 #: src/components/Footer.astro
 msgid "RSS feed"
 msgstr "Flux RSS"
+
+#: src/pages/[...locale]/index.astro
+msgid "See projects"
+msgstr "Voir les projets"
+
+#: src/pages/[...locale]/index.astro
+msgid "Selected projects"
+msgstr "Projets choisis"
 
 #: src/config/site.ts
 #: src/pages/[...locale]/services.astro
@@ -232,6 +246,10 @@ msgstr "Conseil technique"
 #: src/config/site.ts
 msgid "Technology"
 msgstr "Technologie"
+
+#: src/pages/[...locale]/index.astro
+msgid "The introduction will be written soon."
+msgstr "La présentation sera bientôt rédigée."
 
 #: src/components/ThemeToggle.astro
 msgid "Theme"
@@ -281,6 +299,10 @@ msgstr "Développement web"
 #: src/pages/[...locale]/services.astro
 msgid "What I offer"
 msgstr "Ce que je propose"
+
+#: src/pages/[...locale]/index.astro
+msgid "What I work on"
+msgstr "Mes domaines"
 
 #: src/pages/[...locale]/experience/index.astro
 msgid "Work"
