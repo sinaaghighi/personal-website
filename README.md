@@ -9,7 +9,8 @@ The source code of [sinaaghighi.com](https://sinaaghighi.com), a static website 
 - Every page has its own address and its own HTML file
 - English, Persian (right to left), French and German
 - Blog with categories, tags, a table of contents and an RSS feed per language
-- Light and dark themes that follow the device, with a manual switch
+- Search in every language, without a server
+- Light and dark themes that follow the device, with a menu to choose one
 - Imperial and Solar Hijri dates in Persian
 - No requests to other servers, enforced by a content security policy
 
@@ -104,6 +105,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 | Texts in `src/content/` and `locales/` | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt)         |
 | Vazirmatn                              | [OFL 1.1](src/assets/fonts/OFL-Vazirmatn.txt)     |
 | JetBrains Mono                         | [OFL 1.1](src/assets/fonts/OFL-JetBrainsMono.txt) |
-| Icons from Pixelarticons               | [MIT](src/assets/icons/LICENSE-Pixelarticons.txt) |
+| Icons from Tabler Icons                | [MIT](src/assets/icons/LICENSE-Tabler-Icons.txt)  |
 
 All rights are reserved for anything this table does not list.
