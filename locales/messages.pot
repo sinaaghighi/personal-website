@@ -13,13 +13,19 @@ msgstr ""
 msgid "All posts"
 msgstr ""
 
+#: src/components/Post.astro
 #: src/config/site.ts
 #: src/layouts/BaseLayout.astro
+#: src/pages/[...locale]/blog/index.astro
 msgid "Blog"
 msgstr ""
 
 #: src/components/PostList.astro
 msgid "Categories"
+msgstr ""
+
+#: src/components/Post.astro
+msgid "Category"
 msgstr ""
 
 #: src/config/site.ts
@@ -106,6 +112,10 @@ msgstr ""
 msgid "Projects"
 msgstr ""
 
+#: src/components/Post.astro
+msgid "Published"
+msgstr ""
+
 #: src/components/Footer.astro
 msgid "RSS feed"
 msgstr ""
@@ -130,6 +140,10 @@ msgstr ""
 msgid "Table of contents"
 msgstr ""
 
+#: src/components/Post.astro
+msgid "Tags"
+msgstr ""
+
 #: src/config/site.ts
 msgid "Technical Consulting"
 msgstr ""
@@ -144,6 +158,10 @@ msgstr ""
 
 #: src/components/NotFound.astro
 msgid "This address does not exist. The page may have moved."
+msgstr ""
+
+#: src/components/Post.astro
+msgid "Updated"
 msgstr ""
 
 #: src/components/ThemeToggle.astro
