@@ -34,6 +34,10 @@ msgstr ""
 msgid "Front-end Development"
 msgstr ""
 
+#: src/components/NotFound.astro
+msgid "Go to the home page"
+msgstr ""
+
 #: src/components/Header.astro
 msgid "Home"
 msgstr ""
@@ -68,6 +72,10 @@ msgstr ""
 
 #: src/config/site.ts
 msgid "One-to-One Lessons"
+msgstr ""
+
+#: src/components/NotFound.astro
+msgid "Page not found"
 msgstr ""
 
 #: src/config/site.ts
@@ -116,6 +124,10 @@ msgstr ""
 
 #: src/components/ThemeToggle.astro
 msgid "Theme"
+msgstr ""
+
+#: src/components/NotFound.astro
+msgid "This address does not exist. The page may have moved."
 msgstr ""
 
 #: src/components/ThemeToggle.astro
