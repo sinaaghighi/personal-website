@@ -1,0 +1,99 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import type { MarkdownHeading } from 'astro';
+import type { Locale } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  headings: MarkdownHeading[];
+}
+
+/** Short posts do not need a table of contents. */
+const MINIMUM_HEADINGS = 3;
+
+const { locale, headings } = Astro.props;
+const t = useTranslations(locale);
+const listed = headings.filter(({ depth }) => depth === 2 || depth === 3);
+const sections: { heading: MarkdownHeading; children: MarkdownHeading[] }[] = [];
+for (const heading of listed) {
+  if (heading.depth === 2) sections.push({ heading, children: [] });
+  else sections.at(-1)?.children.push(heading);
+}
+---
+
+{listed.length >= MINIMUM_HEADINGS && (
+  <nav aria-label={t('Table of contents')}>
+    <details open data-contents>
+      <summary>
+        {t('Table of contents')}
+        <Icon name="chevron-down" size={20} />
+      </summary>
+      <ol>
+        {sections.map(({ heading, children }) => (
+          <li>
+            <a href={`#${heading.slug}`}>{heading.text}</a>
+            {children.length > 0 && (
+              <ol>
+                {children.map((child) => (
+                  <li>
+                    <a href={`#${child.slug}`}>{child.text}</a>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </li>
+        ))}
+      </ol>
+    </details>
+  </nav>
+)}
+
+<script>
+  // Small screens start with the list closed, so the text stays close.
+  if (matchMedia('(max-width: 48rem)').matches) {
+    document.querySelector('details[data-contents]')?.removeAttribute('open');
+  }
+</script>
+
+<style>
+  nav {
+    max-inline-size: var(--measure);
+    border: var(--stroke) solid var(--ink);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: 2.75rem;
+    padding-inline: var(--space-m);
+    font-family: var(--font-display);
+    font-weight: 700;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  [open] summary :global(svg) {
+    transform: scaleY(-1);
+  }
+
+  ol {
+    margin: 0;
+    padding-inline-start: var(--space-m);
+    list-style: none;
+  }
+
+  details > ol {
+    padding-block-end: var(--space-s);
+  }
+
+  a {
+    display: inline-block;
+    padding-block: var(--unit);
+  }
+</style>

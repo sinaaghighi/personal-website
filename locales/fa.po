@@ -127,6 +127,10 @@ msgstr "رفتن به محتوا"
 msgid "Source code"
 msgstr "کد منبع"
 
+#: src/components/TableOfContents.astro
+msgid "Table of contents"
+msgstr "فهرست مطالب"
+
 #: src/config/site.ts
 msgid "Technical Consulting"
 msgstr "مشاورهٔ فنی"

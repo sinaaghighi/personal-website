@@ -127,6 +127,10 @@ msgstr "Aller au contenu"
 msgid "Source code"
 msgstr "Code source"
 
+#: src/components/TableOfContents.astro
+msgid "Table of contents"
+msgstr "Sommaire"
+
 #: src/config/site.ts
 msgid "Technical Consulting"
 msgstr "Conseil technique"
