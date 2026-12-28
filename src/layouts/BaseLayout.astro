@@ -1,0 +1,115 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import '@/styles/fonts.css';
+import '@/styles/tokens.css';
+import '@/styles/base.css';
+import jetbrainsMono from '@/assets/fonts/jetbrains-mono-variable.woff2?url';
+import vazirmatn from '@/assets/fonts/vazirmatn-variable.woff2?url';
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import SkipLink from '@/components/SkipLink.astro';
+import { SITE_NAME } from '@/config/site';
+import { DEFAULT_LOCALE, LOCALE_CODES, LOCALES, localizePath, type Locale } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+
+interface Props {
+  locale: Locale;
+  /** Address of the page without its language prefix, such as "/about". */
+  path: string;
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+  structuredData?: Record<string, unknown>;
+  /** Error pages have no translations to point search engines to. */
+  indexable?: boolean;
+}
+
+const {
+  locale,
+  path,
+  title,
+  description,
+  type = 'website',
+  structuredData,
+  indexable = true,
+} = Astro.props;
+const t = useTranslations(locale);
+const { dir, openGraph } = LOCALES[locale];
+const siteName = t(SITE_NAME);
+const pageTitle = title ? `${title} | ${siteName}` : siteName;
+const address = (code: Locale) => new URL(localizePath(path, code), Astro.site).href;
+
+// The site loads nothing from other servers, and the browser enforces it.
+const contentSecurityPolicy = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "img-src 'self'",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ');
+---
+
+<!doctype html>
+<html lang={locale} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {import.meta.env.PROD && (
+      <meta http-equiv="Content-Security-Policy" content={contentSecurityPolicy} />
+    )}
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+    <script is:inline src="/theme.js"></script>
+
+    {indexable ? (
+      <>
+        <link rel="canonical" href={address(locale)} />
+        {LOCALE_CODES.map((code) => (
+          <link rel="alternate" hreflang={code} href={address(code)} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={address(DEFAULT_LOCALE)} />
+      </>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title ?? siteName} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={address(locale)} />
+    <meta property="og:locale" content={openGraph} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${siteName}, ${t('Blog')}`}
+      href={localizePath('/rss.xml', locale)}
+    />
+    <link rel="preload" href={vazirmatn} as="font" type="font/woff2" crossorigin />
+    {locale !== 'fa' && (
+      <link rel="preload" href={jetbrainsMono} as="font" type="font/woff2" crossorigin />
+    )}
+    {structuredData && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')}
+      />
+    )}
+  </head>
+  <body>
+    <SkipLink locale={locale} />
+    <Header locale={locale} path={path} />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>
