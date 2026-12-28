@@ -22,6 +22,10 @@ msgstr "Contact"
 msgid "Content Management Systems"
 msgstr "Systèmes de gestion de contenu"
 
+#: src/components/ThemeToggle.astro
+msgid "Dark theme"
+msgstr "Thème sombre"
+
 #: src/config/site.ts
 msgid "Experience"
 msgstr "Expériences"
@@ -41,6 +45,10 @@ msgstr "Mentions légales"
 #: src/config/site.ts
 msgid "Licenses"
 msgstr "Licences"
+
+#: src/components/ThemeToggle.astro
+msgid "Light theme"
+msgstr "Thème clair"
 
 #: src/config/site.ts
 msgid "Linux System Administration"
@@ -85,6 +93,14 @@ msgstr "Conseil technique"
 #: src/config/site.ts
 msgid "Technology"
 msgstr "Technologie"
+
+#: src/components/ThemeToggle.astro
+msgid "Theme"
+msgstr "Thème"
+
+#: src/components/ThemeToggle.astro
+msgid "Use device theme"
+msgstr "Thème de l’appareil"
 
 #: src/config/site.ts
 msgid "Web Development"
