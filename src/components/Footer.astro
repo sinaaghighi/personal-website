@@ -1,8 +1,9 @@
 ---
 // SPDX-License-Identifier: GPL-3.0-or-later
-import { EMAIL, FOOTER_LINKS, SITE_NAME, SOCIAL_LINKS, SOURCE_URL } from '@/config/site';
+import { SITE_NAME, SOCIAL_LINKS, SOURCE_URL } from '@/config/site';
 import { localizePath, type Locale } from '@/i18n/locales';
 import { useTranslations } from '@/i18n/translate';
+import { getDocs } from '@/lib/content';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -11,35 +12,30 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+const docs = await getDocs(locale);
 ---
 
 <footer>
-  <div class="container columns">
-    <div>
-      <p class="name">{t(SITE_NAME)}</p>
-      <p>
-        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-      </p>
-    </div>
+  <div class="container">
+    <a class="name" href={localizePath('/', locale)}>
+      {t(SITE_NAME)}
+    </a>
 
     <ul role="list" class="links">
-      {FOOTER_LINKS.map(({ path, label }) => (
+      {docs.map(({ slug, text }) => (
         <li>
-          <a href={localizePath(path, locale)}>{t(label)}</a>
+          <a href={localizePath(`/docs/${slug}`, locale)}>{text.data.title}</a>
         </li>
       ))}
       <li>
-        <a href={localizePath('/rss.xml', locale)}>{t('RSS feed')}</a>
-      </li>
-      <li>
-        <a href={SOURCE_URL}>{t('Source code')}</a>
+        <a href={SOURCE_URL}>{t('Source Code')}</a>
       </li>
     </ul>
 
     <ul role="list" class="social">
       {SOCIAL_LINKS.map(({ name, url, icon }) => (
         <li>
-          <a href={url} rel="me noopener" aria-label={name} title={name}>
+          <a class="icon-button" href={url} rel="me noopener" aria-label={name} title={name}>
             <Icon name={icon} />
           </a>
         </li>
@@ -51,44 +47,44 @@ const t = useTranslations(locale);
 <style>
   footer {
     margin-block-start: var(--space-xl);
-    padding-block: var(--space-l);
-    border-block-start: var(--stroke) solid var(--ink);
-    font-size: var(--text-s);
+    border-block-start: 1px solid var(--line);
+    font-size: 0.97rem;
   }
 
-  .columns {
+  .container {
     display: flex;
     flex-wrap: wrap;
-    align-items: start;
+    align-items: center;
     justify-content: space-between;
-    gap: var(--space-m) var(--space-l);
+    gap: 0.75rem 2rem;
+    padding-block: 1.75rem;
+  }
+
+  .name,
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.5rem;
+    text-decoration: none;
   }
 
   .name {
-    font-family: var(--font-display);
     font-weight: 700;
+  }
+
+  .name:hover,
+  .links a:hover {
+    text-decoration: underline;
   }
 
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-s) var(--space-m);
+    gap: 0 1.5rem;
   }
 
   .social {
     display: flex;
-    margin-inline: calc(var(--unit) * -2.5);
-  }
-
-  .social a {
-    display: grid;
-    place-items: center;
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
-  }
-
-  .social a:hover {
-    background: var(--ink);
-    color: var(--paper);
+    margin-inline: -0.7rem;
   }
 </style>
