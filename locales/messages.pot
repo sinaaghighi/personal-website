@@ -9,9 +9,17 @@ msgstr ""
 msgid "About"
 msgstr ""
 
+#: src/components/PostList.astro
+msgid "All posts"
+msgstr ""
+
 #: src/config/site.ts
 #: src/layouts/BaseLayout.astro
 msgid "Blog"
+msgstr ""
+
+#: src/components/PostList.astro
+msgid "Categories"
 msgstr ""
 
 #: src/config/site.ts
@@ -64,6 +72,10 @@ msgstr ""
 
 #: src/components/Header.astro
 msgid "Main menu"
+msgstr ""
+
+#: src/components/PostList.astro
+msgid "No posts in this category yet."
 msgstr ""
 
 #: src/config/site.ts

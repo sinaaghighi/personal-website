@@ -1,0 +1,79 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { BLOG_CATEGORIES, type BlogCategory } from '@/config/site';
+import { localizePath, type Locale } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import type { Post } from '@/lib/content';
+import CardGrid from './CardGrid.astro';
+import PostCard from './PostCard.astro';
+
+interface Props {
+  locale: Locale;
+  posts: Post[];
+  category?: BlogCategory;
+}
+
+const { locale, posts, category } = Astro.props;
+const t = useTranslations(locale);
+const filters = [
+  { path: '/blog', label: t('All posts'), current: !category },
+  ...Object.entries(BLOG_CATEGORIES).map(([slug, label]) => ({
+    path: `/blog/${slug}`,
+    label: t(label),
+    current: slug === category,
+  })),
+];
+---
+
+<div class="container">
+  <nav aria-label={t('Categories')}>
+    <ul role="list">
+      {filters.map(({ path, label, current }) => (
+        <li>
+          <a href={localizePath(path, locale)} aria-current={current ? 'page' : undefined}>
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  {posts.length > 0 ? (
+    <CardGrid>
+      {posts.map((post) => (
+        <PostCard locale={locale} post={post} />
+      ))}
+    </CardGrid>
+  ) : (
+    <p>{t('No posts in this category yet.')}</p>
+  )}
+</div>
+
+<style>
+  .container {
+    display: grid;
+    gap: var(--space-m);
+    margin-block-start: var(--space-m);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--unit) * 2);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: var(--space-s);
+    border: var(--stroke) solid var(--ink);
+    font-size: var(--text-s);
+    text-decoration: none;
+  }
+
+  a:hover,
+  a[aria-current] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+</style>

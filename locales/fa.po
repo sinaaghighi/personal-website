@@ -10,10 +10,18 @@ msgstr ""
 msgid "About"
 msgstr "درباره"
 
+#: src/components/PostList.astro
+msgid "All posts"
+msgstr "همهٔ مقاله‌ها"
+
 #: src/config/site.ts
 #: src/layouts/BaseLayout.astro
 msgid "Blog"
 msgstr "بلاگ"
+
+#: src/components/PostList.astro
+msgid "Categories"
+msgstr "دسته‌بندی‌ها"
 
 #: src/config/site.ts
 msgid "Contact"
@@ -66,6 +74,10 @@ msgstr "مدیریت سیستم‌های لینوکسی"
 #: src/components/Header.astro
 msgid "Main menu"
 msgstr "منوی اصلی"
+
+#: src/components/PostList.astro
+msgid "No posts in this category yet."
+msgstr "هنوز مقاله‌ای در این دسته‌بندی منتشر نشده است."
 
 #: src/config/site.ts
 msgid "Notes"
