@@ -6,6 +6,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: src/config/site.ts
+#: src/pages/[...locale]/about.astro
 msgid "About"
 msgstr ""
 
@@ -15,6 +16,10 @@ msgstr ""
 
 #: src/config/projects.ts
 msgid "Archived"
+msgstr ""
+
+#: src/pages/[...locale]/about.astro
+msgid "Beyond work"
 msgstr ""
 
 #: src/components/Post.astro
@@ -49,6 +54,10 @@ msgstr ""
 msgid "Dark theme"
 msgstr ""
 
+#: src/pages/[...locale]/about.astro
+msgid "Education"
+msgstr ""
+
 #: src/components/ContactLinks.astro
 msgid "Email"
 msgstr ""
@@ -77,6 +86,10 @@ msgstr ""
 
 #: src/components/LanguageSwitcher.astro
 msgid "Language"
+msgstr ""
+
+#: src/pages/[...locale]/about.astro
+msgid "Languages"
 msgstr ""
 
 #: src/pages/[...locale]/rss.xml.ts
@@ -185,6 +198,10 @@ msgstr ""
 
 #: src/pages/[...locale]/projects/[slug].astro
 msgid "Status"
+msgstr ""
+
+#: src/pages/[...locale]/about.astro
+msgid "Story"
 msgstr ""
 
 #: src/components/TableOfContents.astro
