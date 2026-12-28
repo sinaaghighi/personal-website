@@ -18,4 +18,4 @@ Die Texte dieser Website stehen unter der Lizenz [Creative Commons Namensnennung
 
 ## Icons {#icons}
 
-Die Icons stammen von [Pixelarticons](https://github.com/halfmage/pixelarticons) und stehen unter der MIT-Lizenz.
+Die Icons stammen von [Tabler Icons](https://github.com/tabler/tabler-icons) und stehen unter der MIT-Lizenz.
