@@ -44,6 +44,7 @@ msgid "Company"
 msgstr "Entreprise"
 
 #: src/config/site.ts
+#: src/pages/[...locale]/services.astro
 msgid "Contact"
 msgstr "Contact"
 
@@ -80,6 +81,10 @@ msgstr "Aller à l’accueil"
 #: src/components/Header.astro
 msgid "Home"
 msgstr "Accueil"
+
+#: src/pages/[...locale]/services.astro
+msgid "How we work together"
+msgstr "Comment nous travaillons ensemble"
 
 #: src/config/projects.ts
 msgid "In progress"
@@ -177,6 +182,7 @@ msgid "RSS feed"
 msgstr "Flux RSS"
 
 #: src/config/site.ts
+#: src/pages/[...locale]/services.astro
 msgid "Services"
 msgstr "Services"
 
@@ -265,6 +271,10 @@ msgstr "Bénévolat"
 #: src/config/site.ts
 msgid "Web Development"
 msgstr "Développement web"
+
+#: src/pages/[...locale]/services.astro
+msgid "What I offer"
+msgstr "Ce que je propose"
 
 #: src/pages/[...locale]/experience/index.astro
 msgid "Work"
