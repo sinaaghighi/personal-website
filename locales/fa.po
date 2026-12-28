@@ -57,6 +57,11 @@ msgstr "سیستم‌های مدیریت محتوا"
 msgid "Dark theme"
 msgstr "حالت تیره"
 
+#: src/pages/[...locale]/docs/[slug].astro
+#: src/pages/[...locale]/docs/index.astro
+msgid "Docs"
+msgstr "مستندات"
+
 #: src/pages/[...locale]/about.astro
 msgid "Education"
 msgstr "تحصیلات"

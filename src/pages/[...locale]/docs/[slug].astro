@@ -1,0 +1,39 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { render } from 'astro:content';
+import BackLink from '@/components/BackLink.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Prose from '@/components/Prose.astro';
+import { useTranslations } from '@/i18n/translate';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { entryPaths, getDocs } from '@/lib/content';
+
+export const getStaticPaths = () => entryPaths(getDocs);
+
+const { locale, entry } = Astro.props;
+const { slug, text } = entry;
+const t = useTranslations(locale);
+const { Content } = await render(text);
+---
+
+<BaseLayout
+  locale={locale}
+  path={`/docs/${slug}`}
+  title={text.data.title}
+  description={text.data.description}
+>
+  <PageHeader title={text.data.title}>
+    <BackLink slot="before" locale={locale} path="/docs" label={t('Docs')} />
+  </PageHeader>
+  <div class="container body">
+    <Prose>
+      <Content />
+    </Prose>
+  </div>
+</BaseLayout>
+
+<style>
+  .body {
+    margin-block-start: var(--space-l);
+  }
+</style>

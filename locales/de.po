@@ -57,6 +57,11 @@ msgstr "Content-Management-Systeme"
 msgid "Dark theme"
 msgstr "Dunkles Design"
 
+#: src/pages/[...locale]/docs/[slug].astro
+#: src/pages/[...locale]/docs/index.astro
+msgid "Docs"
+msgstr "Dokumente"
+
 #: src/pages/[...locale]/about.astro
 msgid "Education"
 msgstr "Ausbildung"
