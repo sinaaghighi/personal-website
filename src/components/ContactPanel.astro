@@ -1,0 +1,62 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { EMAIL } from '@/config/site';
+import type { Locale } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const t = useTranslations(Astro.props.locale);
+---
+
+<section class="container">
+  <div class="box">
+    <div>
+      <h2>{t('Contact')}</h2>
+      <a class="address" href={`mailto:${EMAIL}`}>
+        {EMAIL}
+      </a>
+    </div>
+    <a class="button light" href={`mailto:${EMAIL}`}>
+      <Icon name="mail" size={18} />
+      {t('Send an email')}
+    </a>
+  </div>
+</section>
+
+<style>
+  section {
+    margin-block-start: var(--space-xl);
+  }
+
+  .box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    padding: 2.75rem 3rem;
+    border-radius: var(--radius-m);
+    background: linear-gradient(120deg, #007a6d, #00594f);
+    color: var(--on-fill);
+  }
+
+  .box :focus-visible {
+    outline-color: var(--on-fill);
+  }
+
+  .address {
+    display: inline-block;
+    margin-block-start: 0.35rem;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 64rem) {
+    .box {
+      padding: 2rem 1.5rem;
+    }
+  }
+</style>
