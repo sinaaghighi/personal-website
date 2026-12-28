@@ -10,10 +10,18 @@ msgstr ""
 msgid "About"
 msgstr "Über mich"
 
+#: src/components/PostList.astro
+msgid "All posts"
+msgstr "Alle Beiträge"
+
 #: src/config/site.ts
 #: src/layouts/BaseLayout.astro
 msgid "Blog"
 msgstr "Blog"
+
+#: src/components/PostList.astro
+msgid "Categories"
+msgstr "Kategorien"
 
 #: src/config/site.ts
 msgid "Contact"
@@ -66,6 +74,10 @@ msgstr "Linux-Systemadministration"
 #: src/components/Header.astro
 msgid "Main menu"
 msgstr "Hauptmenü"
+
+#: src/components/PostList.astro
+msgid "No posts in this category yet."
+msgstr "In dieser Kategorie gibt es noch keine Beiträge."
 
 #: src/config/site.ts
 msgid "Notes"
