@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.po linguist-language=Gettext-Catalog
+*.woff2 binary
+*.webp binary
