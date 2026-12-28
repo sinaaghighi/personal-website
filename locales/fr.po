@@ -14,14 +14,20 @@ msgstr "À propos"
 msgid "All posts"
 msgstr "Tous les articles"
 
+#: src/components/Post.astro
 #: src/config/site.ts
 #: src/layouts/BaseLayout.astro
+#: src/pages/[...locale]/blog/index.astro
 msgid "Blog"
 msgstr "Blog"
 
 #: src/components/PostList.astro
 msgid "Categories"
 msgstr "Catégories"
+
+#: src/components/Post.astro
+msgid "Category"
+msgstr "Catégorie"
 
 #: src/config/site.ts
 msgid "Contact"
@@ -107,6 +113,10 @@ msgstr "Politique de confidentialité"
 msgid "Projects"
 msgstr "Projets"
 
+#: src/components/Post.astro
+msgid "Published"
+msgstr "Publié"
+
 #: src/components/Footer.astro
 msgid "RSS feed"
 msgstr "Flux RSS"
@@ -131,6 +141,10 @@ msgstr "Code source"
 msgid "Table of contents"
 msgstr "Sommaire"
 
+#: src/components/Post.astro
+msgid "Tags"
+msgstr "Étiquettes"
+
 #: src/config/site.ts
 msgid "Technical Consulting"
 msgstr "Conseil technique"
@@ -146,6 +160,10 @@ msgstr "Thème"
 #: src/components/NotFound.astro
 msgid "This address does not exist. The page may have moved."
 msgstr "Cette adresse n’existe pas. La page a peut-être été déplacée."
+
+#: src/components/Post.astro
+msgid "Updated"
+msgstr "Mis à jour"
 
 #: src/components/ThemeToggle.astro
 msgid "Use device theme"

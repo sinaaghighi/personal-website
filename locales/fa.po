@@ -14,14 +14,20 @@ msgstr "درباره"
 msgid "All posts"
 msgstr "همهٔ مقاله‌ها"
 
+#: src/components/Post.astro
 #: src/config/site.ts
 #: src/layouts/BaseLayout.astro
+#: src/pages/[...locale]/blog/index.astro
 msgid "Blog"
 msgstr "بلاگ"
 
 #: src/components/PostList.astro
 msgid "Categories"
 msgstr "دسته‌بندی‌ها"
+
+#: src/components/Post.astro
+msgid "Category"
+msgstr "دسته‌بندی"
 
 #: src/config/site.ts
 msgid "Contact"
@@ -107,6 +113,10 @@ msgstr "سیاست حریم خصوصی"
 msgid "Projects"
 msgstr "پروژه‌ها"
 
+#: src/components/Post.astro
+msgid "Published"
+msgstr "انتشار"
+
 #: src/components/Footer.astro
 msgid "RSS feed"
 msgstr "خوراک RSS"
@@ -131,6 +141,10 @@ msgstr "کد منبع"
 msgid "Table of contents"
 msgstr "فهرست مطالب"
 
+#: src/components/Post.astro
+msgid "Tags"
+msgstr "برچسب‌ها"
+
 #: src/config/site.ts
 msgid "Technical Consulting"
 msgstr "مشاورهٔ فنی"
@@ -146,6 +160,10 @@ msgstr "حالت نمایش"
 #: src/components/NotFound.astro
 msgid "This address does not exist. The page may have moved."
 msgstr "این نشانی وجود ندارد. شاید صفحه جابه‌جا شده باشد."
+
+#: src/components/Post.astro
+msgid "Updated"
+msgstr "به‌روزرسانی"
 
 #: src/components/ThemeToggle.astro
 msgid "Use device theme"
