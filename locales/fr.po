@@ -18,6 +18,7 @@ msgstr "Tous les articles"
 #: src/config/site.ts
 #: src/layouts/BaseLayout.astro
 #: src/pages/[...locale]/blog/index.astro
+#: src/pages/[...locale]/rss.xml.ts
 msgid "Blog"
 msgstr "Blog"
 
@@ -60,6 +61,10 @@ msgstr "Accueil"
 #: src/components/LanguageSwitcher.astro
 msgid "Language"
 msgstr "Langue"
+
+#: src/pages/[...locale]/rss.xml.ts
+msgid "Latest posts"
+msgstr "Derniers articles"
 
 #: src/config/site.ts
 msgid "Legal Notice"
