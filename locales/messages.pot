@@ -10,6 +10,7 @@ msgid "About"
 msgstr ""
 
 #: src/config/site.ts
+#: src/layouts/BaseLayout.astro
 msgid "Blog"
 msgstr ""
 
@@ -95,6 +96,10 @@ msgstr ""
 
 #: src/config/site.ts
 msgid "Sina Aghighi"
+msgstr ""
+
+#: src/components/SkipLink.astro
+msgid "Skip to content"
 msgstr ""
 
 #: src/components/Footer.astro

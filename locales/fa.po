@@ -11,6 +11,7 @@ msgid "About"
 msgstr "درباره"
 
 #: src/config/site.ts
+#: src/layouts/BaseLayout.astro
 msgid "Blog"
 msgstr "بلاگ"
 
@@ -97,6 +98,10 @@ msgstr "خدمات"
 #: src/config/site.ts
 msgid "Sina Aghighi"
 msgstr "سینا عقیقی"
+
+#: src/components/SkipLink.astro
+msgid "Skip to content"
+msgstr "رفتن به محتوا"
 
 #: src/components/Footer.astro
 msgid "Source code"
