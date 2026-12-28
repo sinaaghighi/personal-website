@@ -33,6 +33,10 @@ msgstr ""
 msgid "Front-end Development"
 msgstr ""
 
+#: src/components/Header.astro
+msgid "Home"
+msgstr ""
+
 #: src/components/LanguageSwitcher.astro
 msgid "Language"
 msgstr ""
@@ -51,6 +55,10 @@ msgstr ""
 
 #: src/config/site.ts
 msgid "Linux System Administration"
+msgstr ""
+
+#: src/components/Header.astro
+msgid "Main menu"
 msgstr ""
 
 #: src/config/site.ts

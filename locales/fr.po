@@ -34,6 +34,10 @@ msgstr "Expériences"
 msgid "Front-end Development"
 msgstr "Développement front-end"
 
+#: src/components/Header.astro
+msgid "Home"
+msgstr "Accueil"
+
 #: src/components/LanguageSwitcher.astro
 msgid "Language"
 msgstr "Langue"
@@ -53,6 +57,10 @@ msgstr "Thème clair"
 #: src/config/site.ts
 msgid "Linux System Administration"
 msgstr "Administration de systèmes Linux"
+
+#: src/components/Header.astro
+msgid "Main menu"
+msgstr "Menu principal"
 
 #: src/config/site.ts
 msgid "Notes"
