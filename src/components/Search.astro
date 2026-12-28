@@ -1,0 +1,253 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { localizePath, type Locale } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<button
+  class="icon-button open"
+  type="button"
+  title={t('Search')}
+  aria-label={t('Search')}
+  aria-haspopup="dialog"
+  data-search-open
+>
+  <Icon name="search" />
+</button>
+
+<dialog
+  aria-label={t('Search')}
+  data-search
+  data-index={localizePath('/search.json', locale)}
+  data-empty={t('No results. Try another word.')}
+  data-failed={t('The search could not load. Check your connection and try again.')}
+>
+  <div class="field" role="search">
+    <Icon name="search" />
+    <input
+      type="search"
+      placeholder={t('Search')}
+      aria-label={t('Search')}
+      autocomplete="off"
+      spellcheck="false"
+      enterkeyhint="go"
+    />
+    <button class="icon-button" type="button" aria-label={t('Close')} data-search-close>
+      <Icon name="close" />
+    </button>
+  </div>
+  <p class="message" role="status" hidden></p>
+  <ul role="list"></ul>
+</dialog>
+
+<script>
+  import { search } from '@/lib/search';
+  import type { SearchItem } from '@/pages/[...locale]/search.json';
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-search]')!;
+  const input = dialog.querySelector('input')!;
+  const list = dialog.querySelector('ul')!;
+  const message = dialog.querySelector<HTMLElement>('.message')!;
+  let items: SearchItem[] | undefined;
+
+  async function loadItems() {
+    if (items) return;
+    const response = await fetch(dialog.dataset.index!);
+    if (!response.ok) throw new Error(`Search index: ${response.status}`);
+    items = (await response.json()) as SearchItem[];
+  }
+
+  function showMessage(text = '') {
+    message.textContent = text;
+    message.hidden = !text;
+  }
+
+  async function showResults() {
+    const query = input.value;
+    try {
+      await loadItems();
+    } catch {
+      showMessage(dialog.dataset.failed);
+      return;
+    }
+    if (query !== input.value) return;
+    const results = search(items!, query);
+    list.replaceChildren(
+      ...results.map(({ title, kind, url }) => {
+        const link = document.createElement('a');
+        const type = document.createElement('span');
+        const entry = document.createElement('li');
+        link.href = url;
+        link.append(title, type);
+        type.textContent = kind;
+        entry.append(link);
+        return entry;
+      }),
+    );
+    showMessage(query.trim() && results.length === 0 ? dialog.dataset.empty : '');
+  }
+
+  function openSearch() {
+    if (dialog.open) return;
+    input.value = '';
+    list.replaceChildren();
+    showMessage();
+    dialog.showModal();
+    input.focus();
+    loadItems().catch(() => showMessage(dialog.dataset.failed));
+  }
+
+  document.querySelector('[data-search-open]')!.addEventListener('click', openSearch);
+  dialog.querySelector('[data-search-close]')!.addEventListener('click', () => dialog.close());
+  input.addEventListener('input', () => void showResults());
+
+  dialog.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    if (target === dialog || target.closest('a')) dialog.close();
+  });
+
+  // Arrow keys move through the results, and Enter in the field opens the first one.
+  dialog.addEventListener('keydown', (event) => {
+    const links = [...list.querySelectorAll('a')];
+    if (event.key === 'Enter' && event.target === input && !event.isComposing) {
+      links[0]?.click();
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      const index = links.indexOf(document.activeElement as HTMLAnchorElement) + step;
+      (index < 0 ? input : links[Math.min(index, links.length - 1)])?.focus();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const typing = (event.target as Element).closest('input, textarea, [contenteditable]');
+    const shortcut = event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey);
+    const slash = event.key === '/' && !typing && !event.ctrlKey && !event.metaKey;
+    if (!shortcut && !slash) return;
+    event.preventDefault();
+    openSearch();
+  });
+</script>
+
+<style>
+  /* The search needs JavaScript, so its button stays hidden without it. */
+  .open {
+    display: none;
+  }
+
+  :global(.js) .open {
+    display: grid;
+  }
+
+  dialog {
+    inline-size: min(100% - 2rem, 40rem);
+    margin: 12vh auto auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    box-shadow: 0 40px 90px -30px rgb(15 20 60 / 0.7);
+    color: var(--ink);
+    opacity: 0;
+    translate: 0 -14px;
+    transition:
+      opacity 0.2s,
+      translate 0.25s var(--ease),
+      display 0.25s allow-discrete,
+      overlay 0.25s allow-discrete;
+  }
+
+  dialog[open] {
+    opacity: 1;
+    translate: 0;
+  }
+
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      translate: 0 -14px;
+    }
+  }
+
+  dialog::backdrop {
+    background: rgb(15 22 66 / 0.45);
+    backdrop-filter: blur(3px);
+  }
+
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding-inline: 1.25rem 0.75rem;
+    color: var(--primary);
+  }
+
+  input {
+    flex: 1;
+    min-inline-size: 0;
+    block-size: 3.75rem;
+    border: 0;
+    outline: none;
+    background: none;
+    color: var(--ink);
+    font-size: 1.15rem;
+  }
+
+  .field:has(input:focus-visible) {
+    box-shadow: inset 0 -2px var(--primary);
+  }
+
+  input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .message {
+    padding: 1rem 1.25rem;
+    color: var(--muted);
+  }
+
+  ul {
+    max-block-size: 50vh;
+    overflow-y: auto;
+  }
+
+  ul:not(:empty) {
+    padding: 0.5rem;
+    border-block-start: 1px solid var(--line);
+  }
+
+  ul :global(a) {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--radius-s);
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  ul :global(a:is(:hover, :focus-visible)) {
+    outline-offset: -3px;
+    background: var(--tint);
+  }
+
+  ul :global(a span) {
+    flex: none;
+    color: var(--muted);
+    font-weight: 400;
+  }
+</style>
