@@ -43,6 +43,7 @@ msgid "Company"
 msgstr ""
 
 #: src/config/site.ts
+#: src/pages/[...locale]/services.astro
 msgid "Contact"
 msgstr ""
 
@@ -78,6 +79,10 @@ msgstr ""
 
 #: src/components/Header.astro
 msgid "Home"
+msgstr ""
+
+#: src/pages/[...locale]/services.astro
+msgid "How we work together"
 msgstr ""
 
 #: src/config/projects.ts
@@ -176,6 +181,7 @@ msgid "RSS feed"
 msgstr ""
 
 #: src/config/site.ts
+#: src/pages/[...locale]/services.astro
 msgid "Services"
 msgstr ""
 
@@ -263,6 +269,10 @@ msgstr ""
 
 #: src/config/site.ts
 msgid "Web Development"
+msgstr ""
+
+#: src/pages/[...locale]/services.astro
+msgid "What I offer"
 msgstr ""
 
 #: src/pages/[...locale]/experience/index.astro
