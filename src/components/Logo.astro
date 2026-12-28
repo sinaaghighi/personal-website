@@ -1,0 +1,21 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import source from '@/assets/logo/logo-dark.svg?raw';
+
+interface Props {
+  height?: number;
+}
+
+const { height = 36 } = Astro.props;
+const shapes = source.replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, '');
+---
+
+<svg
+  height={height}
+  width={(height * 380) / 180}
+  viewBox="0 0 380 180"
+  fill="currentColor"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  set:html={shapes}
+/>
