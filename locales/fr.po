@@ -44,6 +44,7 @@ msgid "Company"
 msgstr "Entreprise"
 
 #: src/config/site.ts
+#: src/pages/[...locale]/contact.astro
 #: src/pages/[...locale]/services.astro
 msgid "Contact"
 msgstr "Contact"

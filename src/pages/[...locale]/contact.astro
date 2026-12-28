@@ -1,0 +1,29 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import ContactLinks from '@/components/ContactLinks.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { LOCATION } from '@/config/site';
+import { localePaths } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = localePaths;
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<BaseLayout locale={locale} path="/contact" title={t('Contact')}>
+  <PageHeader title={t('Contact')}>
+    <p class="muted">{t(LOCATION)}</p>
+  </PageHeader>
+  <div class="container links">
+    <ContactLinks locale={locale} />
+  </div>
+</BaseLayout>
+
+<style>
+  .links {
+    padding-block-start: var(--space-m);
+  }
+</style>
