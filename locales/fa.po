@@ -34,6 +34,10 @@ msgstr "تجربه‌ها"
 msgid "Front-end Development"
 msgstr "توسعهٔ فرانت‌اند"
 
+#: src/components/Header.astro
+msgid "Home"
+msgstr "خانه"
+
 #: src/components/LanguageSwitcher.astro
 msgid "Language"
 msgstr "زبان"
@@ -53,6 +57,10 @@ msgstr "حالت روشن"
 #: src/config/site.ts
 msgid "Linux System Administration"
 msgstr "مدیریت سیستم‌های لینوکسی"
+
+#: src/components/Header.astro
+msgid "Main menu"
+msgstr "منوی اصلی"
 
 #: src/config/site.ts
 msgid "Notes"

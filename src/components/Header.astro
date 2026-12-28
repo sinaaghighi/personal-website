@@ -1,0 +1,176 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { NAVIGATION, SITE_NAME } from '@/config/site';
+import { localizePath, type Locale } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import Icon from './Icon.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import Logo from './Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+const t = useTranslations(locale);
+const links = NAVIGATION.map((item) => ({
+  href: localizePath(item.path, locale),
+  label: t(item.label),
+  current: path === item.path ? 'page' : path.startsWith(`${item.path}/`) ? 'true' : undefined,
+})) as { href: string; label: string; current: 'page' | 'true' | undefined }[];
+---
+
+<header>
+  <div class="container bar">
+    <a
+      class="home"
+      href={localizePath('/', locale)}
+      aria-label={`${t(SITE_NAME)}, ${t('Home')}`}
+      aria-current={path === '/' ? 'page' : undefined}
+    >
+      <Logo />
+    </a>
+
+    <nav class="wide" aria-label={t('Main menu')}>
+      <ul role="list">
+        {links.map(({ href, label, current }) => (
+          <li>
+            <a href={href} aria-current={current}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <LanguageSwitcher locale={locale} path={path} />
+
+    <details class="narrow" data-dropdown>
+      <summary aria-label={t('Main menu')}>
+        <Icon name="menu" />
+      </summary>
+      <nav aria-label={t('Main menu')}>
+        <ul role="list">
+          {links.map(({ href, label, current }) => (
+            <li>
+              <a href={href} aria-current={current}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <ThemeToggle locale={locale} />
+      </nav>
+    </details>
+
+    <div class="wide">
+      <ThemeToggle locale={locale} />
+    </div>
+  </div>
+</header>
+
+<script>
+  const dropdowns = document.querySelectorAll<HTMLDetailsElement>('details[data-dropdown]');
+
+  document.addEventListener('click', (event) => {
+    for (const dropdown of dropdowns) {
+      if (!dropdown.contains(event.target as Node)) dropdown.open = false;
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    for (const dropdown of dropdowns) {
+      if (!dropdown.open) continue;
+      dropdown.open = false;
+      dropdown.querySelector('summary')?.focus();
+    }
+  });
+</script>
+
+<style>
+  header {
+    border-block-end: var(--stroke) solid var(--ink);
+  }
+
+  .bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    min-block-size: 4.5rem;
+  }
+
+  .home {
+    margin-inline-end: auto;
+    color: inherit;
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: var(--space-s);
+    font-family: var(--font-display);
+    font-size: var(--text-s);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  nav a[aria-current] {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+
+  .wide ul {
+    display: flex;
+  }
+
+  .narrow {
+    display: none;
+  }
+
+  .narrow summary {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: var(--stroke) solid var(--ink);
+    list-style: none;
+  }
+
+  .narrow summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .narrow nav {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    z-index: 1;
+    padding: var(--space-s);
+    border: var(--stroke) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .narrow nav a {
+    font-size: var(--text-m);
+  }
+
+  @media (max-width: 64rem) {
+    .wide {
+      display: none;
+    }
+
+    .narrow {
+      display: block;
+    }
+  }
+</style>
