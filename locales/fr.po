@@ -57,6 +57,11 @@ msgstr "Systèmes de gestion de contenu"
 msgid "Dark theme"
 msgstr "Thème sombre"
 
+#: src/pages/[...locale]/docs/[slug].astro
+#: src/pages/[...locale]/docs/index.astro
+msgid "Docs"
+msgstr "Documents"
+
 #: src/pages/[...locale]/about.astro
 msgid "Education"
 msgstr "Formation"

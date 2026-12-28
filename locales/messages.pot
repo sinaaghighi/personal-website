@@ -56,6 +56,11 @@ msgstr ""
 msgid "Dark theme"
 msgstr ""
 
+#: src/pages/[...locale]/docs/[slug].astro
+#: src/pages/[...locale]/docs/index.astro
+msgid "Docs"
+msgstr ""
+
 #: src/pages/[...locale]/about.astro
 msgid "Education"
 msgstr ""
