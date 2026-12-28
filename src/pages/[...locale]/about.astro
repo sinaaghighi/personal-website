@@ -1,0 +1,24 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import PageHeader from '@/components/PageHeader.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import Section from '@/components/Section.astro';
+import { localePaths } from '@/i18n/locales';
+import { N_, useTranslations } from '@/i18n/translate';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = localePaths;
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const sections = [N_('Story'), N_('Education'), N_('Languages'), N_('Beyond work')];
+---
+
+<BaseLayout locale={locale} path="/about" title={t('About')}>
+  <PageHeader title={t('About')} />
+  {sections.map((title) => (
+    <Section title={t(title)}>
+      <Placeholder locale={locale} />
+    </Section>
+  ))}
+</BaseLayout>
