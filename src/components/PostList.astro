@@ -4,8 +4,8 @@ import { BLOG_CATEGORIES, type BlogCategory } from '@/config/site';
 import { localizePath, type Locale } from '@/i18n/locales';
 import { useTranslations } from '@/i18n/translate';
 import type { Post } from '@/lib/content';
-import CardGrid from './CardGrid.astro';
-import PostCard from './PostCard.astro';
+import Icon from './Icon.astro';
+import PostRows from './PostRows.astro';
 
 interface Props {
   locale: Locale;
@@ -17,7 +17,7 @@ const { locale, posts, category } = Astro.props;
 const t = useTranslations(locale);
 const filters = [
   { path: '/blog', label: t('All posts'), current: !category },
-  ...Object.entries(BLOG_CATEGORIES).map(([slug, label]) => ({
+  ...Object.entries(BLOG_CATEGORIES).map(([slug, { label }]) => ({
     path: `/blog/${slug}`,
     label: t(label),
     current: slug === category,
@@ -26,25 +26,27 @@ const filters = [
 ---
 
 <div class="container">
-  <nav aria-label={t('Categories')}>
-    <ul role="list">
-      {filters.map(({ path, label, current }) => (
-        <li>
-          <a href={localizePath(path, locale)} aria-current={current ? 'page' : undefined}>
-            {label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
+  <div class="bar">
+    <nav aria-label={t('Categories')}>
+      <ul role="list">
+        {filters.map(({ path, label, current }) => (
+          <li>
+            <a href={localizePath(path, locale)} aria-current={current ? 'page' : undefined}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a class="feed" href={localizePath('/rss.xml', locale)}>
+      <Icon name="rss" size={18} />
+      {t('RSS feed')}
+    </a>
+  </div>
   {posts.length > 0 ? (
-    <CardGrid>
-      {posts.map((post) => (
-        <PostCard locale={locale} post={post} />
-      ))}
-    </CardGrid>
+    <PostRows locale={locale} posts={posts} />
   ) : (
-    <p>{t('No posts in this category yet.')}</p>
+    <p class="muted">{t('No posts in this category yet.')}</p>
   )}
 </div>
 
@@ -52,28 +54,53 @@ const filters = [
   .container {
     display: grid;
     gap: var(--space-m);
-    margin-block-start: var(--space-m);
+    margin-block-start: 2.5rem;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
   }
 
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: calc(var(--unit) * 2);
+    gap: 0.5rem;
   }
 
-  a {
+  li a {
     display: flex;
     align-items: center;
-    min-block-size: 2.75rem;
-    padding-inline: var(--space-s);
-    border: var(--stroke) solid var(--ink);
+    min-block-size: 2.5rem;
+    padding-inline: 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
     font-size: var(--text-s);
     text-decoration: none;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
   }
 
-  a:hover,
-  a[aria-current] {
-    background: var(--ink);
-    color: var(--paper);
+  li a:hover {
+    border-color: var(--primary);
+  }
+
+  li a[aria-current] {
+    border-color: var(--fill-primary);
+    background: var(--fill-primary);
+    color: var(--on-fill);
+  }
+
+  .feed {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: 2.5rem;
+    font-size: var(--text-s);
   }
 </style>

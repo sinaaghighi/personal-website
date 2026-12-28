@@ -8,8 +8,7 @@ import { useTranslations } from '@/i18n/translate';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import type { Post } from '@/lib/content';
 import Cover from './Cover.astro';
-import PageHeader from './PageHeader.astro';
-import BackLink from './BackLink.astro';
+import PageHero from './PageHero.astro';
 import Prose from './Prose.astro';
 import TableOfContents from './TableOfContents.astro';
 
@@ -23,6 +22,7 @@ const { slug, text, meta } = post;
 const t = useTranslations(locale);
 const { Content, headings } = await render(text);
 const path = `/blog/${slug}`;
+const category = { label: t(BLOG_CATEGORIES[meta.category].label), path: `/blog/${meta.category}` };
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -48,76 +48,66 @@ const structuredData = {
   structuredData={structuredData}
 >
   <article>
-    <PageHeader title={text.data.title}>
-      <BackLink slot="before" locale={locale} path="/blog" label={t('Blog')} />
-      <p>{text.data.description}</p>
-      <dl>
-        <div>
-          <dt>{t('Published')}</dt>
-          <dd>
-            <time datetime={isoDate(meta.publishedAt)}>{formatDate(meta.publishedAt, locale)}</time>
-          </dd>
+    <PageHero
+      locale={locale}
+      title={text.data.title}
+      description={text.data.description}
+      crumbs={[{ label: t('Blog'), path: '/blog' }, category, { label: text.data.title, path }]}
+    >
+      <p>
+        <time datetime={isoDate(meta.publishedAt)}>{formatDate(meta.publishedAt, locale)}</time>
+      </p>
+      {meta.updatedAt && (
+        <p>
+          {`${t('Updated')}: `}
+          <time datetime={isoDate(meta.updatedAt)}>{formatDate(meta.updatedAt, locale)}</time>
+        </p>
+      )}
+    </PageHero>
+    <div class="container">
+      {meta.cover && (
+        <div class="cover">
+          <Cover image={meta.cover} alt={text.data.coverAlt} eager />
         </div>
-        {meta.updatedAt && (
-          <div>
-            <dt>{t('Updated')}</dt>
-            <dd>
-              <time datetime={isoDate(meta.updatedAt)}>{formatDate(meta.updatedAt, locale)}</time>
-            </dd>
-          </div>
-        )}
-        <div>
-          <dt>{t('Category')}</dt>
-          <dd>
-            <a href={localizePath(`/blog/${meta.category}`, locale)}>
-              {t(BLOG_CATEGORIES[meta.category])}
-            </a>
-          </dd>
-        </div>
-        {meta.tags.length > 0 && (
-          <div>
-            <dt>{t('Tags')}</dt>
-            <dd>{meta.tags.join(locale === 'fa' ? '، ' : ', ')}</dd>
-          </div>
-        )}
-      </dl>
-    </PageHeader>
-    <div class="container stack body">
-      <div class="cover">
-        <Cover slug={slug} image={meta.cover} alt={text.data.coverAlt} eager />
-      </div>
+      )}
       <TableOfContents locale={locale} headings={headings} />
       <Prose>
         <Content />
       </Prose>
+      {meta.tags.length > 0 && (
+        <ul role="list" aria-label={t('Tags')}>
+          {meta.tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      )}
     </div>
   </article>
 </BaseLayout>
 
 <style>
-  dl {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-s) var(--space-l);
-    margin: 0;
-    font-size: var(--text-s);
-  }
-
-  dt {
-    font-family: var(--font-display);
-    font-weight: 700;
-  }
-
-  dd {
-    margin: 0;
-    color: var(--ink-muted);
-  }
-
-  .body {
-    margin-block-start: var(--space-l);
+  .container {
+    display: grid;
+    gap: 2.5rem;
+    margin-block-start: 3rem;
   }
 
   .cover {
     max-inline-size: var(--measure);
+    overflow: hidden;
+    border-radius: var(--radius-m);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  li {
+    padding: 0.15rem 0.7rem;
+    border-radius: var(--radius-s);
+    background: var(--tint);
+    font-size: var(--text-s);
   }
 </style>

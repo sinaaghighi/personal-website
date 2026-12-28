@@ -1,6 +1,6 @@
 ---
 // SPDX-License-Identifier: GPL-3.0-or-later
-import PageHeader from '@/components/PageHeader.astro';
+import PageHero from '@/components/PageHero.astro';
 import Post from '@/components/Post.astro';
 import PostList from '@/components/PostList.astro';
 import { BLOG_CATEGORIES, type BlogCategory } from '@/config/site';
@@ -29,6 +29,7 @@ export async function getStaticPaths() {
 
 const { locale, category, entry } = Astro.props;
 const t = useTranslations(locale);
+const categoryName = category ? t(BLOG_CATEGORIES[category].label) : '';
 const posts = category
   ? (await getPosts(locale)).filter(({ meta }) => meta.category === category)
   : [];
@@ -36,8 +37,15 @@ const posts = category
 
 {entry && <Post locale={locale} post={entry} />}
 {category && (
-  <BaseLayout locale={locale} path={`/blog/${category}`} title={t(BLOG_CATEGORIES[category])}>
-    <PageHeader title={t(BLOG_CATEGORIES[category])} />
+  <BaseLayout locale={locale} path={`/blog/${category}`} title={categoryName}>
+    <PageHero
+      locale={locale}
+      title={categoryName}
+      crumbs={[
+        { label: t('Blog'), path: '/blog' },
+        { label: categoryName, path: `/blog/${category}` },
+      ]}
+    />
     <PostList locale={locale} posts={posts} category={category} />
   </BaseLayout>
 )}
