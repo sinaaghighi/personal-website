@@ -55,6 +55,8 @@ msgid "Email"
 msgstr "E-Mail"
 
 #: src/config/site.ts
+#: src/pages/[...locale]/experience/[slug].astro
+#: src/pages/[...locale]/experience/index.astro
 msgid "Experience"
 msgstr "Erfahrung"
 
@@ -143,6 +145,7 @@ msgid "Privacy Policy"
 msgstr "Datenschutzerklärung"
 
 #: src/config/site.ts
+#: src/pages/[...locale]/experience/[slug].astro
 #: src/pages/[...locale]/projects/[slug].astro
 #: src/pages/[...locale]/projects/index.astro
 msgid "Projects"
@@ -167,6 +170,10 @@ msgstr "Leistungen"
 #: src/config/site.ts
 msgid "Sina Aghighi"
 msgstr "Sina Aghighi"
+
+#: src/pages/[...locale]/experience/index.astro
+msgid "Skills"
+msgstr "Fähigkeiten"
 
 #: src/components/SkipLink.astro
 msgid "Skip to content"
@@ -229,10 +236,19 @@ msgstr "Aktualisiert"
 msgid "Use device theme"
 msgstr "Design des Geräts"
 
+#: src/pages/[...locale]/experience/[slug].astro
 #: src/pages/[...locale]/projects/[slug].astro
 msgid "Visit website"
 msgstr "Website besuchen"
 
+#: src/pages/[...locale]/experience/index.astro
+msgid "Volunteering"
+msgstr "Ehrenamt"
+
 #: src/config/site.ts
 msgid "Web Development"
 msgstr "Webentwicklung"
+
+#: src/pages/[...locale]/experience/index.astro
+msgid "Work"
+msgstr "Beruf"

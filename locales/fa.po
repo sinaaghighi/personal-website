@@ -55,6 +55,8 @@ msgid "Email"
 msgstr "ایمیل"
 
 #: src/config/site.ts
+#: src/pages/[...locale]/experience/[slug].astro
+#: src/pages/[...locale]/experience/index.astro
 msgid "Experience"
 msgstr "تجربه‌ها"
 
@@ -143,6 +145,7 @@ msgid "Privacy Policy"
 msgstr "سیاست حریم خصوصی"
 
 #: src/config/site.ts
+#: src/pages/[...locale]/experience/[slug].astro
 #: src/pages/[...locale]/projects/[slug].astro
 #: src/pages/[...locale]/projects/index.astro
 msgid "Projects"
@@ -167,6 +170,10 @@ msgstr "خدمات"
 #: src/config/site.ts
 msgid "Sina Aghighi"
 msgstr "سینا عقیقی"
+
+#: src/pages/[...locale]/experience/index.astro
+msgid "Skills"
+msgstr "مهارت‌ها"
 
 #: src/components/SkipLink.astro
 msgid "Skip to content"
@@ -229,10 +236,19 @@ msgstr "به‌روزرسانی"
 msgid "Use device theme"
 msgstr "مطابق دستگاه"
 
+#: src/pages/[...locale]/experience/[slug].astro
 #: src/pages/[...locale]/projects/[slug].astro
 msgid "Visit website"
 msgstr "دیدن وب‌سایت"
 
+#: src/pages/[...locale]/experience/index.astro
+msgid "Volunteering"
+msgstr "فعالیت‌های داوطلبانه"
+
 #: src/config/site.ts
 msgid "Web Development"
 msgstr "طراحی و توسعهٔ وب‌سایت"
+
+#: src/pages/[...locale]/experience/index.astro
+msgid "Work"
+msgstr "کاری"
