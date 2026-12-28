@@ -18,10 +18,3 @@ const t = useTranslations(locale);
   {` ${t('to')} `}
   {period.to ? <time datetime={period.to}>{formatMonth(period.to, locale)}</time> : t('today')}
 </p>
-
-<style>
-  p {
-    color: var(--ink-muted);
-    font-size: var(--text-s);
-  }
-</style>

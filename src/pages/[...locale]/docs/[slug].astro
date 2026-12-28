@@ -1,8 +1,7 @@
 ---
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { render } from 'astro:content';
-import BackLink from '@/components/BackLink.astro';
-import PageHeader from '@/components/PageHeader.astro';
+import PageHero from '@/components/PageHero.astro';
 import Prose from '@/components/Prose.astro';
 import { useTranslations } from '@/i18n/translate';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -22,9 +21,15 @@ const { Content } = await render(text);
   title={text.data.title}
   description={text.data.description}
 >
-  <PageHeader title={text.data.title}>
-    <BackLink slot="before" locale={locale} path="/docs" label={t('Docs')} />
-  </PageHeader>
+  <PageHero
+    locale={locale}
+    title={text.data.title}
+    description={text.data.description}
+    crumbs={[
+      { label: t('Docs'), path: '/docs' },
+      { label: text.data.title, path: `/docs/${slug}` },
+    ]}
+  />
   <div class="container body">
     <Prose>
       <Content />
@@ -34,6 +39,6 @@ const { Content } = await render(text);
 
 <style>
   .body {
-    margin-block-start: var(--space-l);
+    margin-block-start: 3rem;
   }
 </style>

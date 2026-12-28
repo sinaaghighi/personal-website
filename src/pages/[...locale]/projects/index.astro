@@ -1,8 +1,7 @@
 ---
 // SPDX-License-Identifier: GPL-3.0-or-later
-import CardGrid from '@/components/CardGrid.astro';
-import PageHeader from '@/components/PageHeader.astro';
-import ProjectCard from '@/components/ProjectCard.astro';
+import PageHero from '@/components/PageHero.astro';
+import ProjectGrid from '@/components/ProjectGrid.astro';
 import { localePaths } from '@/i18n/locales';
 import { useTranslations } from '@/i18n/translate';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -16,18 +15,18 @@ const projects = await getProjects(locale);
 ---
 
 <BaseLayout locale={locale} path="/projects" title={t('Projects')}>
-  <PageHeader title={t('Projects')} />
+  <PageHero
+    locale={locale}
+    title={t('Projects')}
+    crumbs={[{ label: t('Projects'), path: '/projects' }]}
+  />
   <div class="container list">
-    <CardGrid>
-      {projects.map((project) => (
-        <ProjectCard locale={locale} project={project} />
-      ))}
-    </CardGrid>
+    <ProjectGrid locale={locale} projects={projects} />
   </div>
 </BaseLayout>
 
 <style>
   .list {
-    margin-block-start: var(--space-l);
+    margin-block-start: 3rem;
   }
 </style>

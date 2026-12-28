@@ -1,7 +1,8 @@
 ---
 // SPDX-License-Identifier: GPL-3.0-or-later
 import ContactLinks from '@/components/ContactLinks.astro';
-import PageHeader from '@/components/PageHeader.astro';
+import Icon from '@/components/Icon.astro';
+import PageHero from '@/components/PageHero.astro';
 import { LOCATION } from '@/config/site';
 import { localePaths } from '@/i18n/locales';
 import { useTranslations } from '@/i18n/translate';
@@ -14,16 +15,29 @@ const t = useTranslations(locale);
 ---
 
 <BaseLayout locale={locale} path="/contact" title={t('Contact')}>
-  <PageHeader title={t('Contact')}>
-    <p class="muted">{t(LOCATION)}</p>
-  </PageHeader>
+  <PageHero
+    locale={locale}
+    title={t('Contact')}
+    crumbs={[{ label: t('Contact'), path: '/contact' }]}
+  >
+    <p class="place">
+      <Icon name="map-pin" />
+      {t(LOCATION)}
+    </p>
+  </PageHero>
   <div class="container links">
     <ContactLinks locale={locale} />
   </div>
 </BaseLayout>
 
 <style>
+  .place {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
   .links {
-    padding-block-start: var(--space-m);
+    margin-block-start: 3rem;
   }
 </style>

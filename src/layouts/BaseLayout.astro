@@ -3,7 +3,6 @@
 import '@/styles/fonts.css';
 import '@/styles/tokens.css';
 import '@/styles/base.css';
-import jetbrainsMono from '@/assets/fonts/jetbrains-mono-variable.woff2?url';
 import vazirmatn from '@/assets/fonts/vazirmatn-variable.woff2?url';
 import Footer from '@/components/Footer.astro';
 import Header from '@/components/Header.astro';
@@ -62,8 +61,7 @@ const contentSecurityPolicy = [
     )}
     <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+    <meta name="theme-color" content="#1c39bb" />
     <script is:inline src="/theme.js"></script>
 
     {indexable ? (
@@ -93,9 +91,6 @@ const contentSecurityPolicy = [
       href={localizePath('/rss.xml', locale)}
     />
     <link rel="preload" href={vazirmatn} as="font" type="font/woff2" crossorigin />
-    {locale !== 'fa' && (
-      <link rel="preload" href={jetbrainsMono} as="font" type="font/woff2" crossorigin />
-    )}
     {structuredData && (
       <script
         is:inline

@@ -1,6 +1,6 @@
 ---
 // SPDX-License-Identifier: GPL-3.0-or-later
-import PageHeader from '@/components/PageHeader.astro';
+import PageHero from '@/components/PageHero.astro';
 import Period from '@/components/Period.astro';
 import Placeholder from '@/components/Placeholder.astro';
 import Section from '@/components/Section.astro';
@@ -18,19 +18,25 @@ const sections = [N_('Skills'), N_('Volunteering')];
 ---
 
 <BaseLayout locale={locale} path="/experience" title={t('Experience')}>
-  <PageHeader title={t('Experience')} />
+  <PageHero
+    locale={locale}
+    title={t('Experience')}
+    crumbs={[{ label: t('Experience'), path: '/experience' }]}
+  />
   <Section title={t('Work')}>
     <ol role="list">
       {jobs.map(({ slug, text, meta }) => (
         <li>
-          <Period locale={locale} period={meta.period} />
-          <div>
+          <div class="period muted">
+            <Period locale={locale} period={meta.period} />
+          </div>
+          <article class="panel">
             <h3>
               <a href={localizePath(`/experience/${slug}`, locale)}>{text.data.company}</a>
             </h3>
-            <p class="role">{text.data.role}</p>
+            <p class="tag">{text.data.role}</p>
             <p>{text.data.summary}</p>
-          </div>
+          </article>
         </li>
       ))}
     </ol>
@@ -43,28 +49,22 @@ const sections = [N_('Skills'), N_('Volunteering')];
 </BaseLayout>
 
 <style>
-  ol {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  /* The timeline: a line with one square per job. */
+  /* The timeline: a line with one dot per job. */
   li {
     position: relative;
     display: grid;
     grid-template-columns: 15rem 1fr;
-    gap: var(--space-s) var(--space-l);
-    padding-block-end: var(--space-l);
-    padding-inline-start: var(--space-l);
+    gap: 0.75rem var(--space-l);
+    padding-block-end: var(--space-m);
+    padding-inline-start: 2.25rem;
   }
 
   li::before {
     content: '';
     position: absolute;
-    inset-block: 0.5rem calc(-0.5rem);
-    inset-inline-start: 0.5rem;
-    border-inline-start: var(--stroke) solid var(--ink);
+    inset-block: 1.9rem -1.9rem;
+    inset-inline-start: 6px;
+    border-inline-start: 2px solid var(--line);
   }
 
   li:last-child::before {
@@ -74,16 +74,29 @@ const sections = [N_('Skills'), N_('Volunteering')];
   li::after {
     content: '';
     position: absolute;
-    inset-block-start: 0.4rem;
-    inset-inline-start: calc(0.5rem + 1px - 0.5rem);
-    inline-size: 1rem;
-    block-size: 1rem;
-    border: calc(var(--stroke) * 2) solid var(--ink);
-    background: var(--paper);
+    inset-block-start: 1.6rem;
+    inset-inline-start: 0;
+    inline-size: 14px;
+    block-size: 14px;
+    border: 3px solid var(--fill-primary);
+    border-radius: 50%;
+    background: var(--base);
+    transition: background-color 0.3s;
   }
 
-  .role {
-    font-weight: 700;
+  li:hover::after {
+    background: var(--persian-green);
+  }
+
+  .period {
+    padding-block-start: 1.25rem;
+    font-size: var(--text-s);
+  }
+
+  article {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.25rem 1.5rem;
   }
 
   @media (max-width: 48rem) {
