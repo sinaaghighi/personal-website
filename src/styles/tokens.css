@@ -1,0 +1,44 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+:root {
+  color-scheme: light dark;
+
+  /* Color: black, white and three greys. Only content brings color. */
+  --paper: light-dark(#fff, #000);
+  --ink: light-dark(#000, #f0f0f0);
+  --ink-muted: light-dark(#575757, #a6a6a6);
+  --line: light-dark(#cfcfcf, #3d3d3d);
+  --shade: light-dark(#f1f1f1, #191919);
+
+  /* Type */
+  --font-body: 'Vazirmatn', system-ui, sans-serif;
+  --font-display: 'JetBrains Mono', 'Vazirmatn', monospace;
+  --font-code: 'JetBrains Mono', 'Vazirmatn', monospace;
+  --text-s: 0.9rem;
+  --text-m: 1.0625rem;
+  --text-l: 1.3rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(1.75rem, 1.1rem + 2.7vw, 3.25rem);
+
+  /* Space: everything sits on the 4px unit of the logo grid. */
+  --unit: 0.25rem;
+  --space-s: calc(var(--unit) * 3);
+  --space-m: calc(var(--unit) * 6);
+  --space-l: calc(var(--unit) * 12);
+  --space-xl: calc(var(--unit) * 20);
+  --stroke: 2px;
+  --page: 70rem;
+  --measure: 42rem;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* JetBrains Mono has no Persian letters, so Persian headings use Vazirmatn. */
+:root:lang(fa) {
+  --font-display: 'Vazirmatn', system-ui, sans-serif;
+}
