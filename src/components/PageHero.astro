@@ -1,0 +1,41 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import type { Locale } from '@/i18n/locales';
+import Breadcrumbs, { type Crumb } from './Breadcrumbs.astro';
+import Hero from './Hero.astro';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description?: string;
+  crumbs?: Crumb[];
+}
+
+const { locale, title, description, crumbs = [] } = Astro.props;
+---
+
+<Hero>
+  {crumbs.length > 0 && <Breadcrumbs locale={locale} crumbs={crumbs} />}
+  <div class="text">
+    <h1>{title}</h1>
+    {description && <p class="description balanced">{description}</p>}
+    <slot />
+  </div>
+</Hero>
+
+<style>
+  .text {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+    max-inline-size: var(--measure);
+    margin-block-start: 1.25rem;
+  }
+
+  /* Short lines keep the text away from the green light. */
+  .description {
+    max-inline-size: 34rem;
+    font-size: 1.2rem;
+    line-height: 1.65;
+  }
+</style>
