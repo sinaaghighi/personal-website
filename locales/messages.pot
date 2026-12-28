@@ -25,27 +25,45 @@ msgstr ""
 #: src/components/Post.astro
 #: src/config/site.ts
 #: src/layouts/BaseLayout.astro
+#: src/pages/[...locale]/blog/[slug].astro
 #: src/pages/[...locale]/blog/index.astro
 #: src/pages/[...locale]/rss.xml.ts
+#: src/pages/[...locale]/search.json.ts
 msgid "Blog"
+msgstr ""
+
+#: src/components/Breadcrumbs.astro
+msgid "Breadcrumbs"
 msgstr ""
 
 #: src/components/PostList.astro
 msgid "Categories"
 msgstr ""
 
-#: src/components/Post.astro
+#: src/pages/[...locale]/search.json.ts
 msgid "Category"
+msgstr ""
+
+#: src/components/LanguageSwitcher.astro
+msgid "Change language"
+msgstr ""
+
+#: src/components/ThemeMenu.astro
+msgid "Change theme"
+msgstr ""
+
+#: src/components/Search.astro
+msgid "Close"
 msgstr ""
 
 #: src/pages/[...locale]/projects/[slug].astro
 msgid "Company"
 msgstr ""
 
+#: src/components/ContactPanel.astro
 #: src/config/site.ts
 #: src/pages/[...locale]/contact.astro
 #: src/pages/[...locale]/index.astro
-#: src/pages/[...locale]/services.astro
 msgid "Contact"
 msgstr ""
 
@@ -53,12 +71,13 @@ msgstr ""
 msgid "Content Management Systems"
 msgstr ""
 
-#: src/components/ThemeToggle.astro
-msgid "Dark theme"
+#: src/components/ThemeMenu.astro
+msgid "Dark"
 msgstr ""
 
 #: src/pages/[...locale]/docs/[slug].astro
 #: src/pages/[...locale]/docs/index.astro
+#: src/pages/[...locale]/search.json.ts
 msgid "Docs"
 msgstr ""
 
@@ -73,6 +92,7 @@ msgstr ""
 #: src/config/site.ts
 #: src/pages/[...locale]/experience/[slug].astro
 #: src/pages/[...locale]/experience/index.astro
+#: src/pages/[...locale]/search.json.ts
 msgid "Experience"
 msgstr ""
 
@@ -84,6 +104,7 @@ msgstr ""
 msgid "Go to the home page"
 msgstr ""
 
+#: src/components/Breadcrumbs.astro
 #: src/components/Header.astro
 msgid "Home"
 msgstr ""
@@ -92,12 +113,26 @@ msgstr ""
 msgid "How we work together"
 msgstr ""
 
-#: src/config/projects.ts
-msgid "In progress"
+#: src/config/site.ts
+msgid ""
+"I build websites, shops and online magazines that are easy to run. You "
+"update the content yourself, without touching code."
 msgstr ""
 
-#: src/components/LanguageSwitcher.astro
-msgid "Language"
+#: src/config/site.ts
+msgid ""
+"I set up Linux servers and keep them secure and up to date, so your site and "
+"services stay online."
+msgstr ""
+
+#: src/config/site.ts
+msgid ""
+"I turn designs into fast, readable interfaces that work for everyone, on "
+"phones and on desktops."
+msgstr ""
+
+#: src/config/projects.ts
+msgid "In progress"
 msgstr ""
 
 #: src/pages/[...locale]/about.astro
@@ -109,16 +144,8 @@ msgstr ""
 msgid "Latest posts"
 msgstr ""
 
-#: src/config/site.ts
-msgid "Legal Notice"
-msgstr ""
-
-#: src/config/site.ts
-msgid "Licenses"
-msgstr ""
-
-#: src/components/ThemeToggle.astro
-msgid "Light theme"
+#: src/components/ThemeMenu.astro
+msgid "Light"
 msgstr ""
 
 #: src/pages/[...locale]/projects/[slug].astro
@@ -141,12 +168,24 @@ msgstr ""
 msgid "No posts in this category yet."
 msgstr ""
 
+#: src/components/Search.astro
+msgid "No results. Try another word."
+msgstr ""
+
 #: src/config/site.ts
 msgid "Notes"
 msgstr ""
 
 #: src/config/site.ts
+msgid "One step past possible"
+msgstr ""
+
+#: src/config/site.ts
 msgid "One-to-One Lessons"
+msgstr ""
+
+#: src/pages/[...locale]/search.json.ts
+msgid "Page"
 msgstr ""
 
 #: src/components/NotFound.astro
@@ -170,26 +209,23 @@ msgid "Portrait of Sina Aghighi"
 msgstr ""
 
 #: src/config/site.ts
-msgid "Privacy Policy"
-msgstr ""
-
-#: src/config/site.ts
 #: src/pages/[...locale]/experience/[slug].astro
 #: src/pages/[...locale]/projects/[slug].astro
 #: src/pages/[...locale]/projects/index.astro
+#: src/pages/[...locale]/search.json.ts
 msgid "Projects"
-msgstr ""
-
-#: src/components/Post.astro
-msgid "Published"
 msgstr ""
 
 #: src/pages/[...locale]/projects/[slug].astro
 msgid "Role"
 msgstr ""
 
-#: src/components/Footer.astro
+#: src/components/PostList.astro
 msgid "RSS feed"
+msgstr ""
+
+#: src/components/Search.astro
+msgid "Search"
 msgstr ""
 
 #: src/pages/[...locale]/index.astro
@@ -200,7 +236,12 @@ msgstr ""
 msgid "Selected projects"
 msgstr ""
 
+#: src/components/ContactPanel.astro
+msgid "Send an email"
+msgstr ""
+
 #: src/config/site.ts
+#: src/pages/[...locale]/search.json.ts
 #: src/pages/[...locale]/services.astro
 msgid "Services"
 msgstr ""
@@ -219,7 +260,7 @@ msgstr ""
 
 #: src/components/Footer.astro
 #: src/pages/[...locale]/projects/[slug].astro
-msgid "Source code"
+msgid "Source Code"
 msgstr ""
 
 #: src/pages/[...locale]/projects/[slug].astro
@@ -228,6 +269,10 @@ msgstr ""
 
 #: src/pages/[...locale]/about.astro
 msgid "Story"
+msgstr ""
+
+#: src/components/ThemeMenu.astro
+msgid "System"
 msgstr ""
 
 #: src/components/TableOfContents.astro
@@ -246,12 +291,8 @@ msgstr ""
 msgid "Technology"
 msgstr ""
 
-#: src/pages/[...locale]/index.astro
-msgid "The introduction will be written soon."
-msgstr ""
-
-#: src/components/ThemeToggle.astro
-msgid "Theme"
+#: src/components/Search.astro
+msgid "The search could not load. Check your connection and try again."
 msgstr ""
 
 #: src/components/NotFound.astro
@@ -276,10 +317,6 @@ msgstr ""
 
 #: src/components/Post.astro
 msgid "Updated"
-msgstr ""
-
-#: src/components/ThemeToggle.astro
-msgid "Use device theme"
 msgstr ""
 
 #: src/pages/[...locale]/experience/[slug].astro

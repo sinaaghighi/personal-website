@@ -26,27 +26,45 @@ msgstr "En dehors du travail"
 #: src/components/Post.astro
 #: src/config/site.ts
 #: src/layouts/BaseLayout.astro
+#: src/pages/[...locale]/blog/[slug].astro
 #: src/pages/[...locale]/blog/index.astro
 #: src/pages/[...locale]/rss.xml.ts
+#: src/pages/[...locale]/search.json.ts
 msgid "Blog"
 msgstr "Blog"
+
+#: src/components/Breadcrumbs.astro
+msgid "Breadcrumbs"
+msgstr "Fil d’Ariane"
 
 #: src/components/PostList.astro
 msgid "Categories"
 msgstr "Catégories"
 
-#: src/components/Post.astro
+#: src/pages/[...locale]/search.json.ts
 msgid "Category"
 msgstr "Catégorie"
+
+#: src/components/LanguageSwitcher.astro
+msgid "Change language"
+msgstr "Changer de langue"
+
+#: src/components/ThemeMenu.astro
+msgid "Change theme"
+msgstr "Changer de thème"
+
+#: src/components/Search.astro
+msgid "Close"
+msgstr "Fermer"
 
 #: src/pages/[...locale]/projects/[slug].astro
 msgid "Company"
 msgstr "Entreprise"
 
+#: src/components/ContactPanel.astro
 #: src/config/site.ts
 #: src/pages/[...locale]/contact.astro
 #: src/pages/[...locale]/index.astro
-#: src/pages/[...locale]/services.astro
 msgid "Contact"
 msgstr "Contact"
 
@@ -54,12 +72,13 @@ msgstr "Contact"
 msgid "Content Management Systems"
 msgstr "Systèmes de gestion de contenu"
 
-#: src/components/ThemeToggle.astro
-msgid "Dark theme"
-msgstr "Thème sombre"
+#: src/components/ThemeMenu.astro
+msgid "Dark"
+msgstr "Sombre"
 
 #: src/pages/[...locale]/docs/[slug].astro
 #: src/pages/[...locale]/docs/index.astro
+#: src/pages/[...locale]/search.json.ts
 msgid "Docs"
 msgstr "Documents"
 
@@ -74,6 +93,7 @@ msgstr "E-mail"
 #: src/config/site.ts
 #: src/pages/[...locale]/experience/[slug].astro
 #: src/pages/[...locale]/experience/index.astro
+#: src/pages/[...locale]/search.json.ts
 msgid "Experience"
 msgstr "Expériences"
 
@@ -85,6 +105,7 @@ msgstr "Développement front-end"
 msgid "Go to the home page"
 msgstr "Aller à l’accueil"
 
+#: src/components/Breadcrumbs.astro
 #: src/components/Header.astro
 msgid "Home"
 msgstr "Accueil"
@@ -93,13 +114,33 @@ msgstr "Accueil"
 msgid "How we work together"
 msgstr "Comment nous travaillons ensemble"
 
+#: src/config/site.ts
+msgid ""
+"I build websites, shops and online magazines that are easy to run. You "
+"update the content yourself, without touching code."
+msgstr ""
+"Je crée des sites, des boutiques et des magazines en ligne faciles à gérer. "
+"Vous mettez le contenu à jour vous-même, sans toucher au code."
+
+#: src/config/site.ts
+msgid ""
+"I set up Linux servers and keep them secure and up to date, so your site and "
+"services stay online."
+msgstr ""
+"J’installe des serveurs Linux et je les garde sûrs et à jour, pour que votre "
+"site et vos services restent en ligne."
+
+#: src/config/site.ts
+msgid ""
+"I turn designs into fast, readable interfaces that work for everyone, on "
+"phones and on desktops."
+msgstr ""
+"Je transforme des maquettes en interfaces rapides et lisibles, pour tout le "
+"monde, sur mobile comme sur ordinateur."
+
 #: src/config/projects.ts
 msgid "In progress"
 msgstr "En cours"
-
-#: src/components/LanguageSwitcher.astro
-msgid "Language"
-msgstr "Langue"
 
 #: src/pages/[...locale]/about.astro
 msgid "Languages"
@@ -110,17 +151,9 @@ msgstr "Langues"
 msgid "Latest posts"
 msgstr "Derniers articles"
 
-#: src/config/site.ts
-msgid "Legal Notice"
-msgstr "Mentions légales"
-
-#: src/config/site.ts
-msgid "Licenses"
-msgstr "Licences"
-
-#: src/components/ThemeToggle.astro
-msgid "Light theme"
-msgstr "Thème clair"
+#: src/components/ThemeMenu.astro
+msgid "Light"
+msgstr "Clair"
 
 #: src/pages/[...locale]/projects/[slug].astro
 msgid "Links"
@@ -142,13 +175,25 @@ msgstr "Menu principal"
 msgid "No posts in this category yet."
 msgstr "Aucun article dans cette catégorie pour le moment."
 
+#: src/components/Search.astro
+msgid "No results. Try another word."
+msgstr "Aucun résultat. Essayez un autre mot."
+
 #: src/config/site.ts
 msgid "Notes"
 msgstr "Notes"
 
 #: src/config/site.ts
+msgid "One step past possible"
+msgstr "Un pas au-delà du possible"
+
+#: src/config/site.ts
 msgid "One-to-One Lessons"
 msgstr "Cours particuliers"
+
+#: src/pages/[...locale]/search.json.ts
+msgid "Page"
+msgstr "Page"
 
 #: src/components/NotFound.astro
 msgid "Page not found"
@@ -171,27 +216,24 @@ msgid "Portrait of Sina Aghighi"
 msgstr "Portrait de Sina Aghighi"
 
 #: src/config/site.ts
-msgid "Privacy Policy"
-msgstr "Politique de confidentialité"
-
-#: src/config/site.ts
 #: src/pages/[...locale]/experience/[slug].astro
 #: src/pages/[...locale]/projects/[slug].astro
 #: src/pages/[...locale]/projects/index.astro
+#: src/pages/[...locale]/search.json.ts
 msgid "Projects"
 msgstr "Projets"
-
-#: src/components/Post.astro
-msgid "Published"
-msgstr "Publié"
 
 #: src/pages/[...locale]/projects/[slug].astro
 msgid "Role"
 msgstr "Rôle"
 
-#: src/components/Footer.astro
+#: src/components/PostList.astro
 msgid "RSS feed"
 msgstr "Flux RSS"
+
+#: src/components/Search.astro
+msgid "Search"
+msgstr "Rechercher"
 
 #: src/pages/[...locale]/index.astro
 msgid "See projects"
@@ -201,7 +243,12 @@ msgstr "Voir les projets"
 msgid "Selected projects"
 msgstr "Projets choisis"
 
+#: src/components/ContactPanel.astro
+msgid "Send an email"
+msgstr "Envoyer un e-mail"
+
 #: src/config/site.ts
+#: src/pages/[...locale]/search.json.ts
 #: src/pages/[...locale]/services.astro
 msgid "Services"
 msgstr "Services"
@@ -220,7 +267,7 @@ msgstr "Aller au contenu"
 
 #: src/components/Footer.astro
 #: src/pages/[...locale]/projects/[slug].astro
-msgid "Source code"
+msgid "Source Code"
 msgstr "Code source"
 
 #: src/pages/[...locale]/projects/[slug].astro
@@ -230,6 +277,10 @@ msgstr "Statut"
 #: src/pages/[...locale]/about.astro
 msgid "Story"
 msgstr "Mon parcours"
+
+#: src/components/ThemeMenu.astro
+msgid "System"
+msgstr "Comme l’appareil"
 
 #: src/components/TableOfContents.astro
 msgid "Table of contents"
@@ -247,13 +298,10 @@ msgstr "Conseil technique"
 msgid "Technology"
 msgstr "Technologie"
 
-#: src/pages/[...locale]/index.astro
-msgid "The introduction will be written soon."
-msgstr "La présentation sera bientôt rédigée."
-
-#: src/components/ThemeToggle.astro
-msgid "Theme"
-msgstr "Thème"
+#: src/components/Search.astro
+msgid "The search could not load. Check your connection and try again."
+msgstr ""
+"La recherche n’a pas pu être chargée. Vérifiez votre connexion et réessayez."
 
 #: src/components/NotFound.astro
 msgid "This address does not exist. The page may have moved."
@@ -278,10 +326,6 @@ msgstr "Outils"
 #: src/components/Post.astro
 msgid "Updated"
 msgstr "Mis à jour"
-
-#: src/components/ThemeToggle.astro
-msgid "Use device theme"
-msgstr "Thème de l’appareil"
 
 #: src/pages/[...locale]/experience/[slug].astro
 #: src/pages/[...locale]/projects/[slug].astro
