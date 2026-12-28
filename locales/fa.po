@@ -35,6 +35,10 @@ msgstr "تجربه‌ها"
 msgid "Front-end Development"
 msgstr "توسعهٔ فرانت‌اند"
 
+#: src/components/NotFound.astro
+msgid "Go to the home page"
+msgstr "رفتن به صفحهٔ خانه"
+
 #: src/components/Header.astro
 msgid "Home"
 msgstr "خانه"
@@ -70,6 +74,10 @@ msgstr "یادداشت‌ها"
 #: src/config/site.ts
 msgid "One-to-One Lessons"
 msgstr "آموزش خصوصی"
+
+#: src/components/NotFound.astro
+msgid "Page not found"
+msgstr "صفحه پیدا نشد"
 
 #: src/config/site.ts
 msgid "Paris, France"
@@ -118,6 +126,10 @@ msgstr "فناوری"
 #: src/components/ThemeToggle.astro
 msgid "Theme"
 msgstr "حالت نمایش"
+
+#: src/components/NotFound.astro
+msgid "This address does not exist. The page may have moved."
+msgstr "این نشانی وجود ندارد. شاید صفحه جابه‌جا شده باشد."
 
 #: src/components/ThemeToggle.astro
 msgid "Use device theme"

@@ -35,6 +35,10 @@ msgstr "Erfahrung"
 msgid "Front-end Development"
 msgstr "Frontend-Entwicklung"
 
+#: src/components/NotFound.astro
+msgid "Go to the home page"
+msgstr "Zur Startseite"
+
 #: src/components/Header.astro
 msgid "Home"
 msgstr "Startseite"
@@ -70,6 +74,10 @@ msgstr "Notizen"
 #: src/config/site.ts
 msgid "One-to-One Lessons"
 msgstr "Einzelunterricht"
+
+#: src/components/NotFound.astro
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
 
 #: src/config/site.ts
 msgid "Paris, France"
@@ -118,6 +126,10 @@ msgstr "Technologie"
 #: src/components/ThemeToggle.astro
 msgid "Theme"
 msgstr "Design"
+
+#: src/components/NotFound.astro
+msgid "This address does not exist. The page may have moved."
+msgstr "Diese Adresse gibt es nicht. Vielleicht wurde die Seite verschoben."
 
 #: src/components/ThemeToggle.astro
 msgid "Use device theme"
