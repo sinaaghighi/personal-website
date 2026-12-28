@@ -1,0 +1,15 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+---
+
+<div>
+  <slot />
+</div>
+
+<style>
+  div {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-m);
+  }
+</style>
