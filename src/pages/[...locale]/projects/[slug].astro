@@ -1,0 +1,136 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BackLink from '@/components/BackLink.astro';
+import Cover from '@/components/Cover.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Period from '@/components/Period.astro';
+import Prose from '@/components/Prose.astro';
+import { PROJECT_STATUS } from '@/config/projects';
+import { localizePath } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { entryPaths, getJobs, getProjects } from '@/lib/content';
+
+export const getStaticPaths = () => entryPaths(getProjects);
+
+const { locale, entry } = Astro.props;
+const { slug, text, meta } = entry;
+const t = useTranslations(locale);
+const { Content } = await render(text);
+const company = (await getJobs(locale)).find((job) => job.slug === meta.company);
+---
+
+<BaseLayout
+  locale={locale}
+  path={`/projects/${slug}`}
+  title={text.data.title}
+  description={text.data.summary}
+>
+  <PageHeader title={text.data.title}>
+    <BackLink slot="before" locale={locale} path="/projects" label={t('Projects')} />
+    <p>{text.data.summary}</p>
+  </PageHeader>
+
+  <div class="container layout">
+    <dl>
+      <div>
+        <dt>{t('Role')}</dt>
+        <dd>{text.data.role}</dd>
+      </div>
+      {company && (
+        <div>
+          <dt>{t('Company')}</dt>
+          <dd>
+            <a href={localizePath(`/experience/${company.slug}`, locale)}>
+              {company.text.data.company}
+            </a>
+          </dd>
+        </div>
+      )}
+      <div>
+        <dt>{t('Period')}</dt>
+        <dd>
+          <Period locale={locale} period={meta.period} />
+        </dd>
+      </div>
+      <div>
+        <dt>{t('Status')}</dt>
+        <dd>{t(PROJECT_STATUS[meta.status])}</dd>
+      </div>
+      {meta.stack.length > 0 && (
+        <div>
+          <dt>{t('Tools')}</dt>
+          <dd>{meta.stack.join(', ')}</dd>
+        </div>
+      )}
+      {(meta.links.website || meta.links.source) && (
+        <div>
+          <dt>{t('Links')}</dt>
+          {meta.links.website && (
+            <dd>
+              <a href={meta.links.website}>{t('Visit website')}</a>
+            </dd>
+          )}
+          {meta.links.source && (
+            <dd>
+              <a href={meta.links.source}>{t('Source code')}</a>
+            </dd>
+          )}
+        </div>
+      )}
+    </dl>
+
+    <div class="stack">
+      <Cover slug={slug} image={meta.cover} alt={text.data.coverAlt} eager />
+      <Prose>
+        <Content />
+      </Prose>
+      {meta.gallery.map((image, index) => (
+        <Image
+          src={image}
+          alt={text.data.galleryAlt[index] ?? ''}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 60rem) 48rem, 100vw"
+        />
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-l);
+    margin-block-start: var(--space-l);
+  }
+
+  dl {
+    display: grid;
+    gap: var(--space-m);
+    margin: 0;
+  }
+
+  dt {
+    font-family: var(--font-display);
+    font-size: var(--text-s);
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  @media (max-width: 60rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    dl {
+      grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    }
+  }
+</style>

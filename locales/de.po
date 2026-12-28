@@ -1,0 +1,309 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: personal-website\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+
+#: src/config/site.ts
+#: src/pages/[...locale]/about.astro
+msgid "About"
+msgstr "Über mich"
+
+#: src/components/PostList.astro
+msgid "All posts"
+msgstr "Alle Beiträge"
+
+#: src/config/projects.ts
+msgid "Archived"
+msgstr "Archiviert"
+
+#: src/pages/[...locale]/about.astro
+msgid "Beyond work"
+msgstr "Neben der Arbeit"
+
+#: src/components/Post.astro
+#: src/config/site.ts
+#: src/layouts/BaseLayout.astro
+#: src/pages/[...locale]/blog/index.astro
+#: src/pages/[...locale]/rss.xml.ts
+msgid "Blog"
+msgstr "Blog"
+
+#: src/components/PostList.astro
+msgid "Categories"
+msgstr "Kategorien"
+
+#: src/components/Post.astro
+msgid "Category"
+msgstr "Kategorie"
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Company"
+msgstr "Unternehmen"
+
+#: src/config/site.ts
+#: src/pages/[...locale]/contact.astro
+#: src/pages/[...locale]/index.astro
+#: src/pages/[...locale]/services.astro
+msgid "Contact"
+msgstr "Kontakt"
+
+#: src/config/site.ts
+msgid "Content Management Systems"
+msgstr "Content-Management-Systeme"
+
+#: src/components/ThemeToggle.astro
+msgid "Dark theme"
+msgstr "Dunkles Design"
+
+#: src/pages/[...locale]/docs/[slug].astro
+#: src/pages/[...locale]/docs/index.astro
+msgid "Docs"
+msgstr "Dokumente"
+
+#: src/pages/[...locale]/about.astro
+msgid "Education"
+msgstr "Ausbildung"
+
+#: src/components/ContactLinks.astro
+msgid "Email"
+msgstr "E-Mail"
+
+#: src/config/site.ts
+#: src/pages/[...locale]/experience/[slug].astro
+#: src/pages/[...locale]/experience/index.astro
+msgid "Experience"
+msgstr "Erfahrung"
+
+#: src/config/site.ts
+msgid "Front-end Development"
+msgstr "Frontend-Entwicklung"
+
+#: src/components/NotFound.astro
+msgid "Go to the home page"
+msgstr "Zur Startseite"
+
+#: src/components/Header.astro
+msgid "Home"
+msgstr "Startseite"
+
+#: src/pages/[...locale]/services.astro
+msgid "How we work together"
+msgstr "So arbeiten wir zusammen"
+
+#: src/config/projects.ts
+msgid "In progress"
+msgstr "In Arbeit"
+
+#: src/components/LanguageSwitcher.astro
+msgid "Language"
+msgstr "Sprache"
+
+#: src/pages/[...locale]/about.astro
+msgid "Languages"
+msgstr "Sprachen"
+
+#: src/pages/[...locale]/index.astro
+#: src/pages/[...locale]/rss.xml.ts
+msgid "Latest posts"
+msgstr "Neueste Beiträge"
+
+#: src/config/site.ts
+msgid "Legal Notice"
+msgstr "Rechtliche Hinweise"
+
+#: src/config/site.ts
+msgid "Licenses"
+msgstr "Lizenzen"
+
+#: src/components/ThemeToggle.astro
+msgid "Light theme"
+msgstr "Helles Design"
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Links"
+msgstr "Links"
+
+#: src/config/site.ts
+msgid "Linux System Administration"
+msgstr "Linux-Systemadministration"
+
+#: src/config/projects.ts
+msgid "Live"
+msgstr "Online"
+
+#: src/components/Header.astro
+msgid "Main menu"
+msgstr "Hauptmenü"
+
+#: src/components/PostList.astro
+msgid "No posts in this category yet."
+msgstr "In dieser Kategorie gibt es noch keine Beiträge."
+
+#: src/config/site.ts
+msgid "Notes"
+msgstr "Notizen"
+
+#: src/config/site.ts
+msgid "One-to-One Lessons"
+msgstr "Einzelunterricht"
+
+#: src/components/NotFound.astro
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
+
+#: src/config/site.ts
+msgid "Paris, France"
+msgstr "Paris, Frankreich"
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Period"
+msgstr "Zeitraum"
+
+#: src/config/site.ts
+msgid "Politics & Society"
+msgstr "Politik und Gesellschaft"
+
+#: src/pages/[...locale]/index.astro
+msgid "Portrait of Sina Aghighi"
+msgstr "Porträt von Sina Aghighi"
+
+#: src/config/site.ts
+msgid "Privacy Policy"
+msgstr "Datenschutzerklärung"
+
+#: src/config/site.ts
+#: src/pages/[...locale]/experience/[slug].astro
+#: src/pages/[...locale]/projects/[slug].astro
+#: src/pages/[...locale]/projects/index.astro
+msgid "Projects"
+msgstr "Projekte"
+
+#: src/components/Post.astro
+msgid "Published"
+msgstr "Veröffentlicht"
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Role"
+msgstr "Rolle"
+
+#: src/components/Footer.astro
+msgid "RSS feed"
+msgstr "RSS-Feed"
+
+#: src/pages/[...locale]/index.astro
+msgid "See projects"
+msgstr "Projekte ansehen"
+
+#: src/pages/[...locale]/index.astro
+msgid "Selected projects"
+msgstr "Ausgewählte Projekte"
+
+#: src/config/site.ts
+#: src/pages/[...locale]/services.astro
+msgid "Services"
+msgstr "Leistungen"
+
+#: src/config/site.ts
+msgid "Sina Aghighi"
+msgstr "Sina Aghighi"
+
+#: src/pages/[...locale]/experience/index.astro
+msgid "Skills"
+msgstr "Fähigkeiten"
+
+#: src/components/SkipLink.astro
+msgid "Skip to content"
+msgstr "Zum Inhalt springen"
+
+#: src/components/Footer.astro
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Source code"
+msgstr "Quellcode"
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Status"
+msgstr "Status"
+
+#: src/pages/[...locale]/about.astro
+msgid "Story"
+msgstr "Mein Weg"
+
+#: src/components/TableOfContents.astro
+msgid "Table of contents"
+msgstr "Inhaltsverzeichnis"
+
+#: src/components/Post.astro
+msgid "Tags"
+msgstr "Schlagwörter"
+
+#: src/config/site.ts
+msgid "Technical Consulting"
+msgstr "Technische Beratung"
+
+#: src/config/site.ts
+msgid "Technology"
+msgstr "Technologie"
+
+#: src/pages/[...locale]/index.astro
+msgid "The introduction will be written soon."
+msgstr "Die Vorstellung wird bald geschrieben."
+
+#: src/components/ThemeToggle.astro
+msgid "Theme"
+msgstr "Design"
+
+#: src/components/NotFound.astro
+msgid "This address does not exist. The page may have moved."
+msgstr "Diese Adresse gibt es nicht. Vielleicht wurde die Seite verschoben."
+
+#: src/components/Placeholder.astro
+msgid "This section will be written soon."
+msgstr "Dieser Abschnitt wird bald geschrieben."
+
+#: src/components/Period.astro
+msgid "to"
+msgstr "bis"
+
+#: src/components/Period.astro
+msgid "today"
+msgstr "heute"
+
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Tools"
+msgstr "Werkzeuge"
+
+#: src/components/Post.astro
+msgid "Updated"
+msgstr "Aktualisiert"
+
+#: src/components/ThemeToggle.astro
+msgid "Use device theme"
+msgstr "Design des Geräts"
+
+#: src/pages/[...locale]/experience/[slug].astro
+#: src/pages/[...locale]/projects/[slug].astro
+msgid "Visit website"
+msgstr "Website besuchen"
+
+#: src/pages/[...locale]/experience/index.astro
+msgid "Volunteering"
+msgstr "Ehrenamt"
+
+#: src/config/site.ts
+msgid "Web Development"
+msgstr "Webentwicklung"
+
+#: src/pages/[...locale]/services.astro
+msgid "What I offer"
+msgstr "Was ich anbiete"
+
+#: src/pages/[...locale]/index.astro
+msgid "What I work on"
+msgstr "Woran ich arbeite"
+
+#: src/pages/[...locale]/experience/index.astro
+msgid "Work"
+msgstr "Beruf"

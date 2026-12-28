@@ -1,0 +1,94 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { EMAIL, FOOTER_LINKS, SITE_NAME, SOCIAL_LINKS, SOURCE_URL } from '@/config/site';
+import { localizePath, type Locale } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<footer>
+  <div class="container columns">
+    <div>
+      <p class="name">{t(SITE_NAME)}</p>
+      <p>
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      </p>
+    </div>
+
+    <ul role="list" class="links">
+      {FOOTER_LINKS.map(({ path, label }) => (
+        <li>
+          <a href={localizePath(path, locale)}>{t(label)}</a>
+        </li>
+      ))}
+      <li>
+        <a href={localizePath('/rss.xml', locale)}>{t('RSS feed')}</a>
+      </li>
+      <li>
+        <a href={SOURCE_URL}>{t('Source code')}</a>
+      </li>
+    </ul>
+
+    <ul role="list" class="social">
+      {SOCIAL_LINKS.map(({ name, url, icon }) => (
+        <li>
+          <a href={url} rel="me noopener" aria-label={name} title={name}>
+            <Icon name={icon} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  footer {
+    margin-block-start: var(--space-xl);
+    padding-block: var(--space-l);
+    border-block-start: var(--stroke) solid var(--ink);
+    font-size: var(--text-s);
+  }
+
+  .columns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--space-m) var(--space-l);
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-m);
+  }
+
+  .social {
+    display: flex;
+    margin-inline: calc(var(--unit) * -2.5);
+  }
+
+  .social a {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+  }
+
+  .social a:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import PageHeader from '@/components/PageHeader.astro';
+import Period from '@/components/Period.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import Section from '@/components/Section.astro';
+import { localePaths, localizePath } from '@/i18n/locales';
+import { N_, useTranslations } from '@/i18n/translate';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getJobs } from '@/lib/content';
+
+export const getStaticPaths = localePaths;
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const jobs = await getJobs(locale);
+const sections = [N_('Skills'), N_('Volunteering')];
+---
+
+<BaseLayout locale={locale} path="/experience" title={t('Experience')}>
+  <PageHeader title={t('Experience')} />
+  <Section title={t('Work')}>
+    <ol role="list">
+      {jobs.map(({ slug, text, meta }) => (
+        <li>
+          <Period locale={locale} period={meta.period} />
+          <div>
+            <h3>
+              <a href={localizePath(`/experience/${slug}`, locale)}>{text.data.company}</a>
+            </h3>
+            <p class="role">{text.data.role}</p>
+            <p>{text.data.summary}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Section>
+  {sections.map((title) => (
+    <Section title={t(title)}>
+      <Placeholder locale={locale} />
+    </Section>
+  ))}
+</BaseLayout>
+
+<style>
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The timeline: a line with one square per job. */
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 15rem 1fr;
+    gap: var(--space-s) var(--space-l);
+    padding-block-end: var(--space-l);
+    padding-inline-start: var(--space-l);
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    inset-block: 0.5rem calc(-0.5rem);
+    inset-inline-start: 0.5rem;
+    border-inline-start: var(--stroke) solid var(--ink);
+  }
+
+  li:last-child::before {
+    display: none;
+  }
+
+  li::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.4rem;
+    inset-inline-start: calc(0.5rem + 1px - 0.5rem);
+    inline-size: 1rem;
+    block-size: 1rem;
+    border: calc(var(--stroke) * 2) solid var(--ink);
+    background: var(--paper);
+  }
+
+  .role {
+    font-weight: 700;
+  }
+
+  @media (max-width: 48rem) {
+    li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

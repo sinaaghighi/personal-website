@@ -1,0 +1,14 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import NotFound from '@/components/NotFound.astro';
+import { DEFAULT_LOCALE, localePaths } from '@/i18n/locales';
+
+export const getStaticPaths = () =>
+  localePaths().flatMap(({ params, props }) =>
+    params.locale && props.locale !== DEFAULT_LOCALE
+      ? [{ params: { locale: params.locale }, props }]
+      : [],
+  );
+---
+
+<NotFound locale={Astro.props.locale} />

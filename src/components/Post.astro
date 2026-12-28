@@ -1,0 +1,123 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { render } from 'astro:content';
+import { BLOG_CATEGORIES, SITE_NAME } from '@/config/site';
+import { formatDate, isoDate } from '@/i18n/dates';
+import { localizePath, type Locale } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { Post } from '@/lib/content';
+import Cover from './Cover.astro';
+import PageHeader from './PageHeader.astro';
+import BackLink from './BackLink.astro';
+import Prose from './Prose.astro';
+import TableOfContents from './TableOfContents.astro';
+
+interface Props {
+  locale: Locale;
+  post: Post;
+}
+
+const { locale, post } = Astro.props;
+const { slug, text, meta } = post;
+const t = useTranslations(locale);
+const { Content, headings } = await render(text);
+const path = `/blog/${slug}`;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: text.data.title,
+  description: text.data.description,
+  datePublished: isoDate(meta.publishedAt),
+  dateModified: isoDate(meta.updatedAt ?? meta.publishedAt),
+  inLanguage: locale,
+  keywords: meta.tags,
+  author: { '@type': 'Person', name: t(SITE_NAME), url: Astro.site!.origin },
+  url: new URL(localizePath(path, locale), Astro.site).href,
+  ...(meta.cover && { image: new URL(meta.cover.src, Astro.site).href }),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  path={path}
+  title={text.data.title}
+  description={text.data.description}
+  type="article"
+  structuredData={structuredData}
+>
+  <article>
+    <PageHeader title={text.data.title}>
+      <BackLink slot="before" locale={locale} path="/blog" label={t('Blog')} />
+      <p>{text.data.description}</p>
+      <dl>
+        <div>
+          <dt>{t('Published')}</dt>
+          <dd>
+            <time datetime={isoDate(meta.publishedAt)}>{formatDate(meta.publishedAt, locale)}</time>
+          </dd>
+        </div>
+        {meta.updatedAt && (
+          <div>
+            <dt>{t('Updated')}</dt>
+            <dd>
+              <time datetime={isoDate(meta.updatedAt)}>{formatDate(meta.updatedAt, locale)}</time>
+            </dd>
+          </div>
+        )}
+        <div>
+          <dt>{t('Category')}</dt>
+          <dd>
+            <a href={localizePath(`/blog/${meta.category}`, locale)}>
+              {t(BLOG_CATEGORIES[meta.category])}
+            </a>
+          </dd>
+        </div>
+        {meta.tags.length > 0 && (
+          <div>
+            <dt>{t('Tags')}</dt>
+            <dd>{meta.tags.join(locale === 'fa' ? '، ' : ', ')}</dd>
+          </div>
+        )}
+      </dl>
+    </PageHeader>
+    <div class="container stack body">
+      <div class="cover">
+        <Cover slug={slug} image={meta.cover} alt={text.data.coverAlt} eager />
+      </div>
+      <TableOfContents locale={locale} headings={headings} />
+      <Prose>
+        <Content />
+      </Prose>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-l);
+    margin: 0;
+    font-size: var(--text-s);
+  }
+
+  dt {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+
+  .body {
+    margin-block-start: var(--space-l);
+  }
+
+  .cover {
+    max-inline-size: var(--measure);
+  }
+</style>

@@ -1,0 +1,100 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { LOCALE_CODES, LOCALES, localizePath, type Locale } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+const t = useTranslations(locale);
+const current = LOCALES[locale];
+---
+
+<details class="languages" data-dropdown>
+  <summary>
+    <span class="visually-hidden">{t('Language')}: </span>
+    <img src={current.flag} alt="" width="27" height="18" />
+    {current.name}
+    <Icon name="chevron-down" size={16} />
+  </summary>
+  <ul role="list">
+    {LOCALE_CODES.map((code) => (
+      <li>
+        <a
+          href={localizePath(path, code)}
+          hreflang={code}
+          lang={code}
+          aria-current={code === locale ? 'true' : undefined}
+        >
+          <img src={LOCALES[code].flag} alt="" width="27" height="18" />
+          {LOCALES[code].name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<style>
+  .languages {
+    position: relative;
+    font-size: var(--text-s);
+  }
+
+  summary,
+  a {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--unit) * 2);
+    min-block-size: 2.75rem;
+    padding-inline: var(--space-s);
+    white-space: nowrap;
+  }
+
+  summary {
+    border: var(--stroke) solid transparent;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover,
+  [open] summary {
+    border-color: var(--ink);
+  }
+
+  /* Flags have different proportions, so each one is cropped to the same frame. */
+  img {
+    inline-size: 27px;
+    block-size: 18px;
+    object-fit: cover;
+    outline: 1px solid var(--line);
+  }
+
+  ul {
+    position: absolute;
+    inset-block-start: calc(100% - var(--stroke));
+    inset-inline-end: 0;
+    z-index: 1;
+    min-inline-size: 100%;
+    border: var(--stroke) solid var(--ink);
+    background: var(--paper);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: var(--shade);
+  }
+
+  a[aria-current] {
+    font-weight: 700;
+  }
+</style>

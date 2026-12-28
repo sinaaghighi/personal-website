@@ -1,0 +1,72 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import type { ImageMetadata } from 'astro';
+import Cover from './Cover.astro';
+
+interface Props {
+  slug: string;
+  href: string;
+  title: string;
+  text: string;
+  image?: ImageMetadata | undefined;
+  alt?: string | undefined;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { slug, href, title, text, image, alt, headingLevel: Heading = 'h2' } = Astro.props;
+---
+
+<article>
+  <Cover slug={slug} image={image} alt={alt} />
+  <div>
+    <Heading class="title">
+      <a href={href}>{title}</a>
+    </Heading>
+    <p>{text}</p>
+    <div class="details">
+      <slot />
+    </div>
+  </div>
+</article>
+
+<style>
+  article {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    border: var(--stroke) solid var(--ink);
+  }
+
+  article > div:last-child {
+    display: grid;
+    align-content: start;
+    gap: var(--space-s);
+    padding: var(--space-m);
+    border-block-start: var(--stroke) solid var(--ink);
+  }
+
+  .title {
+    font-size: var(--text-l);
+  }
+
+  /* Makes the whole card clickable while the link text stays short. */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  article:focus-within {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  a:focus-visible {
+    outline: none;
+  }
+
+  .details {
+    color: var(--ink-muted);
+    font-size: var(--text-s);
+  }
+</style>

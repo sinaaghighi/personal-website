@@ -1,0 +1,25 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { localizePath, type Locale } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from './PageHeader.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<BaseLayout locale={locale} path="/" title={t('Page not found')} indexable={false}>
+  <PageHeader title={t('Page not found')}>
+    <p>{t('This address does not exist. The page may have moved.')}</p>
+    <p>
+      <a class="button" href={localizePath('/', locale)}>
+        {t('Go to the home page')}
+      </a>
+    </p>
+  </PageHeader>
+</BaseLayout>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" shape-rendering="crispEdges">
+  <style>
+    path {
+      fill: #000;
+    }
+    @media (prefers-color-scheme: dark) {
+      path {
+        fill: #fff;
+      }
+    }
+  </style>
+  <path transform="translate(-200 20)" d="M340 100v20h40v60H240V80h20v80h20v-40h20v40h60v-20h-40V80h40V20h-20v40h-20V20h-20v40h-20V20h-20v40h-20V0h140v100zM280 80h20v20h-20z"/>
+</svg>

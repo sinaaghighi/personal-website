@@ -1,0 +1,20 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import PageHeader from '@/components/PageHeader.astro';
+import PostList from '@/components/PostList.astro';
+import { localePaths } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPosts } from '@/lib/content';
+
+export const getStaticPaths = localePaths;
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const posts = await getPosts(locale);
+---
+
+<BaseLayout locale={locale} path="/blog" title={t('Blog')}>
+  <PageHeader title={t('Blog')} />
+  <PostList locale={locale} posts={posts} />
+</BaseLayout>

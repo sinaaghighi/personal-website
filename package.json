@@ -19,9 +19,12 @@
     "build": "astro build",
     "preview": "astro preview",
     "format": "prettier --write .",
-    "check": "npm run check:format && npm run check:types",
+    "i18n:extract": "node scripts/extract-messages.mjs",
+    "check": "npm run check:format && npm run check:types && npm run check:messages && npm run check:content",
     "check:format": "prettier --check .",
-    "check:types": "astro check"
+    "check:types": "astro check",
+    "check:messages": "node scripts/extract-messages.mjs --check",
+    "check:content": "node scripts/check-content.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.1",

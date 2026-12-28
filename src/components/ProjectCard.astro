@@ -1,0 +1,30 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { PROJECT_STATUS } from '@/config/projects';
+import { localizePath, type Locale } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import type { Project } from '@/lib/content';
+import EntryCard from './EntryCard.astro';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { locale, project, headingLevel } = Astro.props;
+const { slug, text, meta } = project;
+const t = useTranslations(locale);
+---
+
+<EntryCard
+  slug={slug}
+  href={localizePath(`/projects/${slug}`, locale)}
+  title={text.data.title}
+  text={text.data.summary}
+  image={meta.cover}
+  alt={text.data.coverAlt}
+  headingLevel={headingLevel}
+>
+  <p>{t(PROJECT_STATUS[meta.status])}</p>
+</EntryCard>

@@ -1,0 +1,43 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import PageHeader from '@/components/PageHeader.astro';
+import Post from '@/components/Post.astro';
+import PostList from '@/components/PostList.astro';
+import { BLOG_CATEGORIES, type BlogCategory } from '@/config/site';
+import { localeParam, LOCALE_CODES } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { entryPaths, getPosts } from '@/lib/content';
+
+/*
+ * Categories and posts share one level: /blog/tech and /blog/my-post. The content
+ * check makes sure that no post takes the name of a category.
+ */
+export async function getStaticPaths() {
+  const posts = (await entryPaths(getPosts)).map(({ params, props }) => ({
+    params,
+    props: { ...props, category: undefined },
+  }));
+  const categories = LOCALE_CODES.flatMap((locale) =>
+    (Object.keys(BLOG_CATEGORIES) as BlogCategory[]).map((category) => ({
+      params: { locale: localeParam(locale), slug: category as string },
+      props: { locale, category, entry: undefined },
+    })),
+  );
+  return [...posts, ...categories];
+}
+
+const { locale, category, entry } = Astro.props;
+const t = useTranslations(locale);
+const posts = category
+  ? (await getPosts(locale)).filter(({ meta }) => meta.category === category)
+  : [];
+---
+
+{entry && <Post locale={locale} post={entry} />}
+{category && (
+  <BaseLayout locale={locale} path={`/blog/${category}`} title={t(BLOG_CATEGORIES[category])}>
+    <PageHeader title={t(BLOG_CATEGORIES[category])} />
+    <PostList locale={locale} posts={posts} category={category} />
+  </BaseLayout>
+)}

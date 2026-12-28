@@ -1,0 +1,21 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { iconMarkup, type IconName } from '@/lib/icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+}
+
+const { name, size = 24 } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="currentColor"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  set:html={iconMarkup(name)}
+/>
