@@ -86,6 +86,10 @@ msgstr "سیاست حریم خصوصی"
 msgid "Projects"
 msgstr "پروژه‌ها"
 
+#: src/components/Footer.astro
+msgid "RSS feed"
+msgstr "خوراک RSS"
+
 #: src/config/site.ts
 msgid "Services"
 msgstr "خدمات"
@@ -93,6 +97,10 @@ msgstr "خدمات"
 #: src/config/site.ts
 msgid "Sina Aghighi"
 msgstr "سینا عقیقی"
+
+#: src/components/Footer.astro
+msgid "Source code"
+msgstr "کد منبع"
 
 #: src/config/site.ts
 msgid "Technical Consulting"

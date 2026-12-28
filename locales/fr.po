@@ -86,6 +86,10 @@ msgstr "Politique de confidentialité"
 msgid "Projects"
 msgstr "Projets"
 
+#: src/components/Footer.astro
+msgid "RSS feed"
+msgstr "Flux RSS"
+
 #: src/config/site.ts
 msgid "Services"
 msgstr "Services"
@@ -93,6 +97,10 @@ msgstr "Services"
 #: src/config/site.ts
 msgid "Sina Aghighi"
 msgstr "Sina Aghighi"
+
+#: src/components/Footer.astro
+msgid "Source code"
+msgstr "Code source"
 
 #: src/config/site.ts
 msgid "Technical Consulting"
