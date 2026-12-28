@@ -1,0 +1,22 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import type { Locale } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+
+interface Props {
+  locale: Locale;
+}
+
+const t = useTranslations(Astro.props.locale);
+---
+
+<p>{t('This section will be written soon.')}</p>
+
+<style>
+  p {
+    max-inline-size: var(--measure);
+    padding: var(--space-m);
+    border: var(--stroke) dashed var(--line);
+    color: var(--ink-muted);
+  }
+</style>

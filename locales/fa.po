@@ -42,6 +42,10 @@ msgstr "سیستم‌های مدیریت محتوا"
 msgid "Dark theme"
 msgstr "حالت تیره"
 
+#: src/components/ContactLinks.astro
+msgid "Email"
+msgstr "ایمیل"
+
 #: src/config/site.ts
 msgid "Experience"
 msgstr "تجربه‌ها"
@@ -165,6 +169,18 @@ msgstr "حالت نمایش"
 #: src/components/NotFound.astro
 msgid "This address does not exist. The page may have moved."
 msgstr "این نشانی وجود ندارد. شاید صفحه جابه‌جا شده باشد."
+
+#: src/components/Placeholder.astro
+msgid "This section will be written soon."
+msgstr "این بخش به‌زودی نوشته می‌شود."
+
+#: src/components/Period.astro
+msgid "to"
+msgstr "تا"
+
+#: src/components/Period.astro
+msgid "today"
+msgstr "امروز"
 
 #: src/components/Post.astro
 msgid "Updated"
