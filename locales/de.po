@@ -5,3 +5,83 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: de\n"
+
+#: src/config/site.ts
+msgid "About"
+msgstr "Über mich"
+
+#: src/config/site.ts
+msgid "Blog"
+msgstr "Blog"
+
+#: src/config/site.ts
+msgid "Contact"
+msgstr "Kontakt"
+
+#: src/config/site.ts
+msgid "Content Management Systems"
+msgstr "Content-Management-Systeme"
+
+#: src/config/site.ts
+msgid "Experience"
+msgstr "Erfahrung"
+
+#: src/config/site.ts
+msgid "Front-end Development"
+msgstr "Frontend-Entwicklung"
+
+#: src/config/site.ts
+msgid "Legal Notice"
+msgstr "Rechtliche Hinweise"
+
+#: src/config/site.ts
+msgid "Licenses"
+msgstr "Lizenzen"
+
+#: src/config/site.ts
+msgid "Linux System Administration"
+msgstr "Linux-Systemadministration"
+
+#: src/config/site.ts
+msgid "Notes"
+msgstr "Notizen"
+
+#: src/config/site.ts
+msgid "One-to-One Lessons"
+msgstr "Einzelunterricht"
+
+#: src/config/site.ts
+msgid "Paris, France"
+msgstr "Paris, Frankreich"
+
+#: src/config/site.ts
+msgid "Politics & Society"
+msgstr "Politik und Gesellschaft"
+
+#: src/config/site.ts
+msgid "Privacy Policy"
+msgstr "Datenschutzerklärung"
+
+#: src/config/site.ts
+msgid "Projects"
+msgstr "Projekte"
+
+#: src/config/site.ts
+msgid "Services"
+msgstr "Leistungen"
+
+#: src/config/site.ts
+msgid "Sina Aghighi"
+msgstr "Sina Aghighi"
+
+#: src/config/site.ts
+msgid "Technical Consulting"
+msgstr "Technische Beratung"
+
+#: src/config/site.ts
+msgid "Technology"
+msgstr "Technologie"
+
+#: src/config/site.ts
+msgid "Web Development"
+msgstr "Webentwicklung"

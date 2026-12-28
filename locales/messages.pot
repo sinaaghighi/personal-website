@@ -4,3 +4,83 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: src/config/site.ts
+msgid "About"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Blog"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Contact"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Content Management Systems"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Experience"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Front-end Development"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Legal Notice"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Licenses"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Linux System Administration"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Notes"
+msgstr ""
+
+#: src/config/site.ts
+msgid "One-to-One Lessons"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Paris, France"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Politics & Society"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Privacy Policy"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Projects"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Services"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Sina Aghighi"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Technical Consulting"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Technology"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Web Development"
+msgstr ""
