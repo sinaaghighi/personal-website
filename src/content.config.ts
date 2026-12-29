@@ -75,6 +75,29 @@ export const collections = {
       draft: z.boolean().default(false),
     }),
   }),
+  volunteering: defineCollection({
+    loader: texts('volunteering'),
+    schema: z.object({
+      organization: z.string(),
+      role: z.string(),
+      summary: z.string(),
+      photos: z.array(z.object({ alt: z.string(), caption: z.string() })).default([]),
+    }),
+  }),
+  volunteeringMeta: defineCollection({
+    loader: meta('volunteering'),
+    schema: ({ image }) =>
+      z.object({
+        period,
+        website: z.url().optional(),
+        photos: z.array(image()).default([]),
+        draft: z.boolean().default(false),
+      }),
+  }),
+  skills: defineCollection({
+    loader: texts('skills'),
+    schema: z.object({ title: z.string(), order: z.number(), items: z.array(z.string()) }),
+  }),
   pages: defineCollection({
     loader: texts('pages'),
     schema: z.object({ title: z.string() }),
