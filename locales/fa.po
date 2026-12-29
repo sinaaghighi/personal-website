@@ -7,7 +7,6 @@ msgstr ""
 "Language: fa\n"
 
 #: src/config/site.ts
-#: src/pages/[...locale]/about.astro
 msgid "About"
 msgstr "درباره"
 
@@ -18,10 +17,6 @@ msgstr "همهٔ مقاله‌ها"
 #: src/config/projects.ts
 msgid "Archived"
 msgstr "بایگانی‌شده"
-
-#: src/pages/[...locale]/about.astro
-msgid "Beyond work"
-msgstr "بیرون از کار"
 
 #: src/components/Post.astro
 #: src/config/site.ts
@@ -82,10 +77,6 @@ msgstr "تیره"
 msgid "Docs"
 msgstr "مستندات"
 
-#: src/pages/[...locale]/about.astro
-msgid "Education"
-msgstr "تحصیلات"
-
 #: src/components/ContactLinks.astro
 msgid "Email"
 msgstr "ایمیل"
@@ -141,10 +132,6 @@ msgstr ""
 #: src/config/projects.ts
 msgid "In progress"
 msgstr "در حال انجام"
-
-#: src/pages/[...locale]/about.astro
-msgid "Languages"
-msgstr "زبان‌ها"
 
 #: src/pages/[...locale]/index.astro
 #: src/pages/[...locale]/rss.xml.ts
@@ -273,10 +260,6 @@ msgstr "کد منبع"
 #: src/pages/[...locale]/projects/[slug].astro
 msgid "Status"
 msgstr "وضعیت"
-
-#: src/pages/[...locale]/about.astro
-msgid "Story"
-msgstr "داستان من"
 
 #: src/components/ThemeMenu.astro
 msgid "System"

@@ -3,7 +3,7 @@ import type { APIContext } from 'astro';
 import { BLOG_CATEGORIES, FOCUS_AREAS, NAVIGATION, SERVICES } from '@/config/site';
 import { localePaths, localizePath, type Locale } from '@/i18n/locales';
 import { useTranslations } from '@/i18n/translate';
-import { getDocs, getJobs, getPosts, getProjects } from '@/lib/content';
+import { getDocs, getJobs, getPage, getPosts, getProjects } from '@/lib/content';
 
 export interface SearchItem {
   title: string;
@@ -31,13 +31,15 @@ export async function GET({ props }: APIContext<{ locale: Locale }>) {
   const t = useTranslations(locale);
   const url = (path: string) => localizePath(path, locale);
 
+  const about = await getPage('about', locale);
+
   const items: SearchItem[] = [
     ...NAVIGATION.map(({ path, label }) => ({
       title: t(label),
       kind: t('Page'),
       url: url(path),
       summary: '',
-      text: '',
+      text: path === '/about' ? plainText(about.body) : '',
     })),
     ...Object.entries(BLOG_CATEGORIES).map(([slug, { label }]) => ({
       title: t(label),

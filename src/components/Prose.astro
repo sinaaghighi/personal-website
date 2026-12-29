@@ -15,6 +15,13 @@
     margin-block-start: 1.1rem;
   }
 
+  /* On phones, evens out the lines so that no paragraph ends in a short one. */
+  @media (max-width: 48rem) {
+    .prose :global(p) {
+      text-wrap: balance;
+    }
+  }
+
   .prose :global(h2) {
     margin-block-start: 3rem;
     font-size: 1.75rem;
