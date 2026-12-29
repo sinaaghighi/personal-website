@@ -34,3 +34,4 @@ French and German terms are proposals until they are approved.
 | Source Code                   | کد منبع                       | Code source                       | Quellcode                              |
 | Send an email                 | ارسال ایمیل                   | Envoyer un e-mail                 | E-Mail senden                          |
 | One step past possible        | یک قدم آن‌سوی ممکن            | Un pas au-delà du possible        | Einen Schritt über das Mögliche hinaus |
+| Common Voice                  | صدای مشترک                    | Common Voice                      | Common Voice                           |
