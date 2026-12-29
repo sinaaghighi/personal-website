@@ -40,6 +40,10 @@ msgstr "دسته‌بندی‌ها"
 msgid "Category"
 msgstr "دسته‌بندی"
 
+#: src/components/Skills.astro
+msgid "Certificates"
+msgstr "گواهی‌ها"
+
 #: src/components/LanguageSwitcher.astro
 msgid "Change language"
 msgstr "تغییر زبان"
@@ -315,6 +319,7 @@ msgid "Visit website"
 msgstr "دیدن وب‌سایت"
 
 #: src/pages/[...locale]/experience/index.astro
+#: src/pages/[...locale]/search.json.ts
 msgid "Volunteering"
 msgstr "فعالیت‌های داوطلبانه"
 
