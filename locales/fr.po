@@ -7,7 +7,6 @@ msgstr ""
 "Language: fr\n"
 
 #: src/config/site.ts
-#: src/pages/[...locale]/about.astro
 msgid "About"
 msgstr "À propos"
 
@@ -18,10 +17,6 @@ msgstr "Tous les articles"
 #: src/config/projects.ts
 msgid "Archived"
 msgstr "Archivé"
-
-#: src/pages/[...locale]/about.astro
-msgid "Beyond work"
-msgstr "En dehors du travail"
 
 #: src/components/Post.astro
 #: src/config/site.ts
@@ -82,10 +77,6 @@ msgstr "Sombre"
 msgid "Docs"
 msgstr "Documents"
 
-#: src/pages/[...locale]/about.astro
-msgid "Education"
-msgstr "Formation"
-
 #: src/components/ContactLinks.astro
 msgid "Email"
 msgstr "E-mail"
@@ -141,10 +132,6 @@ msgstr ""
 #: src/config/projects.ts
 msgid "In progress"
 msgstr "En cours"
-
-#: src/pages/[...locale]/about.astro
-msgid "Languages"
-msgstr "Langues"
 
 #: src/pages/[...locale]/index.astro
 #: src/pages/[...locale]/rss.xml.ts
@@ -273,10 +260,6 @@ msgstr "Code source"
 #: src/pages/[...locale]/projects/[slug].astro
 msgid "Status"
 msgstr "Statut"
-
-#: src/pages/[...locale]/about.astro
-msgid "Story"
-msgstr "Mon parcours"
 
 #: src/components/ThemeMenu.astro
 msgid "System"

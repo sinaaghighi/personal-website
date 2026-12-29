@@ -55,6 +55,13 @@ export async function getDocs(locale: Locale) {
     .sort((a, b) => a.text.data.order - b.text.data.order);
 }
 
+/** The text of a single page, such as the About page. */
+export async function getPage(slug: string, locale: Locale) {
+  const page = await getEntry('pages', `${slug}/${locale}`);
+  if (!page) throw new Error(`Missing ${locale}.md in pages/${slug}`);
+  return page;
+}
+
 /** Static paths for a page per entry and per language. */
 export async function entryPaths<T extends { slug: string }>(
   load: (locale: Locale) => Promise<T[]>,

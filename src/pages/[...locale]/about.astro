@@ -1,24 +1,31 @@
 ---
 // SPDX-License-Identifier: GPL-3.0-or-later
+import { render } from 'astro:content';
 import PageHero from '@/components/PageHero.astro';
-import Placeholder from '@/components/Placeholder.astro';
-import Section from '@/components/Section.astro';
+import Prose from '@/components/Prose.astro';
 import { localePaths } from '@/i18n/locales';
-import { N_, useTranslations } from '@/i18n/translate';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPage } from '@/lib/content';
 
 export const getStaticPaths = localePaths;
 
 const { locale } = Astro.props;
-const t = useTranslations(locale);
-const sections = [N_('Story'), N_('Education'), N_('Languages'), N_('Beyond work')];
+const page = await getPage('about', locale);
+const { title } = page.data;
+const { Content } = await render(page);
 ---
 
-<BaseLayout locale={locale} path="/about" title={t('About')}>
-  <PageHero locale={locale} title={t('About')} crumbs={[{ label: t('About'), path: '/about' }]} />
-  {sections.map((title) => (
-    <Section title={t(title)}>
-      <Placeholder locale={locale} />
-    </Section>
-  ))}
+<BaseLayout locale={locale} path="/about" title={title}>
+  <PageHero locale={locale} title={title} crumbs={[{ label: title, path: '/about' }]} />
+  <div class="container body">
+    <Prose>
+      <Content />
+    </Prose>
+  </div>
 </BaseLayout>
+
+<style>
+  .body {
+    margin-block-start: 3rem;
+  }
+</style>

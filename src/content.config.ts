@@ -75,6 +75,10 @@ export const collections = {
       draft: z.boolean().default(false),
     }),
   }),
+  pages: defineCollection({
+    loader: texts('pages'),
+    schema: z.object({ title: z.string() }),
+  }),
   docs: defineCollection({
     loader: texts('docs'),
     schema: z.object({ title: z.string(), description: z.string(), order: z.number().default(0) }),
