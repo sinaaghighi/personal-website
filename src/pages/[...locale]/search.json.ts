@@ -3,7 +3,15 @@ import type { APIContext } from 'astro';
 import { BLOG_CATEGORIES, FOCUS_AREAS, NAVIGATION, SERVICES } from '@/config/site';
 import { localePaths, localizePath, type Locale } from '@/i18n/locales';
 import { useTranslations } from '@/i18n/translate';
-import { getDocs, getJobs, getPage, getPosts, getProjects } from '@/lib/content';
+import {
+  getDocs,
+  getJobs,
+  getPage,
+  getPosts,
+  getProjects,
+  getSkills,
+  getVolunteering,
+} from '@/lib/content';
 
 export interface SearchItem {
   title: string;
@@ -32,6 +40,11 @@ export async function GET({ props }: APIContext<{ locale: Locale }>) {
   const url = (path: string) => localizePath(path, locale);
 
   const about = await getPage('about', locale);
+  const skills = (await getSkills(locale)).flatMap(({ title, items }) => [title, ...items]);
+  const pageTexts: Record<string, string> = {
+    '/about': plainText(about.body),
+    '/experience': skills.join(' '),
+  };
 
   const items: SearchItem[] = [
     ...NAVIGATION.map(({ path, label }) => ({
@@ -39,7 +52,7 @@ export async function GET({ props }: APIContext<{ locale: Locale }>) {
       kind: t('Page'),
       url: url(path),
       summary: '',
-      text: path === '/about' ? plainText(about.body) : '',
+      text: pageTexts[path] ?? '',
     })),
     ...Object.entries(BLOG_CATEGORIES).map(([slug, { label }]) => ({
       title: t(label),
@@ -70,6 +83,13 @@ export async function GET({ props }: APIContext<{ locale: Locale }>) {
       url: url(`/experience/${slug}`),
       summary: `${text.data.role} ${text.data.summary}`,
       text: plainText(text.body),
+    })),
+    ...(await getVolunteering(locale)).map(({ slug, text }) => ({
+      title: text.data.organization,
+      kind: t('Volunteering'),
+      url: url(`/experience#${slug}`),
+      summary: `${text.data.role} ${text.data.summary}`,
+      text: text.data.photos.map(({ caption }) => caption).join(' '),
     })),
     ...(await getPosts(locale)).map(({ slug, text, meta }) => ({
       title: text.data.title,
