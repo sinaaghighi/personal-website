@@ -35,3 +35,7 @@ French and German terms are proposals until they are approved.
 | Send an email                 | ارسال ایمیل                   | Envoyer un e-mail                 | E-Mail senden                          |
 | One step past possible        | یک قدم آن‌سوی ممکن            | Un pas au-delà du possible        | Einen Schritt über das Mögliche hinaus |
 | Common Voice                  | صدای مشترک                    | Common Voice                      | Common Voice                           |
+| Artificial Intelligence       | هوشواره                       | Intelligence artificielle         | Künstliche Intelligenz                 |
+| Localization                  | بومی‌سازی                     | Localisation                      | Lokalisierung                          |
+| Technical Lead                | راهبر فنی                     | Responsable technique             | Technischer Leiter                     |
+| Certificates                  | گواهی‌ها                      | Certifications                    | Zertifikate                            |
