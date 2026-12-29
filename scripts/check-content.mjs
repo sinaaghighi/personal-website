@@ -12,7 +12,7 @@ import { join } from 'node:path';
 
 const ROOT = 'src/content';
 const LANGUAGES = ['en', 'fa', 'fr', 'de'];
-const WITH_META = ['blog', 'projects', 'experience'];
+const WITH_META = ['blog', 'projects', 'experience', 'volunteering'];
 const RESERVED_POSTS = ['tech', 'politics', 'notes'];
 const problems = [];
 

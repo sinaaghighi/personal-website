@@ -40,6 +40,10 @@ msgstr "Kategorien"
 msgid "Category"
 msgstr "Kategorie"
 
+#: src/components/Skills.astro
+msgid "Certificates"
+msgstr "Zertifikate"
+
 #: src/components/LanguageSwitcher.astro
 msgid "Change language"
 msgstr "Sprache wechseln"
@@ -317,6 +321,7 @@ msgid "Visit website"
 msgstr "Website besuchen"
 
 #: src/pages/[...locale]/experience/index.astro
+#: src/pages/[...locale]/search.json.ts
 msgid "Volunteering"
 msgstr "Ehrenamt"
 

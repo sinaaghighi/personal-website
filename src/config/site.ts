@@ -67,6 +67,11 @@ export const SERVICES: { id: string; label: string; icon: IconName }[] = [
   { id: 'lessons', label: N_('One-to-One Lessons'), icon: 'school' },
 ];
 
+export const CERTIFICATES = [
+  'HTML5 Application Development Fundamentals',
+  'Ubuntu Operating System (Advanced)',
+];
+
 export const BLOG_CATEGORIES = {
   tech: { label: N_('Technology'), icon: 'cpu' },
   politics: { label: N_('Politics & Society'), icon: 'speakerphone' },

@@ -1,23 +1,21 @@
 ---
 // SPDX-License-Identifier: GPL-3.0-or-later
 import PageHero from '@/components/PageHero.astro';
-import Period from '@/components/Period.astro';
-import Placeholder from '@/components/Placeholder.astro';
+import PhotoGrid from '@/components/PhotoGrid.astro';
 import Section from '@/components/Section.astro';
+import Skills from '@/components/Skills.astro';
+import TimelineItem from '@/components/TimelineItem.astro';
 import { localePaths, localizePath } from '@/i18n/locales';
-import { N_, useTranslations } from '@/i18n/translate';
+import { useTranslations } from '@/i18n/translate';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getJobs } from '@/lib/content';
+import { getJobs, getVolunteering } from '@/lib/content';
 
 export const getStaticPaths = localePaths;
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const jobs = await getJobs(locale);
-const sections = [
-  { id: 'skills', title: N_('Skills') },
-  { id: 'volunteering', title: N_('Volunteering') },
-];
+const volunteering = await getVolunteering(locale);
 ---
 
 <BaseLayout locale={locale} path="/experience" title={t('Experience')}>
@@ -26,85 +24,38 @@ const sections = [
     title={t('Experience')}
     crumbs={[{ label: t('Experience'), path: '/experience' }]}
   />
-  <Section title={t('Work')}>
+  <Section id="work" title={t('Work')}>
     <ol role="list">
       {jobs.map(({ slug, text, meta }) => (
-        <li>
-          <div class="period muted">
-            <Period locale={locale} period={meta.period} />
-          </div>
-          <article class="panel">
-            <h3>
-              <a href={localizePath(`/experience/${slug}`, locale)}>{text.data.company}</a>
-            </h3>
-            <p class="tag">{text.data.role}</p>
-            <p>{text.data.summary}</p>
-          </article>
-        </li>
+        <TimelineItem locale={locale} period={meta.period}>
+          <h3>
+            <a href={localizePath(`/experience/${slug}`, locale)}>{text.data.company}</a>
+          </h3>
+          <p class="tag">{text.data.role}</p>
+          <p>{text.data.summary}</p>
+        </TimelineItem>
       ))}
     </ol>
   </Section>
-  {sections.map(({ id, title }) => (
-    <Section id={id} title={t(title)}>
-      <Placeholder locale={locale} />
-    </Section>
-  ))}
+  <Section id="volunteering" title={t('Volunteering')}>
+    <ol role="list">
+      {volunteering.map(({ slug, text, meta }) => (
+        <TimelineItem locale={locale} period={meta.period} id={slug}>
+          <h3>
+            {meta.website ? (
+              <a href={meta.website}>{text.data.organization}</a>
+            ) : (
+              text.data.organization
+            )}
+          </h3>
+          <p class="tag">{text.data.role}</p>
+          <p>{text.data.summary}</p>
+          {meta.photos.length > 0 && <PhotoGrid images={meta.photos} texts={text.data.photos} />}
+        </TimelineItem>
+      ))}
+    </ol>
+  </Section>
+  <Section id="skills" title={t('Skills')}>
+    <Skills locale={locale} />
+  </Section>
 </BaseLayout>
-
-<style>
-  /* The timeline: a line with one dot per job. */
-  li {
-    position: relative;
-    display: grid;
-    grid-template-columns: 15rem 1fr;
-    gap: 0.75rem var(--space-l);
-    padding-block-end: var(--space-m);
-    padding-inline-start: 2.25rem;
-  }
-
-  li::before {
-    content: '';
-    position: absolute;
-    inset-block: 1.9rem -1.9rem;
-    inset-inline-start: 6px;
-    border-inline-start: 2px solid var(--line);
-  }
-
-  li:last-child::before {
-    display: none;
-  }
-
-  li::after {
-    content: '';
-    position: absolute;
-    inset-block-start: 1.6rem;
-    inset-inline-start: 0;
-    inline-size: 14px;
-    block-size: 14px;
-    border: 3px solid var(--fill-primary);
-    border-radius: 50%;
-    background: var(--base);
-    transition: background-color 0.3s;
-  }
-
-  li:hover::after {
-    background: var(--persian-green);
-  }
-
-  .period {
-    padding-block-start: 1.25rem;
-    font-size: var(--text-s);
-  }
-
-  article {
-    display: grid;
-    gap: 0.35rem;
-    padding: 1.25rem 1.5rem;
-  }
-
-  @media (max-width: 48rem) {
-    li {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

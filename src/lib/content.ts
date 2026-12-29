@@ -2,7 +2,7 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { localeParam, LOCALE_CODES, type Locale } from '@/i18n/locales';
 
-type Localized = 'blog' | 'projects' | 'experience';
+type Localized = 'blog' | 'projects' | 'experience' | 'volunteering';
 
 export type Entry<C extends Localized> = {
   slug: string;
@@ -13,6 +13,7 @@ export type Entry<C extends Localized> = {
 export type Post = Entry<'blog'>;
 export type Project = Entry<'projects'>;
 export type Job = Entry<'experience'>;
+export type VolunteerRole = Entry<'volunteering'>;
 
 /** Reads a collection in one language and joins each entry with its shared data. */
 async function getEntries<C extends Localized>(collection: C, locale: Locale): Promise<Entry<C>[]> {
@@ -46,6 +47,15 @@ export async function getProjects(locale: Locale) {
 
 export async function getJobs(locale: Locale) {
   return (await getEntries('experience', locale)).sort(newestFirst);
+}
+
+export async function getVolunteering(locale: Locale) {
+  return (await getEntries('volunteering', locale)).sort(newestFirst);
+}
+
+export async function getSkills(locale: Locale) {
+  const groups = await getCollection('skills', ({ id }) => id.endsWith(`/${locale}`));
+  return groups.map(({ data }) => data).sort((a, b) => a.order - b.order);
 }
 
 export async function getDocs(locale: Locale) {

@@ -1,0 +1,80 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import type { Locale } from '@/i18n/locales';
+import Period from './Period.astro';
+
+interface Props {
+  locale: Locale;
+  period: { from: string; to?: string | undefined };
+  id?: string;
+}
+
+const { locale, period, id } = Astro.props;
+---
+
+<li id={id}>
+  <div class="period muted">
+    <Period locale={locale} period={period} />
+  </div>
+  <article class="panel">
+    <slot />
+  </article>
+</li>
+
+<style>
+  /* The timeline: a line with one dot per item. */
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 15rem 1fr;
+    gap: 0.75rem var(--space-l);
+    padding-block-end: var(--space-m);
+    padding-inline-start: 2.25rem;
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    inset-block: 1.9rem -1.9rem;
+    inset-inline-start: 6px;
+    border-inline-start: 2px solid var(--line);
+  }
+
+  li:last-child::before {
+    display: none;
+  }
+
+  li::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 1.6rem;
+    inset-inline-start: 0;
+    inline-size: 14px;
+    block-size: 14px;
+    border: 3px solid var(--fill-primary);
+    border-radius: 50%;
+    background: var(--base);
+    transition: background-color 0.3s;
+  }
+
+  li:hover::after {
+    background: var(--persian-green);
+  }
+
+  .period {
+    padding-block-start: 1.25rem;
+    font-size: var(--text-s);
+  }
+
+  article {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.25rem 1.5rem;
+  }
+
+  @media (max-width: 48rem) {
+    li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
