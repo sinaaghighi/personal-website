@@ -39,6 +39,7 @@ const projects = (await getProjects(locale)).filter((project) => project.meta.co
   </PageHero>
   <div class="container body">
     <Prose>
+      <p>{text.data.summary}</p>
       <Content />
     </Prose>
   </div>
