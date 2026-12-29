@@ -1,6 +1,6 @@
 ---
 // SPDX-License-Identifier: GPL-3.0-or-later
-import PageHeader from '@/components/PageHeader.astro';
+import PageHero from '@/components/PageHero.astro';
 import Placeholder from '@/components/Placeholder.astro';
 import Section from '@/components/Section.astro';
 import { localePaths } from '@/i18n/locales';
@@ -15,7 +15,7 @@ const sections = [N_('Story'), N_('Education'), N_('Languages'), N_('Beyond work
 ---
 
 <BaseLayout locale={locale} path="/about" title={t('About')}>
-  <PageHeader title={t('About')} />
+  <PageHero locale={locale} title={t('About')} crumbs={[{ label: t('About'), path: '/about' }]} />
   {sections.map((title) => (
     <Section title={t(title)}>
       <Placeholder locale={locale} />

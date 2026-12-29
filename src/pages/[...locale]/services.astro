@@ -1,11 +1,12 @@
 ---
 // SPDX-License-Identifier: GPL-3.0-or-later
-import IconList from '@/components/IconList.astro';
-import PageHeader from '@/components/PageHeader.astro';
+import ContactPanel from '@/components/ContactPanel.astro';
+import FocusCards from '@/components/FocusCards.astro';
+import PageHero from '@/components/PageHero.astro';
 import Placeholder from '@/components/Placeholder.astro';
 import Section from '@/components/Section.astro';
 import { SERVICES } from '@/config/site';
-import { localePaths, localizePath } from '@/i18n/locales';
+import { localePaths } from '@/i18n/locales';
 import { useTranslations } from '@/i18n/translate';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
@@ -16,16 +17,16 @@ const t = useTranslations(locale);
 ---
 
 <BaseLayout locale={locale} path="/services" title={t('Services')}>
-  <PageHeader title={t('Services')} />
+  <PageHero
+    locale={locale}
+    title={t('Services')}
+    crumbs={[{ label: t('Services'), path: '/services' }]}
+  />
   <Section title={t('What I offer')}>
-    <IconList locale={locale} items={SERVICES} />
+    <FocusCards locale={locale} items={SERVICES} />
   </Section>
   <Section title={t('How we work together')}>
     <Placeholder locale={locale} />
-    <p>
-      <a class="button" href={localizePath('/contact', locale)}>
-        {t('Contact')}
-      </a>
-    </p>
   </Section>
+  <ContactPanel locale={locale} />
 </BaseLayout>

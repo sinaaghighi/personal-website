@@ -18,4 +18,4 @@ order: 3
 
 ## آیکون‌ها {#icons}
 
-آیکون‌ها از مجموعهٔ [Pixelarticons](https://github.com/halfmage/pixelarticons) هستند و مجوز MIT دارند.
+آیکون‌ها از مجموعهٔ [Tabler Icons](https://github.com/tabler/tabler-icons) هستند و مجوز MIT دارند.

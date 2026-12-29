@@ -23,7 +23,7 @@ export async function GET({ props, site }: APIContext<{ locale: Locale }>) {
       description: text.data.description,
       link: localizePath(`/blog/${slug}`, locale),
       pubDate: meta.publishedAt,
-      categories: [t(BLOG_CATEGORIES[meta.category]), ...meta.tags],
+      categories: [t(BLOG_CATEGORIES[meta.category].label), ...meta.tags],
     })),
   });
 }

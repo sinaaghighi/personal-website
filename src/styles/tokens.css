@@ -2,32 +2,57 @@
 :root {
   color-scheme: light dark;
 
-  /* Color: black, white and three greys. Only content brings color. */
-  --paper: light-dark(#fff, #000);
-  --ink: light-dark(#000, #f0f0f0);
-  --ink-muted: light-dark(#575757, #a6a6a6);
-  --line: light-dark(#cfcfcf, #3d3d3d);
-  --shade: light-dark(#f1f1f1, #191919);
+  /* Palette */
+  --cream: #f8ead2;
+  --night: #0f1842;
+  --persian-blue: #1c39bb;
+  --persian-green: #00a693;
+  --persian-red: #cc3333;
+
+  /*
+   * Color roles, in the proportions 60-30-10:
+   * 60% base and surface, 30% primary (Persian blue), 10% accent (Persian green).
+   * Persian red is for errors and for a faint glow in the hero.
+   */
+  --base: light-dark(var(--cream), var(--night));
+  --surface: light-dark(#fdf6e8, #18235c);
+  --tint: light-dark(#efdcb8, #202e75);
+  --line: light-dark(#e0cba2, #2f3c80);
+  --ink: light-dark(#18235c, #f6ead6);
+  --muted: light-dark(#5c5747, #b9bbd3);
+  --primary: light-dark(var(--persian-blue), #a9baff);
+  --accent: light-dark(#00695c, #4fd3c3);
+  --error: light-dark(#b92b2b, #ff8a7d);
+
+  /* Filled surfaces look the same in both themes. */
+  --fill-primary: var(--persian-blue);
+  --fill-accent: #00796b;
+  --on-fill: #fff8ea;
 
   /* Type */
   --font-body: 'Vazirmatn', system-ui, sans-serif;
-  --font-display: 'JetBrains Mono', 'Vazirmatn', monospace;
   --font-code: 'JetBrains Mono', 'Vazirmatn', monospace;
-  --text-s: 0.9rem;
+  --text-s: 0.95rem;
   --text-m: 1.0625rem;
   --text-l: 1.3rem;
-  --text-xl: 1.75rem;
-  --text-2xl: clamp(1.75rem, 1.1rem + 2.7vw, 3.25rem);
+  --text-xl: clamp(1.75rem, 1.2rem + 1.6vw, 2.6rem);
+  --text-2xl: clamp(2rem, 1.3rem + 2.8vw, 3.4rem);
+  --text-3xl: clamp(2.75rem, 1.4rem + 5vw, 5.4rem);
 
-  /* Space: everything sits on the 4px unit of the logo grid. */
-  --unit: 0.25rem;
-  --space-s: calc(var(--unit) * 3);
-  --space-m: calc(var(--unit) * 6);
-  --space-l: calc(var(--unit) * 12);
-  --space-xl: calc(var(--unit) * 20);
-  --stroke: 2px;
-  --page: 70rem;
-  --measure: 42rem;
+  /* Space and shape */
+  --space-s: 0.75rem;
+  --space-m: 1.5rem;
+  --space-l: 3rem;
+  --space-xl: clamp(4.5rem, 3.5rem + 4vw, 6.5rem);
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --page: 72rem;
+  --measure: 44rem;
+  --header: 5rem;
+  --header-compact: 4rem;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 :root[data-theme='light'] {
@@ -36,9 +61,4 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-}
-
-/* JetBrains Mono has no Persian letters, so Persian headings use Vazirmatn. */
-:root:lang(fa) {
-  --font-display: 'Vazirmatn', system-ui, sans-serif;
 }

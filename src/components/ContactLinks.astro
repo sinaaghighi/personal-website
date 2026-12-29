@@ -10,20 +10,28 @@ interface Props {
 }
 
 const t = useTranslations(Astro.props.locale);
+const links = [
+  { name: t('Email'), handle: EMAIL, url: `mailto:${EMAIL}`, icon: 'mail' as const },
+  ...SOCIAL_LINKS,
+];
 ---
 
 <ul role="list">
-  <li>
-    <Icon name="mail" size={32} />
-    <span>{t('Email')}</span>
-    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-  </li>
-  {SOCIAL_LINKS.map(({ name, handle, url, icon }) => (
+  {links.map(({ name, handle, url, icon }) => (
     <li>
-      <Icon name={icon} size={32} />
-      <span>{name}</span>
-      <a href={url} rel="me noopener">
-        <bdi dir="ltr">{handle}</bdi>
+      <a class="panel" href={url} rel="me noopener">
+        <span class="icon">
+          <Icon name={icon} />
+        </span>
+        <span class="text">
+          <span class="name">{name}</span>
+          <bdi class="muted" dir="ltr">
+            {handle}
+          </bdi>
+        </span>
+        <span class="chevron muted">
+          <Icon name="chevron-right" size={20} />
+        </span>
       </a>
     </li>
   ))}
@@ -31,35 +39,41 @@ const t = useTranslations(Astro.props.locale);
 
 <style>
   ul {
-    max-inline-size: var(--measure);
-  }
-
-  li {
     display: grid;
-    grid-template-columns: 2rem 7rem 1fr;
-    align-items: center;
-    gap: var(--space-s);
-    padding-block: var(--space-s);
-    border-block-end: 1px solid var(--line);
-  }
-
-  span {
-    font-family: var(--font-display);
-    font-weight: 700;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
   }
 
   a {
-    overflow-wrap: anywhere;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+    transition: border-color 0.3s;
   }
 
-  @media (max-width: 30rem) {
-    li {
-      grid-template-columns: 2rem 1fr;
-      row-gap: 0;
-    }
+  a:hover {
+    border-color: var(--primary);
+  }
 
-    a {
-      grid-column: 2;
-    }
+  .icon {
+    color: var(--primary);
+  }
+
+  .text {
+    display: grid;
+    line-height: 1.6;
+  }
+
+  .name {
+    font-weight: 650;
+  }
+
+  bdi {
+    justify-self: start;
+    font-size: var(--text-s);
+    overflow-wrap: anywhere;
   }
 </style>

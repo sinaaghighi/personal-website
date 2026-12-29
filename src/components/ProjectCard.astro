@@ -4,7 +4,7 @@ import { PROJECT_STATUS } from '@/config/projects';
 import { localizePath, type Locale } from '@/i18n/locales';
 import { useTranslations } from '@/i18n/translate';
 import type { Project } from '@/lib/content';
-import EntryCard from './EntryCard.astro';
+import Cover from './Cover.astro';
 
 interface Props {
   locale: Locale;
@@ -12,19 +12,89 @@ interface Props {
   headingLevel?: 'h2' | 'h3';
 }
 
-const { locale, project, headingLevel } = Astro.props;
+const { locale, project, headingLevel: Heading = 'h2' } = Astro.props;
 const { slug, text, meta } = project;
 const t = useTranslations(locale);
 ---
 
-<EntryCard
-  slug={slug}
-  href={localizePath(`/projects/${slug}`, locale)}
-  title={text.data.title}
-  text={text.data.summary}
-  image={meta.cover}
-  alt={text.data.coverAlt}
-  headingLevel={headingLevel}
->
-  <p>{t(PROJECT_STATUS[meta.status])}</p>
-</EntryCard>
+<div class="frame">
+  <article class="panel">
+    <div class="picture">
+      <Cover image={meta.cover} alt={text.data.coverAlt} />
+    </div>
+    <div class="text">
+      <Heading class="title">
+        <a href={localizePath(`/projects/${slug}`, locale)}>{text.data.title}</a>
+      </Heading>
+      <p class="balanced">{text.data.summary}</p>
+      <p class="tag">{t(PROJECT_STATUS[meta.status])}</p>
+    </div>
+  </article>
+</div>
+
+<style>
+  .frame {
+    container-type: inline-size;
+  }
+
+  article {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    block-size: 100%;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  article:hover {
+    border-color: var(--primary);
+  }
+
+  .picture {
+    aspect-ratio: 16 / 9;
+  }
+
+  .text {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: 1.75rem;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  /* Makes the whole card clickable while the link text stays short. */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  article:has(a:focus-visible) {
+    outline: 3px solid var(--persian-green);
+    outline-offset: 3px;
+  }
+
+  a:focus-visible {
+    outline: none;
+  }
+
+  /* A single project uses the full width, with the picture beside the text. */
+  @container (min-width: 46rem) {
+    article {
+      grid-template-rows: 1fr;
+      grid-template-columns: 1.35fr 1fr;
+    }
+
+    .text {
+      align-content: center;
+      padding: 2.75rem;
+    }
+  }
+</style>

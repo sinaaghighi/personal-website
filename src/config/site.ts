@@ -3,6 +3,7 @@ import type { IconName } from '@/lib/icons';
 import { N_ } from '@/i18n/translate';
 
 export const SITE_NAME = N_('Sina Aghighi');
+export const TAGLINE = N_('One step past possible');
 export const LOCATION = N_('Paris, France');
 export const EMAIL = 'contact@sinaaghighi.com';
 export const SOURCE_URL = 'https://github.com/sinaaghighi/personal-website';
@@ -14,12 +15,6 @@ export const NAVIGATION = [
   { path: '/services', label: N_('Services') },
   { path: '/blog', label: N_('Blog') },
   { path: '/contact', label: N_('Contact') },
-] as const;
-
-export const FOOTER_LINKS = [
-  { path: '/docs/privacy', label: N_('Privacy Policy') },
-  { path: '/docs/legal', label: N_('Legal Notice') },
-  { path: '/docs/licenses', label: N_('Licenses') },
 ] as const;
 
 export const SOCIAL_LINKS: { name: string; handle: string; url: string; icon: IconName }[] = [
@@ -41,23 +36,41 @@ export const SOCIAL_LINKS: { name: string; handle: string; url: string; icon: Ic
   },
 ];
 
-export const FOCUS_AREAS: { label: string; icon: IconName }[] = [
-  { label: N_('Content Management Systems'), icon: 'article' },
-  { label: N_('Linux System Administration'), icon: 'server' },
-  { label: N_('Front-end Development'), icon: 'code' },
+export const FOCUS_AREAS: { label: string; text: string; icon: IconName }[] = [
+  {
+    label: N_('Content Management Systems'),
+    text: N_(
+      'I build websites, shops and online magazines that are easy to run. You update the content yourself, without touching code.',
+    ),
+    icon: 'browser',
+  },
+  {
+    label: N_('Linux System Administration'),
+    text: N_(
+      'I set up Linux servers and keep them secure and up to date, so your site and services stay online.',
+    ),
+    icon: 'terminal',
+  },
+  {
+    label: N_('Front-end Development'),
+    text: N_(
+      'I turn designs into fast, readable interfaces that work for everyone, on phones and on desktops.',
+    ),
+    icon: 'code',
+  },
 ];
 
 export const SERVICES: { id: string; label: string; icon: IconName }[] = [
   { id: 'consulting', label: N_('Technical Consulting'), icon: 'message' },
-  { id: 'linux', label: N_('Linux System Administration'), icon: 'server' },
+  { id: 'linux', label: N_('Linux System Administration'), icon: 'terminal' },
   { id: 'web', label: N_('Web Development'), icon: 'code' },
-  { id: 'lessons', label: N_('One-to-One Lessons'), icon: 'teach' },
+  { id: 'lessons', label: N_('One-to-One Lessons'), icon: 'school' },
 ];
 
 export const BLOG_CATEGORIES = {
-  tech: N_('Technology'),
-  politics: N_('Politics & Society'),
-  notes: N_('Notes'),
-} as const;
+  tech: { label: N_('Technology'), icon: 'cpu' },
+  politics: { label: N_('Politics & Society'), icon: 'speakerphone' },
+  notes: { label: N_('Notes'), icon: 'notes' },
+} as const satisfies Record<string, { label: string; icon: IconName }>;
 
 export type BlogCategory = keyof typeof BLOG_CATEGORIES;

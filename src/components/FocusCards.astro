@@ -1,0 +1,57 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import type { Locale } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import type { IconName } from '@/lib/icons';
+import IconBadge from './IconBadge.astro';
+
+interface Props {
+  locale: Locale;
+  items: { id?: string; label: string; text?: string; icon: IconName }[];
+}
+
+const { locale, items } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<ul role="list">
+  {items.map(({ id, label, text, icon }) => (
+    <li id={id} class="panel">
+      <IconBadge name={icon} />
+      <div>
+        <h3>{t(label)}</h3>
+        {text && <p class="muted balanced">{t(text)}</p>}
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-m);
+  }
+
+  li {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+    padding: 1.75rem;
+    transition: border-color 0.3s;
+  }
+
+  li:hover {
+    border-color: var(--primary);
+  }
+
+  p {
+    margin-block-start: 0.5rem;
+  }
+
+  @media (max-width: 64rem) {
+    li {
+      padding: var(--space-m);
+    }
+  }
+</style>

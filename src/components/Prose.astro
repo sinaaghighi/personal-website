@@ -12,43 +12,59 @@
   }
 
   .prose :global(> * + *) {
-    margin-block-start: var(--space-m);
+    margin-block-start: 1.1rem;
   }
 
   .prose :global(h2) {
-    margin-block-start: var(--space-l);
-    font-size: var(--text-xl);
+    margin-block-start: 3rem;
+    font-size: 1.75rem;
   }
 
   .prose :global(h3) {
-    margin-block-start: calc(var(--unit) * 9);
+    margin-block-start: 2.25rem;
+  }
+
+  .prose :global(> :first-child) {
+    margin-block-start: 0;
   }
 
   .prose :global(:is(ul, ol)) {
-    padding-inline-start: var(--space-m);
+    padding-inline-start: 1.5rem;
   }
 
-  .prose :global(ul) {
-    list-style: square;
+  .prose :global(li::marker) {
+    color: var(--accent);
+  }
+
+  .prose :global(a) {
+    color: var(--primary);
   }
 
   .prose :global(blockquote) {
     margin-inline: 0;
-    padding-inline-start: var(--space-m);
-    border-inline-start: calc(var(--unit) * 2) solid var(--ink);
+    padding-inline-start: 1.25rem;
+    border-inline-start: 3px solid var(--accent);
+    color: var(--muted);
   }
 
   .prose :global(pre) {
     overflow-x: auto;
-    padding: var(--space-m);
-    background: var(--shade);
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--radius-s);
+    background: light-dark(#18235c, #0a1130);
+    color: #f6ead6;
     direction: ltr;
     text-align: left;
   }
 
   .prose :global(:not(pre) > code) {
     padding: 0.1em 0.35em;
-    background: var(--shade);
+    border-radius: 4px;
+    background: var(--tint);
+  }
+
+  .prose :global(img) {
+    border-radius: var(--radius-m);
   }
 
   .prose :global(table) {
@@ -58,7 +74,7 @@
   }
 
   .prose :global(:is(th, td)) {
-    padding: var(--space-s);
+    padding: 0.6rem 0.9rem;
     border: 1px solid var(--line);
     text-align: start;
   }

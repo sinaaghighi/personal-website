@@ -1,0 +1,33 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import type { IconName } from '@/lib/icons';
+import Icon from './Icon.astro';
+
+interface Props {
+  name: IconName;
+}
+
+const { name } = Astro.props;
+---
+
+<span class="badge">
+  <Icon name={name} size={26} />
+</span>
+
+<style>
+  .badge {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
+    border-radius: var(--radius-s);
+    background: var(--fill-primary);
+    color: var(--on-fill);
+    transition: background-color 0.3s;
+  }
+
+  :global(li:hover) > .badge {
+    background: var(--fill-accent);
+  }
+</style>

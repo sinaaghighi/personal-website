@@ -1,0 +1,131 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import type { IconName } from '@/lib/icons';
+import type { Locale } from '@/i18n/locales';
+import { N_, useTranslations } from '@/i18n/translate';
+import Icon from './Icon.astro';
+import MenuButton from './MenuButton.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const t = useTranslations(Astro.props.locale);
+const themes: { value: string; label: string; icon: IconName }[] = [
+  { value: 'light', label: N_('Light'), icon: 'sun' },
+  { value: 'dark', label: N_('Dark'), icon: 'moon' },
+  { value: 'system', label: N_('System'), icon: 'system' },
+];
+---
+
+<div class="theme" data-theme-menu>
+  <MenuButton label={t('Change theme')} icon="system">
+    <Fragment slot="icon">
+      {themes.map(({ value, icon }) => (
+        <span class={`current ${value}`}>
+          <Icon name={icon} />
+        </span>
+      ))}
+    </Fragment>
+    <ul role="list">
+      {themes.map(({ value, label, icon }) => (
+        <li>
+          <button type="button" value={value} aria-pressed="false">
+            <Icon name={icon} />
+            {t(label)}
+            <span class="check">
+              <Icon name="check" size={18} />
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </MenuButton>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const container = document.querySelector<HTMLElement>('[data-theme-menu]')!;
+  const menu = container.querySelector('details')!;
+  const buttons = container.querySelectorAll('button');
+
+  function showTheme() {
+    const theme = root.dataset.theme ?? 'system';
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.value === theme));
+    }
+  }
+
+  function applyTheme(theme: string) {
+    if (theme === 'system') delete root.dataset.theme;
+    else root.dataset.theme = theme;
+    try {
+      if (theme === 'system') localStorage.removeItem('theme');
+      else localStorage.setItem('theme', theme);
+    } catch {
+      // The choice still applies to this page when storage is unavailable.
+    }
+    showTheme();
+  }
+
+  /** Opens the new theme as a circle that grows out of the menu button. */
+  async function changeTheme(theme: string) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm || !document.startViewTransition) {
+      applyTheme(theme);
+      return;
+    }
+    const { left, top, width, height } = menu.getBoundingClientRect();
+    const center = `${left + width / 2}px ${top + height / 2}px`;
+    const radius = Math.hypot(innerWidth, innerHeight);
+
+    root.classList.add('theme-change');
+    const transition = document.startViewTransition(() => applyTheme(theme));
+    try {
+      await transition.ready;
+      root.animate(
+        { clipPath: [`circle(0 at ${center})`, `circle(${radius}px at ${center})`] },
+        {
+          duration: 550,
+          easing: 'cubic-bezier(0.3, 0.6, 0.2, 1)',
+          pseudoElement: '::view-transition-new(root)',
+        },
+      );
+      await transition.finished;
+    } catch {
+      // The browser skipped the animation. The theme itself has changed.
+    } finally {
+      root.classList.remove('theme-change');
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      menu.open = false;
+      void changeTheme(button.value);
+    });
+  }
+  showTheme();
+</script>
+
+<style>
+  /* The menu needs JavaScript, so it stays hidden without it. */
+  .theme {
+    display: none;
+  }
+
+  :global(.js) .theme {
+    display: block;
+  }
+
+  .current {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+
+  :global(:root:not([data-theme])) .current.system,
+  :global([data-theme='light']) .current.light,
+  :global([data-theme='dark']) .current.dark {
+    visibility: visible;
+  }
+</style>

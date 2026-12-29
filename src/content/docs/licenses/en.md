@@ -18,4 +18,4 @@ The texts of this site are available under [Creative Commons Attribution-ShareAl
 
 ## Icons {#icons}
 
-The icons come from [Pixelarticons](https://github.com/halfmage/pixelarticons) and are available under the MIT License.
+The icons come from [Tabler Icons](https://github.com/tabler/tabler-icons) and are available under the MIT License.

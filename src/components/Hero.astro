@@ -1,0 +1,166 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+/* The gradient has the same colors in the light and the dark theme. */
+interface Props {
+  /** Fills most of the screen, for the home page. */
+  tall?: boolean;
+}
+
+const { tall = false } = Astro.props;
+---
+
+<div class:list={['hero', { tall }]}>
+  <div class="glow" aria-hidden="true">
+    <span class="light"></span>
+    <span class="green"></span>
+    <span class="red"></span>
+    <span class="deep"></span>
+  </div>
+  <div class="container">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-block-start: calc(-1 * var(--header));
+    padding-block-start: var(--header);
+    background: var(--persian-blue);
+    color: var(--on-fill);
+  }
+
+  .hero :global(:focus-visible) {
+    outline-color: var(--on-fill);
+  }
+
+  .container {
+    padding-block: 2rem 3.5rem;
+  }
+
+  .tall .container {
+    display: grid;
+    align-items: center;
+    min-block-size: min(46rem, calc(100svh - var(--header)));
+    padding-block: 4rem 5.5rem;
+  }
+
+  .glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+  }
+
+  :global([dir='rtl']) .glow {
+    transform: scaleX(-1);
+  }
+
+  /* Soft radial gradients that only move, so the animation stays cheap. */
+  .glow span {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      var(--color),
+      color-mix(in srgb, var(--color) 62%, transparent) 42%,
+      color-mix(in srgb, var(--color) 18%, transparent) 74%,
+      transparent
+    );
+    animation: 18s ease-in-out infinite alternate;
+  }
+
+  .glow .light {
+    --color: #2f50d2;
+    inline-size: 80vmax;
+    block-size: 80vmax;
+    inset: -18% auto auto 26%;
+    animation-name: light;
+  }
+
+  .glow .green {
+    --color: var(--persian-green);
+    inline-size: 96vmax;
+    block-size: 62vmax;
+    inset: auto -22% -42vmax auto;
+    animation-name: green;
+    animation-duration: 22s;
+  }
+
+  .tall .glow .green {
+    block-size: 80vmax;
+    inset: auto -24% -66% auto;
+  }
+
+  .glow .red {
+    --color: var(--persian-red);
+    opacity: 0.5;
+    inline-size: 40vmax;
+    block-size: 36vmax;
+    inset: -40% -8% auto auto;
+    animation-name: red;
+    animation-duration: 26s;
+  }
+
+  .glow .deep {
+    --color: #101d6b;
+    inline-size: 92vmax;
+    block-size: 84vmax;
+    inset: -34% auto auto -40%;
+    animation-name: deep;
+    animation-duration: 20s;
+  }
+
+  @keyframes light {
+    to {
+      transform: translate(-14vw, 14vh) scale(1.15);
+    }
+  }
+
+  @keyframes green {
+    to {
+      transform: translate(-13vw, -9vh) scale(1.08);
+    }
+  }
+
+  @keyframes red {
+    to {
+      transform: translate(-16vw, 14vh) scale(1.15);
+    }
+  }
+
+  @keyframes deep {
+    to {
+      transform: translate(9vw, 16vh) scale(1.08);
+    }
+  }
+
+  @media (max-width: 64rem) {
+    .tall .container {
+      min-block-size: 0;
+      padding-block: 2.5rem 4rem;
+    }
+
+    .glow .light {
+      inset: 4% auto auto -10%;
+    }
+
+    .glow .green {
+      inset: auto -110% -40vmax auto;
+    }
+
+    .tall .glow .green {
+      inline-size: 92vmax;
+      block-size: 70vmax;
+      inset: auto -50% -26% auto;
+    }
+
+    .glow .red {
+      inline-size: 44vmax;
+      block-size: 40vmax;
+      inset: -16% -42% auto auto;
+    }
+  }
+</style>

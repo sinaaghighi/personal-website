@@ -11,7 +11,8 @@
 - هر صفحه نشانی و فایل HTML خودش را دارد
 - انگلیسی، فارسی (راست‌به‌چپ)، فرانسوی و آلمانی
 - بلاگ با دسته‌بندی، برچسب، فهرست مطالب و خوراک RSS جداگانه برای هر زبان
-- حالت روشن و تیره مطابق تنظیمات دستگاه، با امکان تغییر دستی
+- جست‌وجو در هر چهار زبان، بدون نیاز به سرور
+- تم روشن و تیره مطابق تنظیمات دستگاه، با منویی برای انتخاب دستی
 - تاریخ شاهنشاهی و خورشیدی در نسخهٔ فارسی
 - بدون درخواست به سرورهای دیگر؛ سیاست امنیت محتوا (CSP) این قاعده را اجرا می‌کند
 
@@ -112,7 +113,7 @@ src/content/blog/my-post/
 | متن‌های `src/content/` و `locales/` | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt)         |
 | وزیرمتن                             | [OFL 1.1](src/assets/fonts/OFL-Vazirmatn.txt)     |
 | JetBrains Mono                      | [OFL 1.1](src/assets/fonts/OFL-JetBrainsMono.txt) |
-| آیکون‌های Pixelarticons             | [MIT](src/assets/icons/LICENSE-Pixelarticons.txt) |
+| آیکون‌های Tabler Icons              | [MIT](src/assets/icons/LICENSE-Tabler-Icons.txt)  |
 
 همهٔ حقوق هر چیزی که در این جدول نیامده محفوظ است.
 

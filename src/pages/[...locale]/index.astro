@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { Image } from 'astro:assets';
 import portrait from '@/assets/images/portrait.webp';
-import CardGrid from '@/components/CardGrid.astro';
-import ContactLinks from '@/components/ContactLinks.astro';
-import IconList from '@/components/IconList.astro';
-import Lattice from '@/components/Lattice.astro';
-import PostCard from '@/components/PostCard.astro';
-import ProjectCard from '@/components/ProjectCard.astro';
+import ContactPanel from '@/components/ContactPanel.astro';
+import FocusCards from '@/components/FocusCards.astro';
+import Hero from '@/components/Hero.astro';
+import Icon from '@/components/Icon.astro';
+import PostRows from '@/components/PostRows.astro';
+import ProjectGrid from '@/components/ProjectGrid.astro';
 import Section from '@/components/Section.astro';
-import { FOCUS_AREAS, LOCATION, SITE_NAME } from '@/config/site';
+import { FOCUS_AREAS, LOCATION, SITE_NAME, TAGLINE } from '@/config/site';
 import { localePaths, localizePath } from '@/i18n/locales';
 import { useTranslations } from '@/i18n/translate';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -19,120 +19,150 @@ export const getStaticPaths = localePaths;
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-const projects = (await getProjects(locale)).filter(({ meta }) => meta.featured).slice(0, 3);
+const projects = (await getProjects(locale)).filter(({ meta }) => meta.featured).slice(0, 4);
 const posts = (await getPosts(locale)).slice(0, 3);
 ---
 
-<BaseLayout locale={locale} path="/">
-  <div class="hero container">
+<BaseLayout locale={locale} path="/" description={t(TAGLINE)}>
+  <Hero tall>
     <div class="intro">
-      <h1>{t(SITE_NAME)}</h1>
-      <p class="lead">{t('The introduction will be written soon.')}</p>
-      <p class="muted">{t(LOCATION)}</p>
-      <p class="actions">
-        <a class="button" href={localizePath('/projects', locale)}>
-          {t('See projects')}
-        </a>
-        <a class="button secondary" href={localizePath('/contact', locale)}>
-          {t('Contact')}
-        </a>
-      </p>
+      <div>
+        <h1>{t(SITE_NAME)}</h1>
+        <p class="tagline">{t(TAGLINE)}</p>
+        <p class="place">
+          <Icon name="map-pin" />
+          {t(LOCATION)}
+        </p>
+        <p class="actions">
+          <a class="button light" href={localizePath('/projects', locale)}>
+            {t('See projects')}
+            <span class="chevron">
+              <Icon name="chevron-right" size={18} />
+            </span>
+          </a>
+          <a class="button outline" href={localizePath('/contact', locale)}>
+            {t('Contact')}
+          </a>
+        </p>
+      </div>
+      <Image
+        class="portrait"
+        src={portrait}
+        alt={t('Portrait of Sina Aghighi')}
+        widths={[320, 480, 640, 960]}
+        sizes="(min-width: 25rem) 23rem, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
-    <Image
-      class="portrait"
-      src={portrait}
-      alt={t('Portrait of Sina Aghighi')}
-      widths={[320, 480, 640, 960]}
-      sizes="(min-width: 48rem) 22rem, 100vw"
-      loading="eager"
-      fetchpriority="high"
-    />
-  </div>
-  <div class="band">
-    <Lattice seed="sina-aghighi" columns={90} rows={4} />
-  </div>
+  </Hero>
 
   <Section title={t('What I work on')}>
-    <IconList locale={locale} items={FOCUS_AREAS} />
+    <FocusCards locale={locale} items={FOCUS_AREAS} />
   </Section>
 
   {projects.length > 0 && (
     <Section title={t('Selected projects')}>
-      <CardGrid>
-        {projects.map((project) => (
-          <ProjectCard locale={locale} project={project} headingLevel="h3" />
-        ))}
-      </CardGrid>
+      <ProjectGrid locale={locale} projects={projects} headingLevel="h3" />
     </Section>
   )}
 
   {posts.length > 0 && (
     <Section title={t('Latest posts')}>
-      <CardGrid>
-        {posts.map((post) => (
-          <PostCard locale={locale} post={post} headingLevel="h3" />
-        ))}
-      </CardGrid>
+      <PostRows locale={locale} posts={posts} headingLevel="h3" />
     </Section>
   )}
 
-  <Section title={t('Contact')}>
-    <ContactLinks locale={locale} />
-  </Section>
+  <ContactPanel locale={locale} />
 </BaseLayout>
 
 <style>
-  .hero {
-    display: grid;
-    grid-template-columns: 1fr minmax(0, 22rem);
-    align-items: end;
-    gap: var(--space-l);
-    padding-block-start: var(--space-l);
-  }
-
   .intro {
     display: grid;
-    gap: var(--space-m);
-    padding-block-end: var(--space-l);
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: center;
+    gap: 4rem;
   }
 
   h1 {
-    font-size: clamp(2.25rem, 1.2rem + 4.4vw, 4.25rem);
-    line-height: 1.15;
+    font-size: var(--text-3xl);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
 
-  .lead {
-    max-inline-size: 34rem;
-    font-size: var(--text-l);
+  h1:lang(fa) {
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  .tagline {
+    margin-block-start: 1.1rem;
+    font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.7rem);
+    font-weight: 450;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  .place {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-start: 0.75rem;
   }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-s);
+    gap: 0.75rem;
+    margin-block-start: 2.25rem;
   }
 
   .portrait {
-    inline-size: 100%;
+    justify-self: end;
+    inline-size: min(100%, 23rem);
     aspect-ratio: 1;
-    border: var(--stroke) solid var(--ink);
-    border-block-end: 0;
+    border-radius: var(--radius-m);
     object-fit: cover;
+    box-shadow:
+      0 0 0 6px rgb(255 248 234 / 0.16),
+      0 50px 80px -40px rgb(5 10 50 / 0.9);
   }
 
-  .band {
-    block-size: 6rem;
-    overflow: hidden;
+  /* The hero comes in once, when the page opens. */
+  .intro > div > *,
+  .portrait {
+    animation: enter 0.8s var(--ease) both;
   }
 
-  @media (max-width: 48rem) {
-    .hero {
+  .intro > div > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .intro > div > :nth-child(3) {
+    animation-delay: 0.14s;
+  }
+
+  .intro > div > :nth-child(4),
+  .portrait {
+    animation-delay: 0.2s;
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+    }
+  }
+
+  @media (max-width: 64rem) {
+    .intro {
       grid-template-columns: 1fr;
-      gap: 0;
+      gap: 3rem;
     }
 
     .portrait {
-      max-inline-size: 22rem;
+      justify-self: start;
+      inline-size: min(100%, 20rem);
     }
   }
 </style>

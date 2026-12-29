@@ -3,7 +3,7 @@
 import { localizePath, type Locale } from '@/i18n/locales';
 import { useTranslations } from '@/i18n/translate';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHeader from './PageHeader.astro';
+import PageHero from './PageHero.astro';
 
 interface Props {
   locale: Locale;
@@ -14,12 +14,13 @@ const t = useTranslations(locale);
 ---
 
 <BaseLayout locale={locale} path="/" title={t('Page not found')} indexable={false}>
-  <PageHeader title={t('Page not found')}>
-    <p>{t('This address does not exist. The page may have moved.')}</p>
-    <p>
-      <a class="button" href={localizePath('/', locale)}>
-        {t('Go to the home page')}
-      </a>
-    </p>
-  </PageHeader>
+  <PageHero
+    locale={locale}
+    title={t('Page not found')}
+    description={t('This address does not exist. The page may have moved.')}
+  >
+    <a class="button light" href={localizePath('/', locale)}>
+      {t('Go to the home page')}
+    </a>
+  </PageHero>
 </BaseLayout>

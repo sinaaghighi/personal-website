@@ -1,0 +1,90 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { BLOG_CATEGORIES } from '@/config/site';
+import { formatDate, isoDate } from '@/i18n/dates';
+import { localizePath, type Locale } from '@/i18n/locales';
+import { useTranslations } from '@/i18n/translate';
+import type { Post } from '@/lib/content';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  posts: Post[];
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { locale, posts, headingLevel: Heading = 'h2' } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<ul role="list">
+  {posts.map(({ slug, text, meta }) => {
+    const category = BLOG_CATEGORIES[meta.category];
+    return (
+      <li>
+        <a href={localizePath(`/blog/${slug}`, locale)}>
+          <span class="icon">
+            <Icon name={category.icon} />
+          </span>
+          <span class="text">
+            <Heading class="title">{text.data.title}</Heading>
+            <span class="details">
+              <time class="muted" datetime={isoDate(meta.publishedAt)}>
+                {formatDate(meta.publishedAt, locale)}
+              </time>
+              <span class="tag">{t(category.label)}</span>
+            </span>
+          </span>
+          <span class="chevron muted">
+            <Icon name="chevron-right" />
+          </span>
+        </a>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  li {
+    border-block-end: 1px solid var(--line);
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding-block: 1.25rem;
+    text-decoration: none;
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: var(--radius-s);
+    background: var(--tint);
+    color: var(--primary);
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+
+  a:hover .icon {
+    background: var(--fill-accent);
+    color: var(--on-fill);
+  }
+
+  .title {
+    font-size: 1.25rem;
+    font-weight: 650;
+  }
+
+  .details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    font-size: var(--text-s);
+  }
+</style>

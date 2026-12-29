@@ -1,6 +1,6 @@
 ---
 // SPDX-License-Identifier: GPL-3.0-or-later
-import PageHeader from '@/components/PageHeader.astro';
+import PageHero from '@/components/PageHero.astro';
 import PostList from '@/components/PostList.astro';
 import { localePaths } from '@/i18n/locales';
 import { useTranslations } from '@/i18n/translate';
@@ -15,6 +15,6 @@ const posts = await getPosts(locale);
 ---
 
 <BaseLayout locale={locale} path="/blog" title={t('Blog')}>
-  <PageHeader title={t('Blog')} />
+  <PageHero locale={locale} title={t('Blog')} crumbs={[{ label: t('Blog'), path: '/blog' }]} />
   <PostList locale={locale} posts={posts} />
 </BaseLayout>

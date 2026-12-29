@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: GPL-3.0-or-later
-import PageHeader from '@/components/PageHeader.astro';
+import Icon from '@/components/Icon.astro';
+import PageHero from '@/components/PageHero.astro';
 import { localePaths, localizePath } from '@/i18n/locales';
 import { useTranslations } from '@/i18n/translate';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -14,24 +15,43 @@ const docs = await getDocs(locale);
 ---
 
 <BaseLayout locale={locale} path="/docs" title={t('Docs')}>
-  <PageHeader title={t('Docs')} />
+  <PageHero locale={locale} title={t('Docs')} crumbs={[{ label: t('Docs'), path: '/docs' }]} />
   <ul role="list" class="container">
     {docs.map(({ slug, text }) => (
       <li>
-        <h2>
-          <a href={localizePath(`/docs/${slug}`, locale)}>{text.data.title}</a>
-        </h2>
-        <p>{text.data.description}</p>
+        <a class="panel" href={localizePath(`/docs/${slug}`, locale)}>
+          <span>
+            <h2>{text.data.title}</h2>
+            <span class="muted">{text.data.description}</span>
+          </span>
+          <span class="chevron muted">
+            <Icon name="chevron-right" />
+          </span>
+        </a>
       </li>
     ))}
   </ul>
 </BaseLayout>
 
 <style>
-  ul[role='list'] {
+  ul {
     display: grid;
-    gap: var(--space-m);
-    margin: var(--space-l) auto 0;
+    gap: 1rem;
+    margin-block-start: 3rem;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    text-decoration: none;
+    transition: border-color 0.3s;
+  }
+
+  a:hover {
+    border-color: var(--primary);
   }
 
   h2 {
