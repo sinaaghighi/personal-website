@@ -14,7 +14,10 @@ export const getStaticPaths = localePaths;
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const jobs = await getJobs(locale);
-const sections = [N_('Skills'), N_('Volunteering')];
+const sections = [
+  { id: 'skills', title: N_('Skills') },
+  { id: 'volunteering', title: N_('Volunteering') },
+];
 ---
 
 <BaseLayout locale={locale} path="/experience" title={t('Experience')}>
@@ -41,8 +44,8 @@ const sections = [N_('Skills'), N_('Volunteering')];
       ))}
     </ol>
   </Section>
-  {sections.map((title) => (
-    <Section title={t(title)}>
+  {sections.map(({ id, title }) => (
+    <Section id={id} title={t(title)}>
       <Placeholder locale={locale} />
     </Section>
   ))}
