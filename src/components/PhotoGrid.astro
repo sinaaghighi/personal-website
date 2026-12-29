@@ -1,0 +1,56 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  images: ImageMetadata[];
+  /** One text per image, in the same order. */
+  texts: { alt: string; caption: string }[];
+}
+
+const { images, texts } = Astro.props;
+if (images.length !== texts.length) throw new Error('Every photo needs an alt text and a caption');
+---
+
+<ul role="list">
+  {images.map((image, index) => (
+    <li>
+      <figure>
+        <Image
+          src={image}
+          alt={texts[index]!.alt}
+          widths={[400, 800]}
+          sizes="(min-width: 64rem) 16rem, 90vw"
+        />
+        <figcaption class="muted">{texts[index]!.caption}</figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: var(--space-m);
+    margin-block-start: 0.75rem;
+  }
+
+  figure {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+  }
+
+  figure :global(img) {
+    inline-size: 100%;
+    border-radius: var(--radius-s);
+  }
+
+  figcaption {
+    font-size: var(--text-s);
+    line-height: 1.7;
+    text-wrap: balance;
+  }
+</style>
