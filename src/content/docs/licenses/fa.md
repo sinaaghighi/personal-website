@@ -6,11 +6,11 @@ order: 3
 
 ## کد {#code}
 
-[کد منبع](https://github.com/sinaaghighi/personal-website) این سایت نرم‌افزار آزاد است و با [پروانهٔ عمومی همگانی گنو، نسخهٔ ۳ یا بالاتر](https://www.gnu.org/licenses/gpl-3.0.html) منتشر می‌شود.
+[کد منبع](https://github.com/sinaaghighi/personal-website) این تارنما نرم‌افزار آزاد است و با [پروانهٔ عمومی همگانی گنو، نسخهٔ ۳ یا بالاتر](https://www.gnu.org/licenses/gpl-3.0.html) منتشر می‌شود.
 
 ## متن‌ها {#texts}
 
-متن‌های این سایت با مجوز [کریتیو کامنز، انتساب و انتشار یکسان ۴٫۰ بین‌المللی](https://creativecommons.org/licenses/by-sa/4.0/) در دسترس هستند.
+متن‌های این تارنما با مجوز [کریتیو کامنز، انتساب و انتشار یکسان ۴٫۰ بین‌المللی](https://creativecommons.org/licenses/by-sa/4.0/) در دسترس هستند.
 
 ## فونت‌ها {#fonts}
 

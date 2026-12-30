@@ -19,8 +19,8 @@ msgid ""
 "Before you spend money on a website or a server, I help you make the right "
 "decision: which tool suits you, what you do not need and where to start."
 msgstr ""
-"پیش از آنکه برای سایت یا سرور هزینه کنید، کمکتان می‌کنم تصمیم درست بگیرید: چه "
-"ابزاری به کارتان می‌آید، چه چیزی لازم ندارید و از کجا شروع کنید."
+"پیش از آنکه برای تارنما یا کارساز هزینه کنید، کمکتان می‌کنم تصمیم درست "
+"بگیرید: چه ابزاری به کارتان می‌آید، چه چیزی لازم ندارید و از کجا شروع کنید."
 
 #: src/components/Post.astro
 #: src/config/site.ts
@@ -54,7 +54,7 @@ msgstr "تغییر زبان"
 
 #: src/components/ThemeMenu.astro
 msgid "Change theme"
-msgstr "تغییر تم"
+msgstr "تغییر پوسته"
 
 #: src/components/Search.astro
 msgid "Close"
@@ -91,7 +91,7 @@ msgstr "مستندات"
 
 #: src/components/ContactLinks.astro
 msgid "Email"
-msgstr "ایمیل"
+msgstr "رایانامه"
 
 #: src/config/site.ts
 #: src/pages/[...locale]/experience/[slug].astro
@@ -118,15 +118,15 @@ msgid ""
 "I build websites, shops and online magazines that are easy to run. You "
 "update the content yourself, without touching code."
 msgstr ""
-"سایت‌ها، فروشگاه‌ها و مجله‌های آنلاینی می‌سازم که اداره کردنشان ساده است. محتوا "
-"را خودتان به‌روز می‌کنید، بدون دست زدن به کد."
+"تارنماها، فروشگاه‌ها و مجله‌های آنلاینی می‌سازم که اداره کردنشان ساده است. "
+"محتوا را خودتان به‌روز می‌کنید، بدون دست زدن به کد."
 
 #: src/config/site.ts
 msgid ""
 "I build your website, shop or online magazine, or make your current site "
 "faster, safer and simpler."
 msgstr ""
-"سایت، فروشگاه یا مجلهٔ آنلاین شما را می‌سازم، یا سایت فعلی‌تان را سریع‌تر، "
+"تارنما، فروشگاه یا مجلهٔ آنلاین شما را می‌سازم، یا تارنمای فعلی‌تان را سریع‌تر، "
 "ایمن‌تر و ساده‌تر می‌کنم."
 
 #: src/config/site.ts
@@ -134,7 +134,7 @@ msgid ""
 "I set up Linux servers and keep them secure and up to date, so your site and "
 "services stay online."
 msgstr ""
-"سرورهای لینوکسی را راه‌اندازی می‌کنم و ایمن و به‌روز نگه می‌دارم تا سایت و "
+"کارسازهای لینوکسی را راه‌اندازی می‌کنم و ایمن و به‌روز نگه می‌دارم تا تارنما و "
 "سرویس‌های شما همیشه در دسترس بمانند."
 
 #: src/config/site.ts
@@ -252,7 +252,7 @@ msgstr "پروژه‌های منتخب"
 
 #: src/components/ContactPanel.astro
 msgid "Send an email"
-msgstr "ارسال ایمیل"
+msgstr "ارسال رایانامه"
 
 #: src/config/site.ts
 #: src/pages/[...locale]/search.json.ts
@@ -316,7 +316,7 @@ msgstr "به‌روزرسانی"
 #: src/pages/[...locale]/experience/[slug].astro
 #: src/pages/[...locale]/projects/[slug].astro
 msgid "Visit website"
-msgstr "دیدن وب‌سایت"
+msgstr "دیدن تارنما"
 
 #: src/pages/[...locale]/experience/index.astro
 #: src/pages/[...locale]/search.json.ts

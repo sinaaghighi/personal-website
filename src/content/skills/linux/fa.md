@@ -1,5 +1,5 @@
 ---
-title: لینوکس و سرور
+title: لینوکس و کارساز
 order: 3
 items:
   - اوبونتو
@@ -9,5 +9,5 @@ items:
   - Nginx
   - Apache
   - cPanel
-  - کلادفلر
+  - کلودفلر
 ---
