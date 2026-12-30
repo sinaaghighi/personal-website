@@ -16,12 +16,11 @@ msgstr "Tous les articles"
 
 #: src/config/site.ts
 msgid ""
-"Before you spend money on a website or a server, I help you make the right "
-"decision: which tool suits you, what you do not need and where to start."
+"Before you spend money on a website or a server, I help the team choose the "
+"right tool and know where to start."
 msgstr ""
-"Avant que vous ne dépensiez de l’argent pour un site ou un serveur, je vous "
-"aide à prendre la bonne décision : quel outil vous convient, ce dont vous "
-"n’avez pas besoin et par où commencer."
+"Avant que vous ne dépensiez de l’argent pour un site ou un serveur, j’aide "
+"l’équipe à choisir le bon outil et à savoir par où commencer."
 
 #: src/components/Post.astro
 #: src/config/site.ts
@@ -124,11 +123,21 @@ msgstr ""
 
 #: src/config/site.ts
 msgid ""
-"I build your website, shop or online magazine, or make your current site "
-"faster, safer and simpler."
+"I build websites, shops and online magazines, or redesign your current site "
+"to make it faster and safer."
 msgstr ""
-"Je crée votre site, votre boutique ou votre magazine en ligne, ou je rends "
-"votre site actuel plus rapide, plus sûr et plus simple."
+"Je crée des sites, des boutiques et des magazines en ligne, ou je refais "
+"votre site actuel pour le rendre plus rapide et plus sûr."
+
+#: src/pages/[...locale]/services.astro
+msgid ""
+"I put my experience in web development and Linux system administration at "
+"the service of organizations that want fast, secure and stable "
+"infrastructure."
+msgstr ""
+"Je mets mon expérience du développement web et de l’administration de "
+"systèmes Linux au service des organisations qui veulent une infrastructure "
+"rapide, sûre et stable."
 
 #: src/config/site.ts
 msgid ""
@@ -140,11 +149,11 @@ msgstr ""
 
 #: src/config/site.ts
 msgid ""
-"I teach Linux and web design one to one, starting from your own level. "
-"Lessons take place online, and in Paris also in person."
+"I teach Linux and web design in person, in the Greater Paris metropolitan "
+"area, to teenagers, students and organizations."
 msgstr ""
-"J’enseigne Linux et la conception web en individuel, à partir de votre "
-"niveau. Les cours ont lieu en ligne et, à Paris, aussi en présentiel."
+"J’enseigne Linux et la conception web en présentiel, dans la métropole du "
+"Grand Paris, à des adolescents, des étudiants et des organisations."
 
 #: src/config/site.ts
 msgid ""

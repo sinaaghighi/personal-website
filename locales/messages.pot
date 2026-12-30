@@ -15,8 +15,8 @@ msgstr ""
 
 #: src/config/site.ts
 msgid ""
-"Before you spend money on a website or a server, I help you make the right "
-"decision: which tool suits you, what you do not need and where to start."
+"Before you spend money on a website or a server, I help the team choose the "
+"right tool and know where to start."
 msgstr ""
 
 #: src/components/Post.astro
@@ -118,8 +118,15 @@ msgstr ""
 
 #: src/config/site.ts
 msgid ""
-"I build your website, shop or online magazine, or make your current site "
-"faster, safer and simpler."
+"I build websites, shops and online magazines, or redesign your current site "
+"to make it faster and safer."
+msgstr ""
+
+#: src/pages/[...locale]/services.astro
+msgid ""
+"I put my experience in web development and Linux system administration at "
+"the service of organizations that want fast, secure and stable "
+"infrastructure."
 msgstr ""
 
 #: src/config/site.ts
@@ -130,8 +137,8 @@ msgstr ""
 
 #: src/config/site.ts
 msgid ""
-"I teach Linux and web design one to one, starting from your own level. "
-"Lessons take place online, and in Paris also in person."
+"I teach Linux and web design in person, in the Greater Paris metropolitan "
+"area, to teenagers, students and organizations."
 msgstr ""
 
 #: src/config/site.ts

@@ -16,11 +16,11 @@ msgstr "همهٔ مقاله‌ها"
 
 #: src/config/site.ts
 msgid ""
-"Before you spend money on a website or a server, I help you make the right "
-"decision: which tool suits you, what you do not need and where to start."
+"Before you spend money on a website or a server, I help the team choose the "
+"right tool and know where to start."
 msgstr ""
-"پیش از آنکه برای تارنما یا کارساز هزینه کنید، کمکتان می‌کنم تصمیم درست "
-"بگیرید: چه ابزاری به کارتان می‌آید، چه چیزی لازم ندارید و از کجا شروع کنید."
+"پیش از هزینه کردن برای تارنما یا کارساز، به تیم کمک می‌کنم ابزار درست را "
+"انتخاب کند و بداند از کجا شروع کند."
 
 #: src/components/Post.astro
 #: src/config/site.ts
@@ -123,11 +123,20 @@ msgstr ""
 
 #: src/config/site.ts
 msgid ""
-"I build your website, shop or online magazine, or make your current site "
-"faster, safer and simpler."
+"I build websites, shops and online magazines, or redesign your current site "
+"to make it faster and safer."
 msgstr ""
-"تارنما، فروشگاه یا مجلهٔ آنلاین شما را می‌سازم، یا تارنمای فعلی‌تان را سریع‌تر، "
-"ایمن‌تر و ساده‌تر می‌کنم."
+"تارنما، فروشگاه یا مجلهٔ آنلاین می‌سازم، یا تارنمای فعلی شما را بازطراحی می‌کنم "
+"تا سریع‌تر و ایمن‌تر شود."
+
+#: src/pages/[...locale]/services.astro
+msgid ""
+"I put my experience in web development and Linux system administration at "
+"the service of organizations that want fast, secure and stable "
+"infrastructure."
+msgstr ""
+"تجربه‌ام در توسعهٔ وب و مدیریت سامانه‌های لینوکسی را در خدمت سازمان‌هایی می‌گذارم "
+"که زیرساختی سریع، ایمن و پایدار می‌خواهند."
 
 #: src/config/site.ts
 msgid ""
@@ -139,11 +148,11 @@ msgstr ""
 
 #: src/config/site.ts
 msgid ""
-"I teach Linux and web design one to one, starting from your own level. "
-"Lessons take place online, and in Paris also in person."
+"I teach Linux and web design in person, in the Greater Paris metropolitan "
+"area, to teenagers, students and organizations."
 msgstr ""
-"لینوکس و طراحی وب را یک‌به‌یک و از همان سطحی که هستید یاد می‌دهم. کلاس‌ها آنلاین "
-"برگزار می‌شوند و در پاریس حضوری هم ممکن است."
+"لینوکس و طراحی وب را به‌صورت حضوری در محدودهٔ پاریس به نوجوانان، دانشجویان و "
+"سازمان‌ها آموزش می‌دهم."
 
 #: src/config/site.ts
 msgid ""
@@ -168,7 +177,7 @@ msgstr "پیوندها"
 
 #: src/config/site.ts
 msgid "Linux System Administration"
-msgstr "مدیریت سیستم‌های لینوکسی"
+msgstr "مدیریت سامانه‌های لینوکسی"
 
 #: src/components/Header.astro
 msgid "Main menu"

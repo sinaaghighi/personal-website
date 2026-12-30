@@ -67,7 +67,7 @@ export const SERVICES: { id: string; label: string; text: string; icon: IconName
     id: 'consulting',
     label: N_('Consulting'),
     text: N_(
-      'Before you spend money on a website or a server, I help you make the right decision: which tool suits you, what you do not need and where to start.',
+      'Before you spend money on a website or a server, I help the team choose the right tool and know where to start.',
     ),
     icon: 'message',
   },
@@ -76,7 +76,7 @@ export const SERVICES: { id: string; label: string; text: string; icon: IconName
     id: 'programming',
     label: N_('Programming'),
     text: N_(
-      'I build your website, shop or online magazine, or make your current site faster, safer and simpler.',
+      'I build websites, shops and online magazines, or redesign your current site to make it faster and safer.',
     ),
     icon: 'code',
   },
@@ -84,7 +84,7 @@ export const SERVICES: { id: string; label: string; text: string; icon: IconName
     id: 'tutoring',
     label: N_('Private Tutoring'),
     text: N_(
-      'I teach Linux and web design one to one, starting from your own level. Lessons take place online, and in Paris also in person.',
+      'I teach Linux and web design in person, in the Greater Paris metropolitan area, to teenagers, students and organizations.',
     ),
     icon: 'school',
   },
