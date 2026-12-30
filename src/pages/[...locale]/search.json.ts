@@ -70,11 +70,11 @@ export async function GET({ props }: APIContext<{ locale: Locale }>) {
         .map((area) => t(area.text))
         .join(' '),
     })),
-    ...(await getProjects(locale)).map(({ slug, text, meta }) => ({
+    ...(await getProjects(locale)).map(({ slug, text }) => ({
       title: text.data.title,
       kind: t('Projects'),
       url: url(`/projects/${slug}`),
-      summary: `${text.data.summary} ${meta.stack.join(' ')}`,
+      summary: text.data.summary,
       text: plainText(text.body),
     })),
     ...(await getJobs(locale)).map(({ slug, text }) => ({

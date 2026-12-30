@@ -63,12 +63,6 @@ const company = (await getJobs(locale)).find((job) => job.slug === meta.company)
         <dt>{t('Status')}</dt>
         <dd>{t(PROJECT_STATUS[meta.status])}</dd>
       </div>
-      {meta.stack.length > 0 && (
-        <div>
-          <dt>{t('Tools')}</dt>
-          <dd>{meta.stack.join(', ')}</dd>
-        </div>
-      )}
       {(meta.links.website || meta.links.source) && (
         <div>
           <dt>{t('Links')}</dt>

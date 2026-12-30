@@ -307,10 +307,6 @@ msgstr "bis"
 msgid "today"
 msgstr "heute"
 
-#: src/pages/[...locale]/projects/[slug].astro
-msgid "Tools"
-msgstr "Werkzeuge"
-
 #: src/components/Post.astro
 msgid "Updated"
 msgstr "Aktualisiert"

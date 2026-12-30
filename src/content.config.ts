@@ -54,7 +54,6 @@ export const collections = {
       z.object({
         company: z.string().optional(),
         period,
-        stack: z.array(z.string()).default([]),
         status: z.enum(['live', 'in-progress', 'archived']),
         links: z.object({ website: z.url().optional(), source: z.url().optional() }).default({}),
         cover: image().optional(),

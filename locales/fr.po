@@ -306,10 +306,6 @@ msgstr "à"
 msgid "today"
 msgstr "aujourd’hui"
 
-#: src/pages/[...locale]/projects/[slug].astro
-msgid "Tools"
-msgstr "Outils"
-
 #: src/components/Post.astro
 msgid "Updated"
 msgstr "Mis à jour"

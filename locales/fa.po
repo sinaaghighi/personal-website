@@ -305,10 +305,6 @@ msgstr "تا"
 msgid "today"
 msgstr "امروز"
 
-#: src/pages/[...locale]/projects/[slug].astro
-msgid "Tools"
-msgstr "ابزارها"
-
 #: src/components/Post.astro
 msgid "Updated"
 msgstr "به‌روزرسانی"
