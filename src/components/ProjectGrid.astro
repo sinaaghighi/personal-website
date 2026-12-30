@@ -25,4 +25,9 @@ const { locale, projects, headingLevel = 'h2' } = Astro.props;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
     gap: var(--space-m);
   }
+
+  /* Four projects sit in two rows of two, so that none is left alone. */
+  div:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  }
 </style>
