@@ -1,7 +1,7 @@
 ---
 title: Licenses
 description: The licenses of the code, the texts, the fonts and the icons.
-order: 3
+order: 2
 ---
 
 ## Code {#code}

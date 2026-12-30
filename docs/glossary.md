@@ -21,9 +21,8 @@ French and German terms are proposals until they are approved.
 | Politics & Society            | سیاست و جامعه                 | Politique et société              | Politik und Gesellschaft               |
 | Notes                         | یادداشت‌ها                    | Notes                             | Notizen                                |
 | Privacy Policy                | سیاست حریم خصوصی              | Politique de confidentialité      | Datenschutzerklärung                   |
-| Legal Notice                  | اطلاعات حقوقی                 | Mentions légales                  | Rechtliche Hinweise                    |
 | Technical Consulting          | مشاورهٔ فنی                    | Conseil technique                 | Technische Beratung                    |
-| Linux System Administration   | مدیریت سیستم‌های لینوکسی      | Administration de systèmes Linux  | Linux-Systemadministration             |
+| Linux System Administration   | مدیریت سامانه‌های لینوکسی     | Administration de systèmes Linux  | Linux-Systemadministration             |
 | Web Development               | طراحی و توسعهٔ تارنما          | Développement web                 | Webentwicklung                         |
 | Private Tutoring              | آموزش خصوصی                   | Cours particuliers                | Privatunterricht                       |
 | Content Management System     | سیستم مدیریت محتوا            | Système de gestion de contenu     | Content-Management-System              |
