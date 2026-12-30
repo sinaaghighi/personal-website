@@ -1,8 +1,6 @@
 ---
 // SPDX-License-Identifier: GPL-3.0-or-later
-import { PROJECT_STATUS } from '@/config/projects';
 import { localizePath, type Locale } from '@/i18n/locales';
-import { useTranslations } from '@/i18n/translate';
 import type { Project } from '@/lib/content';
 import Cover from './Cover.astro';
 
@@ -14,7 +12,6 @@ interface Props {
 
 const { locale, project, headingLevel: Heading = 'h2' } = Astro.props;
 const { slug, text, meta } = project;
-const t = useTranslations(locale);
 ---
 
 <div class="frame">
@@ -27,7 +24,6 @@ const t = useTranslations(locale);
         <a href={localizePath(`/projects/${slug}`, locale)}>{text.data.title}</a>
       </Heading>
       <p class="balanced">{text.data.summary}</p>
-      <p class="tag">{t(PROJECT_STATUS[meta.status])}</p>
     </div>
   </article>
 </div>

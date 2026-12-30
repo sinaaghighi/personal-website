@@ -6,7 +6,6 @@ import Cover from '@/components/Cover.astro';
 import PageHero from '@/components/PageHero.astro';
 import Period from '@/components/Period.astro';
 import Prose from '@/components/Prose.astro';
-import { PROJECT_STATUS } from '@/config/projects';
 import { localizePath } from '@/i18n/locales';
 import { useTranslations } from '@/i18n/translate';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -58,10 +57,6 @@ const company = (await getJobs(locale)).find((job) => job.slug === meta.company)
         <dd>
           <Period locale={locale} period={meta.period} />
         </dd>
-      </div>
-      <div>
-        <dt>{t('Status')}</dt>
-        <dd>{t(PROJECT_STATUS[meta.status])}</dd>
       </div>
       {(meta.links.website || meta.links.source) && (
         <div>

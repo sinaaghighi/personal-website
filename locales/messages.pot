@@ -13,10 +13,6 @@ msgstr ""
 msgid "All posts"
 msgstr ""
 
-#: src/config/projects.ts
-msgid "Archived"
-msgstr ""
-
 #: src/components/Post.astro
 #: src/config/site.ts
 #: src/layouts/BaseLayout.astro
@@ -126,10 +122,6 @@ msgid ""
 "phones and on desktops."
 msgstr ""
 
-#: src/config/projects.ts
-msgid "In progress"
-msgstr ""
-
 #: src/pages/[...locale]/index.astro
 #: src/pages/[...locale]/rss.xml.ts
 msgid "Latest posts"
@@ -145,10 +137,6 @@ msgstr ""
 
 #: src/config/site.ts
 msgid "Linux System Administration"
-msgstr ""
-
-#: src/config/projects.ts
-msgid "Live"
 msgstr ""
 
 #: src/components/Header.astro
@@ -252,10 +240,6 @@ msgstr ""
 #: src/components/Footer.astro
 #: src/pages/[...locale]/projects/[slug].astro
 msgid "Source Code"
-msgstr ""
-
-#: src/pages/[...locale]/projects/[slug].astro
-msgid "Status"
 msgstr ""
 
 #: src/components/ThemeMenu.astro

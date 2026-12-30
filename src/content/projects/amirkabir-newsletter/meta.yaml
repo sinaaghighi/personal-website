@@ -1,6 +1,5 @@
 period:
   from: 2023-06
-status: live
 links:
   website: https://autnews.org
 cover: ./cover.webp

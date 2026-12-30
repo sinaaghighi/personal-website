@@ -2,7 +2,6 @@ company: darmankade
 period:
   from: 2021-10
   to: 2022-03
-status: live
 links:
   website: https://darmankade.com/blog
 cover: ./cover.webp

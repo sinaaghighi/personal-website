@@ -14,10 +14,6 @@ msgstr "À propos"
 msgid "All posts"
 msgstr "Tous les articles"
 
-#: src/config/projects.ts
-msgid "Archived"
-msgstr "Archivé"
-
 #: src/components/Post.astro
 #: src/config/site.ts
 #: src/layouts/BaseLayout.astro
@@ -133,10 +129,6 @@ msgstr ""
 "Je transforme des maquettes en interfaces rapides et lisibles, pour tout le "
 "monde, sur mobile comme sur ordinateur."
 
-#: src/config/projects.ts
-msgid "In progress"
-msgstr "En cours"
-
 #: src/pages/[...locale]/index.astro
 #: src/pages/[...locale]/rss.xml.ts
 msgid "Latest posts"
@@ -153,10 +145,6 @@ msgstr "Liens"
 #: src/config/site.ts
 msgid "Linux System Administration"
 msgstr "Administration de systèmes Linux"
-
-#: src/config/projects.ts
-msgid "Live"
-msgstr "En ligne"
 
 #: src/components/Header.astro
 msgid "Main menu"
@@ -260,10 +248,6 @@ msgstr "Aller au contenu"
 #: src/pages/[...locale]/projects/[slug].astro
 msgid "Source Code"
 msgstr "Code source"
-
-#: src/pages/[...locale]/projects/[slug].astro
-msgid "Status"
-msgstr "Statut"
 
 #: src/components/ThemeMenu.astro
 msgid "System"
