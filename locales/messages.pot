@@ -13,6 +13,12 @@ msgstr ""
 msgid "All posts"
 msgstr ""
 
+#: src/config/site.ts
+msgid ""
+"Before you spend money on a website or a server, I help you make the right "
+"decision: which tool suits you, what you do not need and where to start."
+msgstr ""
+
 #: src/components/Post.astro
 #: src/config/site.ts
 #: src/layouts/BaseLayout.astro
@@ -53,6 +59,10 @@ msgstr ""
 
 #: src/pages/[...locale]/projects/[slug].astro
 msgid "Company"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Consulting"
 msgstr ""
 
 #: src/components/ContactPanel.astro
@@ -100,10 +110,6 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: src/pages/[...locale]/services.astro
-msgid "How we work together"
-msgstr ""
-
 #: src/config/site.ts
 msgid ""
 "I build websites, shops and online magazines that are easy to run. You "
@@ -112,8 +118,20 @@ msgstr ""
 
 #: src/config/site.ts
 msgid ""
+"I build your website, shop or online magazine, or make your current site "
+"faster, safer and simpler."
+msgstr ""
+
+#: src/config/site.ts
+msgid ""
 "I set up Linux servers and keep them secure and up to date, so your site and "
 "services stay online."
+msgstr ""
+
+#: src/config/site.ts
+msgid ""
+"I teach Linux and web design one to one, starting from your own level. "
+"Lessons take place online, and in Paris also in person."
 msgstr ""
 
 #: src/config/site.ts
@@ -159,10 +177,6 @@ msgstr ""
 msgid "One step past possible"
 msgstr ""
 
-#: src/config/site.ts
-msgid "One-to-One Lessons"
-msgstr ""
-
 #: src/pages/[...locale]/search.json.ts
 msgid "Page"
 msgstr ""
@@ -185,6 +199,14 @@ msgstr ""
 
 #: src/pages/[...locale]/index.astro
 msgid "Portrait of Sina Aghighi"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Private Tutoring"
+msgstr ""
+
+#: src/config/site.ts
+msgid "Programming"
 msgstr ""
 
 #: src/config/site.ts
@@ -255,10 +277,6 @@ msgid "Tags"
 msgstr ""
 
 #: src/config/site.ts
-msgid "Technical Consulting"
-msgstr ""
-
-#: src/config/site.ts
 msgid "Technology"
 msgstr ""
 
@@ -268,10 +286,6 @@ msgstr ""
 
 #: src/components/NotFound.astro
 msgid "This address does not exist. The page may have moved."
-msgstr ""
-
-#: src/components/Placeholder.astro
-msgid "This section will be written soon."
 msgstr ""
 
 #: src/components/Period.astro
@@ -294,10 +308,6 @@ msgstr ""
 #: src/pages/[...locale]/experience/index.astro
 #: src/pages/[...locale]/search.json.ts
 msgid "Volunteering"
-msgstr ""
-
-#: src/config/site.ts
-msgid "Web Development"
 msgstr ""
 
 #: src/pages/[...locale]/services.astro

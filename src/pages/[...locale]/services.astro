@@ -3,7 +3,6 @@
 import ContactPanel from '@/components/ContactPanel.astro';
 import FocusCards from '@/components/FocusCards.astro';
 import PageHero from '@/components/PageHero.astro';
-import Placeholder from '@/components/Placeholder.astro';
 import Section from '@/components/Section.astro';
 import { SERVICES } from '@/config/site';
 import { localePaths } from '@/i18n/locales';
@@ -24,9 +23,6 @@ const t = useTranslations(locale);
   />
   <Section title={t('What I offer')}>
     <FocusCards locale={locale} items={SERVICES} />
-  </Section>
-  <Section title={t('How we work together')}>
-    <Placeholder locale={locale} />
   </Section>
   <ContactPanel locale={locale} />
 </BaseLayout>

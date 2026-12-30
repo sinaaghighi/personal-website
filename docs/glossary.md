@@ -25,7 +25,7 @@ French and German terms are proposals until they are approved.
 | Technical Consulting          | مشاورهٔ فنی                    | Conseil technique                 | Technische Beratung                    |
 | Linux System Administration   | مدیریت سیستم‌های لینوکسی      | Administration de systèmes Linux  | Linux-Systemadministration             |
 | Web Development               | طراحی و توسعهٔ وب‌سایت         | Développement web                 | Webentwicklung                         |
-| One-to-One Lessons            | آموزش خصوصی                   | Cours particuliers                | Einzelunterricht                       |
+| Private Tutoring              | آموزش خصوصی                   | Cours particuliers                | Privatunterricht                       |
 | Content Management System     | سیستم مدیریت محتوا            | Système de gestion de contenu     | Content-Management-System              |
 | Free and Open-source Software | نرم‌افزارهای آزاد و اوپن‌سورس | Logiciels libres et open source   | Freie und Open-Source-Software         |
 | Search                        | جست‌وجو                       | Rechercher                        | Suchen                                 |

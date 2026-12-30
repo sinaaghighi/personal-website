@@ -14,6 +14,15 @@ msgstr "À propos"
 msgid "All posts"
 msgstr "Tous les articles"
 
+#: src/config/site.ts
+msgid ""
+"Before you spend money on a website or a server, I help you make the right "
+"decision: which tool suits you, what you do not need and where to start."
+msgstr ""
+"Avant que vous ne dépensiez de l’argent pour un site ou un serveur, je vous "
+"aide à prendre la bonne décision : quel outil vous convient, ce dont vous "
+"n’avez pas besoin et par où commencer."
+
 #: src/components/Post.astro
 #: src/config/site.ts
 #: src/layouts/BaseLayout.astro
@@ -55,6 +64,10 @@ msgstr "Fermer"
 #: src/pages/[...locale]/projects/[slug].astro
 msgid "Company"
 msgstr "Entreprise"
+
+#: src/config/site.ts
+msgid "Consulting"
+msgstr "Conseil"
 
 #: src/components/ContactPanel.astro
 #: src/config/site.ts
@@ -101,10 +114,6 @@ msgstr "Aller à l’accueil"
 msgid "Home"
 msgstr "Accueil"
 
-#: src/pages/[...locale]/services.astro
-msgid "How we work together"
-msgstr "Comment nous travaillons ensemble"
-
 #: src/config/site.ts
 msgid ""
 "I build websites, shops and online magazines that are easy to run. You "
@@ -115,11 +124,27 @@ msgstr ""
 
 #: src/config/site.ts
 msgid ""
+"I build your website, shop or online magazine, or make your current site "
+"faster, safer and simpler."
+msgstr ""
+"Je crée votre site, votre boutique ou votre magazine en ligne, ou je rends "
+"votre site actuel plus rapide, plus sûr et plus simple."
+
+#: src/config/site.ts
+msgid ""
 "I set up Linux servers and keep them secure and up to date, so your site and "
 "services stay online."
 msgstr ""
 "J’installe des serveurs Linux et je les garde sûrs et à jour, pour que votre "
 "site et vos services restent en ligne."
+
+#: src/config/site.ts
+msgid ""
+"I teach Linux and web design one to one, starting from your own level. "
+"Lessons take place online, and in Paris also in person."
+msgstr ""
+"J’enseigne Linux et la conception web en individuel, à partir de votre "
+"niveau. Les cours ont lieu en ligne et, à Paris, aussi en présentiel."
 
 #: src/config/site.ts
 msgid ""
@@ -166,10 +191,6 @@ msgstr "Notes"
 msgid "One step past possible"
 msgstr "Un pas au-delà du possible"
 
-#: src/config/site.ts
-msgid "One-to-One Lessons"
-msgstr "Cours particuliers"
-
 #: src/pages/[...locale]/search.json.ts
 msgid "Page"
 msgstr "Page"
@@ -193,6 +214,14 @@ msgstr "Politique et société"
 #: src/pages/[...locale]/index.astro
 msgid "Portrait of Sina Aghighi"
 msgstr "Portrait de Sina Aghighi"
+
+#: src/config/site.ts
+msgid "Private Tutoring"
+msgstr "Cours particuliers"
+
+#: src/config/site.ts
+msgid "Programming"
+msgstr "Programmation"
 
 #: src/config/site.ts
 #: src/pages/[...locale]/experience/[slug].astro
@@ -262,10 +291,6 @@ msgid "Tags"
 msgstr "Étiquettes"
 
 #: src/config/site.ts
-msgid "Technical Consulting"
-msgstr "Conseil technique"
-
-#: src/config/site.ts
 msgid "Technology"
 msgstr "Technologie"
 
@@ -277,10 +302,6 @@ msgstr ""
 #: src/components/NotFound.astro
 msgid "This address does not exist. The page may have moved."
 msgstr "Cette adresse n’existe pas. La page a peut-être été déplacée."
-
-#: src/components/Placeholder.astro
-msgid "This section will be written soon."
-msgstr "Cette section sera bientôt rédigée."
 
 #: src/components/Period.astro
 msgid "to"
@@ -303,10 +324,6 @@ msgstr "Voir le site"
 #: src/pages/[...locale]/search.json.ts
 msgid "Volunteering"
 msgstr "Bénévolat"
-
-#: src/config/site.ts
-msgid "Web Development"
-msgstr "Développement web"
 
 #: src/pages/[...locale]/services.astro
 msgid "What I offer"

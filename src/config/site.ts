@@ -36,6 +36,10 @@ export const SOCIAL_LINKS: { name: string; handle: string; url: string; icon: Ic
   },
 ];
 
+const LINUX_TEXT = N_(
+  'I set up Linux servers and keep them secure and up to date, so your site and services stay online.',
+);
+
 export const FOCUS_AREAS: { label: string; text: string; icon: IconName }[] = [
   {
     label: N_('Content Management Systems'),
@@ -46,9 +50,7 @@ export const FOCUS_AREAS: { label: string; text: string; icon: IconName }[] = [
   },
   {
     label: N_('Linux System Administration'),
-    text: N_(
-      'I set up Linux servers and keep them secure and up to date, so your site and services stay online.',
-    ),
+    text: LINUX_TEXT,
     icon: 'terminal',
   },
   {
@@ -60,11 +62,32 @@ export const FOCUS_AREAS: { label: string; text: string; icon: IconName }[] = [
   },
 ];
 
-export const SERVICES: { id: string; label: string; icon: IconName }[] = [
-  { id: 'consulting', label: N_('Technical Consulting'), icon: 'message' },
-  { id: 'linux', label: N_('Linux System Administration'), icon: 'terminal' },
-  { id: 'web', label: N_('Web Development'), icon: 'code' },
-  { id: 'lessons', label: N_('One-to-One Lessons'), icon: 'school' },
+export const SERVICES: { id: string; label: string; text: string; icon: IconName }[] = [
+  {
+    id: 'consulting',
+    label: N_('Consulting'),
+    text: N_(
+      'Before you spend money on a website or a server, I help you make the right decision: which tool suits you, what you do not need and where to start.',
+    ),
+    icon: 'message',
+  },
+  { id: 'linux', label: N_('Linux System Administration'), text: LINUX_TEXT, icon: 'terminal' },
+  {
+    id: 'programming',
+    label: N_('Programming'),
+    text: N_(
+      'I build your website, shop or online magazine, or make your current site faster, safer and simpler.',
+    ),
+    icon: 'code',
+  },
+  {
+    id: 'tutoring',
+    label: N_('Private Tutoring'),
+    text: N_(
+      'I teach Linux and web design one to one, starting from your own level. Lessons take place online, and in Paris also in person.',
+    ),
+    icon: 'school',
+  },
 ];
 
 export const CERTIFICATES = [

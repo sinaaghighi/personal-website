@@ -14,6 +14,14 @@ msgstr "درباره"
 msgid "All posts"
 msgstr "همهٔ مقاله‌ها"
 
+#: src/config/site.ts
+msgid ""
+"Before you spend money on a website or a server, I help you make the right "
+"decision: which tool suits you, what you do not need and where to start."
+msgstr ""
+"پیش از آنکه برای سایت یا سرور هزینه کنید، کمکتان می‌کنم تصمیم درست بگیرید: چه "
+"ابزاری به کارتان می‌آید، چه چیزی لازم ندارید و از کجا شروع کنید."
+
 #: src/components/Post.astro
 #: src/config/site.ts
 #: src/layouts/BaseLayout.astro
@@ -55,6 +63,10 @@ msgstr "بستن"
 #: src/pages/[...locale]/projects/[slug].astro
 msgid "Company"
 msgstr "شرکت"
+
+#: src/config/site.ts
+msgid "Consulting"
+msgstr "مشاوره"
 
 #: src/components/ContactPanel.astro
 #: src/config/site.ts
@@ -101,10 +113,6 @@ msgstr "رفتن به صفحهٔ خانه"
 msgid "Home"
 msgstr "خانه"
 
-#: src/pages/[...locale]/services.astro
-msgid "How we work together"
-msgstr "روند همکاری"
-
 #: src/config/site.ts
 msgid ""
 "I build websites, shops and online magazines that are easy to run. You "
@@ -115,11 +123,27 @@ msgstr ""
 
 #: src/config/site.ts
 msgid ""
+"I build your website, shop or online magazine, or make your current site "
+"faster, safer and simpler."
+msgstr ""
+"سایت، فروشگاه یا مجلهٔ آنلاین شما را می‌سازم، یا سایت فعلی‌تان را سریع‌تر، "
+"ایمن‌تر و ساده‌تر می‌کنم."
+
+#: src/config/site.ts
+msgid ""
 "I set up Linux servers and keep them secure and up to date, so your site and "
 "services stay online."
 msgstr ""
 "سرورهای لینوکسی را راه‌اندازی می‌کنم و ایمن و به‌روز نگه می‌دارم تا سایت و "
 "سرویس‌های شما همیشه در دسترس بمانند."
+
+#: src/config/site.ts
+msgid ""
+"I teach Linux and web design one to one, starting from your own level. "
+"Lessons take place online, and in Paris also in person."
+msgstr ""
+"لینوکس و طراحی وب را یک‌به‌یک و از همان سطحی که هستید یاد می‌دهم. کلاس‌ها آنلاین "
+"برگزار می‌شوند و در پاریس حضوری هم ممکن است."
 
 #: src/config/site.ts
 msgid ""
@@ -166,10 +190,6 @@ msgstr "یادداشت‌ها"
 msgid "One step past possible"
 msgstr "یک قدم آن‌سوی ممکن"
 
-#: src/config/site.ts
-msgid "One-to-One Lessons"
-msgstr "آموزش خصوصی"
-
 #: src/pages/[...locale]/search.json.ts
 msgid "Page"
 msgstr "صفحه"
@@ -193,6 +213,14 @@ msgstr "سیاست و جامعه"
 #: src/pages/[...locale]/index.astro
 msgid "Portrait of Sina Aghighi"
 msgstr "پرترهٔ سینا عقیقی"
+
+#: src/config/site.ts
+msgid "Private Tutoring"
+msgstr "آموزش خصوصی"
+
+#: src/config/site.ts
+msgid "Programming"
+msgstr "برنامه‌نویسی"
 
 #: src/config/site.ts
 #: src/pages/[...locale]/experience/[slug].astro
@@ -262,10 +290,6 @@ msgid "Tags"
 msgstr "برچسب‌ها"
 
 #: src/config/site.ts
-msgid "Technical Consulting"
-msgstr "مشاورهٔ فنی"
-
-#: src/config/site.ts
 msgid "Technology"
 msgstr "فناوری"
 
@@ -276,10 +300,6 @@ msgstr "جست‌وجو بارگذاری نشد. اتصال اینترنت را 
 #: src/components/NotFound.astro
 msgid "This address does not exist. The page may have moved."
 msgstr "این نشانی وجود ندارد. شاید صفحه جابه‌جا شده باشد."
-
-#: src/components/Placeholder.astro
-msgid "This section will be written soon."
-msgstr "این بخش به‌زودی نوشته می‌شود."
 
 #: src/components/Period.astro
 msgid "to"
@@ -302,10 +322,6 @@ msgstr "دیدن وب‌سایت"
 #: src/pages/[...locale]/search.json.ts
 msgid "Volunteering"
 msgstr "فعالیت‌های داوطلبانه"
-
-#: src/config/site.ts
-msgid "Web Development"
-msgstr "طراحی و توسعهٔ وب‌سایت"
 
 #: src/pages/[...locale]/services.astro
 msgid "What I offer"

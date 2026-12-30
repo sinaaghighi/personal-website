@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import type { APIContext } from 'astro';
-import { BLOG_CATEGORIES, FOCUS_AREAS, NAVIGATION, SERVICES } from '@/config/site';
+import { BLOG_CATEGORIES, NAVIGATION, SERVICES } from '@/config/site';
 import { localePaths, localizePath, type Locale } from '@/i18n/locales';
 import { useTranslations } from '@/i18n/translate';
 import {
@@ -61,14 +61,12 @@ export async function GET({ props }: APIContext<{ locale: Locale }>) {
       summary: '',
       text: '',
     })),
-    ...SERVICES.map(({ id, label }) => ({
+    ...SERVICES.map(({ id, label, text }) => ({
       title: t(label),
       kind: t('Services'),
       url: url(`/services#${id}`),
       summary: '',
-      text: FOCUS_AREAS.filter((area) => area.label === label)
-        .map((area) => t(area.text))
-        .join(' '),
+      text: t(text),
     })),
     ...(await getProjects(locale)).map(({ slug, text }) => ({
       title: text.data.title,
