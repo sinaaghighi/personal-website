@@ -187,6 +187,10 @@ msgstr "منوی اصلی"
 msgid "No posts in this category yet."
 msgstr "هنوز مقاله‌ای در این دسته‌بندی منتشر نشده است."
 
+#: src/components/PostList.astro
+msgid "No posts yet."
+msgstr "هنوز مقاله‌ای منتشر نشده است."
+
 #: src/components/Search.astro
 msgid "No results. Try another word."
 msgstr "چیزی پیدا نشد. واژهٔ دیگری را امتحان کنید."

@@ -172,6 +172,10 @@ msgstr ""
 msgid "No posts in this category yet."
 msgstr ""
 
+#: src/components/PostList.astro
+msgid "No posts yet."
+msgstr ""
+
 #: src/components/Search.astro
 msgid "No results. Try another word."
 msgstr ""

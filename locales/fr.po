@@ -188,6 +188,10 @@ msgstr "Menu principal"
 msgid "No posts in this category yet."
 msgstr "Aucun article dans cette catégorie pour le moment."
 
+#: src/components/PostList.astro
+msgid "No posts yet."
+msgstr "Aucun article pour l’instant."
+
 #: src/components/Search.astro
 msgid "No results. Try another word."
 msgstr "Aucun résultat. Essayez un autre mot."
