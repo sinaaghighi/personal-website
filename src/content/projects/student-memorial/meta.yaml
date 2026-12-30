@@ -1,0 +1,7 @@
+period:
+  from: 2026-04
+status: live
+links:
+  website: https://autnews.org/student-memorial
+cover: ./cover.webp
+featured: true
