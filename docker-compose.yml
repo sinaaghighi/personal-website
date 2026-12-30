@@ -1,0 +1,14 @@
+services:
+  website:
+    # To build without a copy of the project, use the address of a repository instead of the dot:
+    # https://github.com/sinaaghighi/personal-website.git#main
+    build: .
+    image: personal-website
+    restart: unless-stopped
+    ports:
+      - '8080:80'
+    volumes:
+      - logs:/var/log/website
+
+volumes:
+  logs:

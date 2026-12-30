@@ -22,3 +22,34 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and start the container
+        run: docker compose up --detach --build --wait
+      - name: Check the server over HTTP
+        run: sh scripts/check-server.sh http://localhost:8080
+      - name: Start the container with a certificate
+        run: |
+          mkdir certs
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=localhost \
+            -keyout certs/origin.key -out certs/origin.pem
+          sudo chown root:root certs/origin.key && sudo chmod 600 certs/origin.key
+          docker run --detach --name https --publish 8443:443 \
+            --volume "$PWD/certs:/etc/nginx/certs:ro" personal-website
+          timeout 60 sh -c 'until [ "$(docker inspect -f "{{.State.Health.Status}}" https)" = healthy ]; do sleep 1; done'
+      - name: Check the server over HTTPS
+        run: |
+          sh scripts/check-server.sh https://localhost:8443
+          curl -skI https://localhost:8443/ | grep -i strict-transport-security
+      - name: Check that old logs are deleted
+        run: |
+          docker exec https touch -d '2020-01-01 00:00' /var/log/website/access-2020-01-01.log
+          docker restart https && sleep 3
+          docker exec https ls -l /var/log/website
+          docker exec https sh -c 'ls /var/log/website/access-2*.log && ! ls /var/log/website/access-2020-01-01.log'
+      - name: Show container logs
+        if: failure()
+        run: docker compose logs; docker logs https
