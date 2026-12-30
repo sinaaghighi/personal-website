@@ -45,6 +45,7 @@ The site is now available at <http://localhost:4321>.
 
 ```text
 .
+├── deploy/             Web server settings for the Docker image
 ├── docs/               Project documentation
 ├── LICENSES/           License texts for content
 ├── locales/            Interface translations (gettext)
@@ -92,6 +93,27 @@ src/content/blog/my-post/
 
 `src/content.config.ts` lists all fields. `npm run check:content` reports missing languages and
 broken rules.
+
+## Deployment
+
+You need a server with [Docker](https://docs.docker.com/engine/install/). Run this in the project
+folder:
+
+```sh
+docker compose up --detach --build
+```
+
+This checks the project, builds the site and serves it with nginx at <http://localhost:8080>. Run
+the same command after `git pull` to update the site.
+
+- **Without a copy of the project:** put only `docker-compose.yml` on the server and replace the dot
+  in `build: .` with the address of a Git repository, on GitHub or anywhere else.
+- **HTTPS:** mount a folder with `origin.pem` and `origin.key` at `/etc/nginx/certs` and publish
+  port 443. Without them, the container serves HTTP only.
+- **Logs:** access logs are deleted after 14 days, as the privacy policy says.
+
+If you use your own domain, change it in `astro.config.mjs` first. To check a running server, use
+`sh scripts/check-server.sh http://localhost:8080`.
 
 ## Contributing
 
