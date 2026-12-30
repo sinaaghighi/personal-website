@@ -16,7 +16,7 @@ Mon arrivée en France a été le plus grand changement de ma vie. J’ai voulu 
 
 À la même période, le mouvement « Femme, Vie, Liberté » m’a fait passer de l’étude personnelle à l’engagement politique.
 
-Aujourd’hui, je crée des sites rapides, faciles à gérer et qui fonctionnent bien pour tout le monde. Si vous voulez un nouveau site, si votre serveur a besoin d’attention ou si vous aimeriez apprendre Linux, [écrivez-moi](/fr/contact).
+Aujourd’hui, je crée des sites rapides, faciles à gérer et qui fonctionnent bien pour tout le monde. Si vous avez besoin de quelqu’un comme moi dans votre équipe, [écrivez-moi](/fr/contact).
 
 ## Formation {#education}
 

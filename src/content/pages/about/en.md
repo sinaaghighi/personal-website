@@ -16,7 +16,7 @@ Moving to France was the biggest change of my life. I wanted to start everything
 
 In the same period, the “Woman, Life, Freedom” movement took me from private study to political activism.
 
-Today I build websites that are fast, easy to run and work well for everyone. If you want a new website, your server needs attention or you would like to learn Linux, [write to me](/contact).
+Today I build websites that are fast, easy to run and work well for everyone. If you need someone like this on your team, [write to me](/contact).
 
 ## Education {#education}
 

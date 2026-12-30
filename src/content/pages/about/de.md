@@ -16,7 +16,7 @@ Der Umzug nach Frankreich war die größte Veränderung meines Lebens. Ich wollt
 
 In derselben Zeit führte mich die Bewegung „Frau, Leben, Freiheit“ vom privaten Studium zum politischen Aktivismus.
 
-Heute baue ich Websites, die schnell und einfach zu pflegen sind und für alle gut funktionieren. Wenn Sie eine neue Website möchten, Ihr Server Betreuung braucht oder Sie Linux lernen wollen, [schreiben Sie mir](/de/contact).
+Heute baue ich Websites, die schnell und einfach zu pflegen sind und für alle gut funktionieren. Wenn Sie so jemanden in Ihrem Team brauchen, [schreiben Sie mir](/de/contact).
 
 ## Ausbildung {#education}
 
