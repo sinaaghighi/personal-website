@@ -33,6 +33,11 @@ const t = useTranslations(locale);
     gap: var(--space-m);
   }
 
+  /* Four cards sit in two rows of two, so that none is left alone. */
+  ul:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  }
+
   li {
     display: grid;
     align-content: start;
