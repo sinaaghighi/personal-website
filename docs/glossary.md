@@ -32,7 +32,7 @@ French and German terms are proposals until they are approved.
 | Light / Dark / System         | روشن / تیره / مطابق دستگاه    | Clair / Sombre / Comme l’appareil | Hell / Dunkel / Wie das Gerät          |
 | Source Code                   | کد منبع                       | Code source                       | Quellcode                              |
 | Send an email                 | ارسال رایانامه                | Envoyer un e-mail                 | E-Mail senden                          |
-| One step past possible        | یک گام آن سوی پیروزمندی       | Un pas au-delà du possible        | Einen Schritt über das Mögliche hinaus |
+| One step beyond triumph       | یک گام آن سوی پیروزمندی       | Un pas au-delà du possible        | Einen Schritt über das Mögliche hinaus |
 | Common Voice                  | صدای مشترک                    | Common Voice                      | Common Voice                           |
 | Artificial Intelligence       | هوشواره                       | Intelligence artificielle         | Künstliche Intelligenz                 |
 | Localization                  | بومی‌سازی                     | Localisation                      | Lokalisierung                          |

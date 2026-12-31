@@ -185,7 +185,7 @@ msgid "Notes"
 msgstr ""
 
 #: src/config/site.ts
-msgid "One step past possible"
+msgid "One step beyond triumph"
 msgstr ""
 
 #: src/pages/[...locale]/search.json.ts

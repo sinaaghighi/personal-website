@@ -200,7 +200,7 @@ msgid "Notes"
 msgstr "یادداشت‌ها"
 
 #: src/config/site.ts
-msgid "One step past possible"
+msgid "One step beyond triumph"
 msgstr "یک گام آن سوی پیروزمندی"
 
 #: src/pages/[...locale]/search.json.ts

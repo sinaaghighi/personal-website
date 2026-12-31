@@ -3,7 +3,7 @@ import type { IconName } from '@/lib/icons';
 import { N_ } from '@/i18n/translate';
 
 export const SITE_NAME = N_('Sina Aghighi');
-export const TAGLINE = N_('One step past possible');
+export const TAGLINE = N_('One step beyond triumph');
 export const LOCATION = N_('Paris, France');
 export const EMAIL = 'contact@sinaaghighi.com';
 export const SOURCE_URL = 'https://github.com/sinaaghighi/personal-website';
