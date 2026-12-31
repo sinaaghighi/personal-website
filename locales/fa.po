@@ -201,7 +201,7 @@ msgstr "یادداشت‌ها"
 
 #: src/config/site.ts
 msgid "One step past possible"
-msgstr "یک قدم آن‌سوی ممکن"
+msgstr "یک گام آن سوی پیروزمندی"
 
 #: src/pages/[...locale]/search.json.ts
 msgid "Page"
